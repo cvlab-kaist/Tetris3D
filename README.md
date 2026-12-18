@@ -10,7 +10,7 @@
 
 <p align="center">KAIST&nbsp;AI<br><sub>† Corresponding author</sub></p>
 
-<h3 align="center">arXiv 2026</h3>
+<h3 align="center">ICLR 2027</h3>
 
 <p align="center">
   <a href="https://cvlab-kaist.github.io/Tetris3D/"><img src="https://img.shields.io/badge/Project_Page-8057A2?style=flat-square" alt="Project Page"></a>
