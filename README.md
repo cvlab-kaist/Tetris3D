@@ -83,13 +83,11 @@ To explore the results now, open the [3D scene viewer](https://cvlab-kaist.githu
 If you find Tetris3D useful in your research, please cite:
 
 ```bibtex
-@misc{kim2026tetris3d,
-  title         = {Tetris3D: 3D Scene Generation with Objects That Fit Together},
-  author        = {Kim, Jaeyeong and Jang, Jinhyuk and Lee, Jongmin and Park, Kyehong and Kim, Seungryong},
-  year          = {2026},
-  eprint        = {2610.10539},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2610.10539}
+@inproceedings{kim2027tetris3d,
+  title     = {Tetris3D: 3D Scene Generation with Objects That Fit Together},
+  author    = {Kim, Jaeyeong and Jang, Jinhyuk and Lee, Jongmin and Park, Kyehong and Kim, Seungryong},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2610.10539}
 }
 ```
