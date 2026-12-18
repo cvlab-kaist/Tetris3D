@@ -10,7 +10,7 @@
 
 <p align="center">KAIST&nbsp;AI<br><sub>† Corresponding author</sub></p>
 
-<h3 align="center">arXiv 2026</h3>
+<h3 align="center">ICLR 2027</h3>
 
 <h3 align="center">
   <a href="https://cvlab-kaist.github.io/Tetris3D/assets/paper/tetris3d-paper.pdf?v=d69c4cedb978">Paper</a> |
