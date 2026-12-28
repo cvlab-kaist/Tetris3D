@@ -1,0 +1,31 @@
+{
+  "composition": {
+    "maximum_object_role_attempts": 16,
+    "piled_settle_steps": 4000,
+    "quiet_steps": 60,
+    "settle_steps": 500,
+    "timestep_seconds": 0.002
+  },
+  "schema": "comob-v2-redesign-v1",
+  "stable_standing": {
+    "angular_speed_max_rad_s": 0.12,
+    "candidate_limit": 6,
+    "linear_speed_max_m_s": 0.025,
+    "maximum_angle_drift_degrees": 12.0,
+    "maximum_xy_drift_fraction": 0.04,
+    "penetration_tolerance_m": 0.001,
+    "proxy_vertex_limit": 1024,
+    "quiet_steps": 60,
+    "settle_steps": 500,
+    "timestep_seconds": 0.002
+  },
+  "stack_provider": {
+    "normal_duplicate_cosine": 0.985,
+    "witness_limit": 6
+  },
+  "tagging": {
+    "shard_size": 1000,
+    "task_timeout_seconds": 60.0
+  },
+  "version": 1
+}

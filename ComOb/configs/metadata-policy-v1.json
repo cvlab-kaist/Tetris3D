@@ -1,0 +1,23 @@
+{
+  "schema": "comob-metadata-policy-v1",
+  "name": "quality-v2-baseline",
+  "stack_provider": {
+    "normal_degrees_max": 3.0,
+    "plane_band_fraction": 0.0025,
+    "top_band_fraction": 0.03,
+    "area_footprint_fraction_min": 0.08,
+    "usable_width_fraction_min": 0.12,
+    "usable_area_min": 0.025,
+    "hole_fraction_max": 0.02
+  },
+  "can_contain": {
+    "basin_depth_height_fraction_min": 0.04,
+    "opening_footprint_fraction_min": 0.01,
+    "opening_inradius_cells_min": 2,
+    "aperture_diameter_horizontal_fraction_min": 0.15,
+    "rim_height_fraction_min": 0.50,
+    "depth_normalized_min": 0.06,
+    "depth_object_height_fraction_min": 0.15,
+    "depth_aperture_fraction_min": 0.20
+  }
+}

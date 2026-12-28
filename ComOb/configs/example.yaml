@@ -1,0 +1,26 @@
+schema: comob-deployment-v1
+mode: object-only
+work_dir: ../outputs/example
+inputs:
+  pools: [/data/qualified-pool]
+runtime:
+  engine_python: ../.venv-engine/bin/python
+  render_python: /envs/render/bin/python
+  blender: /opt/blender/blender
+  container_image: your-render-image
+  container_mounts: [/data, /envs, /opt/blender, /code]
+  container_cpus: 4
+  stage_timeout_seconds: 7200
+simulation:
+  seconds: 30
+  timestep: 0.002
+  quiet_seconds: 3
+generation:
+  interactions: [stacking, leaning, touching, containing, piled]
+  scenes_per_interaction: 1
+  workers: 2
+  max_attempts: 256
+render:
+  gpus: [0]
+  workers_per_gpu: 1
+  include_source_assets: true

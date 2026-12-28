@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="#overview">Overview</a> · <a href="#todo">TODO</a> · <a href="#news">News</a> · <a href="#getting-started">Setup</a> · <a href="#inference">Inference</a> · <a href="#training">Training</a> · <a href="#citation">Citation</a>
+  <a href="#overview">Overview</a> · <a href="#todo">TODO</a> · <a href="#news">News</a> · <a href="#getting-started">Setup</a> · <a href="#comob">ComOb</a> · <a href="#inference">Inference</a> · <a href="#training">Training</a> · <a href="#citation">Citation</a>
 </p>
 
 <a id="overview"></a>
@@ -44,16 +44,15 @@
 - [x] Release the paper and project page.
 - [ ] Release inference code and a runnable single-image example.
 - [ ] Release training and evaluation code with configurations.
-- [ ] Release the ComOb dataset and data preparation tools.
-- [ ] Release ComOb dataset construction code.
+- [x] Release the [ComOb dataset construction code](ComOb/).
+- [ ] Release the ComOb dataset and scene compositions.
 - [ ] Release pretrained model checkpoints.
-
-Pretrained checkpoints are not currently distributed. Release updates will be announced here.
 
 <a id="news"></a>
 
 ## 📰 News
 
+- **2026-12-28** — We released the [ComOb construction pipeline](ComOb/) for physics-based scene generation and RGB-D rendering.
 - **2026-10** — The [project page](https://cvlab-kaist.github.io/Tetris3D/) and examples are available.
 - **2026-10-07** — Our [arXiv preprint](https://arxiv.org/abs/2610.10539) is available.
 
@@ -61,12 +60,22 @@ Pretrained checkpoints are not currently distributed. Release updates will be an
 
 ## 🚀 Getting started
 
-> **Release status:** This repository currently provides the paper, demos, and documentation. Implementation and pretrained checkpoints are not yet available here.
+The [ComOb construction code](ComOb/) is available now. The dataset, training and inference code, and pretrained checkpoints will follow.
 
 ```bash
 git clone https://github.com/cvlab-kaist/Tetris3D.git
-cd Tetris3D
+cd Tetris3D/ComOb
 ```
+
+<a id="comob"></a>
+
+## ComOb dataset construction
+
+[ComOb](ComOb/README.md) uses MuJoCo to settle objects in five types of interaction — stacking, leaning, touching, containing, and piled scenes. You can combine real objects with fixed geometric primitives (`primitive`) or compose scenes entirely from real objects (`object-only`).
+
+Start with the [installation guide](ComOb/README.md#setup) and [example configuration](ComOb/configs/example.yaml). Supply your own meshes or a prepared asset pool. You can [generate and verify scenes on CPU](ComOb/README.md#generate-scenes-on-cpu) before setting up GPU rendering.
+
+The default rendering pipeline produces one to three views per accepted target with RGB, camera-space depth, instance labels, amodal masks, and camera parameters. It also records object poses and physical relations.
 
 To explore the results now, open the [3D scene viewer](https://cvlab-kaist.github.io/Tetris3D/#demos) or the [qualitative comparisons](https://cvlab-kaist.github.io/Tetris3D/#toys4k).
 

@@ -1,0 +1,61 @@
+{
+  "can_contain": {
+    "aperture_diameter_horizontal_fraction_min": 0.1,
+    "basin_depth_height_fraction_min": 0.04,
+    "depth_aperture_fraction_min": 0.2,
+    "depth_normalized_min": 0.06,
+    "depth_object_height_fraction_min": 0.15,
+    "opening_footprint_fraction_min": 0.01,
+    "opening_inradius_cells_min": 2,
+    "rim_height_fraction_min": 0.5
+  },
+  "container_quality": {
+    "capacity_bbox_fraction_min": 0.02,
+    "free_floor_fraction_min": 0.5,
+    "unknown_capacity_bbox_fraction_min": 0.04,
+    "unknown_opening_footprint_fraction_min": 0.12,
+    "wall_coverage_min": 0.85
+  },
+  "name": "bounded-step-square-support-v3",
+  "perforated_container": {
+    "gap_aperture_fraction_max": 0.6,
+    "wall_coverage_min": 0.15
+  },
+  "region_extraction": {
+    "coincident_epsilon": 1e-09,
+    "minimum_headroom_normalized": 0.06
+  },
+  "schema": "comob-region-policy-v1",
+  "semantic_policy": {
+    "unknown_action": "review"
+  },
+  "stack_provider": {
+    "area_footprint_fraction_min": 0.15,
+    "hole_fraction_max": 0.02,
+    "normal_degrees_max": 10.0,
+    "plane_band_fraction": 0.01,
+    "top_band_fraction": 2.0,
+    "usable_area_min": 0.025,
+    "usable_width_fraction_min": 0.15
+  },
+  "support_merging": {
+    "height_step_normalized_max": 0.01,
+    "planar_gap_normalized_max": 0.04,
+    "pose_normal_degrees_max": 2.0,
+    "pose_overlap_fraction_min": 0.8,
+    "proposal_gap_radius_normalized_max": 0.06
+  },
+  "support_quality": {
+    "contact_density_min": 0.45,
+    "unsupported_radius_normalized_max": 0.06,
+    "stable_pose_deviation_degrees_max": 2.0,
+    "usable_area_footprint_fraction_min": 0.1,
+    "background_height_fraction_max": 0.2,
+    "backing_depth_normalized_min": 0.005,
+    "usable_square_area_normalized_min": 0.025
+  },
+  "role_priority": "can_contain_over_stack_provider",
+  "support_backing": {
+    "measure_height_fraction_max": 0.25
+  }
+}

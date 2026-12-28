@@ -1,0 +1,18 @@
+schema: comob-deployment-v1
+mode: object-only
+work_dir: ../outputs/object-only
+inputs:
+  pools: []
+tag:
+  enabled: true
+simulation:
+  seconds: 30.0
+  timestep: 0.002
+  quiet_seconds: 3.0
+generation:
+  interactions: [stacking, leaning, touching, containing, piled]
+  scenes_per_interaction: 2
+  object_size: 0.4
+  size_jitter: 0.1
+  max_size_ratio: 1.5
+  workers: 4

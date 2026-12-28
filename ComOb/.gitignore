@@ -1,0 +1,12 @@
+outputs/
+validation-local/
+.venv*/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.so
+dist/
+configs/local.*
+*.egg-info/
+.cache/
+*.o

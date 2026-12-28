@@ -1,0 +1,565 @@
+{
+  "description": "COMOB-v2 shared engine; COMOB-v3 includes 2026-08-31 counterfactual compile-error fix. Original source trees are untouched.",
+  "files": [
+    {
+      "path": "vendor/comob-v2/configs/admissions/slice-a-development-scope-v1.json",
+      "source": "upstream/engine/comob-v2/configs/admissions/slice-a-development-scope-v1.json",
+      "sha256": "4112d5c587da654bf2507be3ff8f8734112c08b4779dea54b0180c97c4188e4f"
+    },
+    {
+      "path": "vendor/comob-v2/configs/cavity/heightfield-cavity-v2-byte-contract.json",
+      "source": "upstream/engine/comob-v2/configs/cavity/heightfield-cavity-v2-byte-contract.json",
+      "sha256": "187c35c638d61c11873677dbaa5310e0294469b45e6adf044da1dc2f4703a899"
+    },
+    {
+      "path": "vendor/comob-v2/configs/cavity/heightfield-cavity-v2-flood-goldens.json",
+      "source": "upstream/engine/comob-v2/configs/cavity/heightfield-cavity-v2-flood-goldens.json",
+      "sha256": "870f86b6bf7c74a7a631a541f74320d4b8d22eaa9f0c5fa8d639fb575b222928"
+    },
+    {
+      "path": "vendor/comob-v2/configs/cavity/heightfield-cavity-v2-framing.json",
+      "source": "upstream/engine/comob-v2/configs/cavity/heightfield-cavity-v2-framing.json",
+      "sha256": "de558b3954f5f02201e89d67ce2ceaff907842621f0fc8d979dcad572a1e958e"
+    },
+    {
+      "path": "vendor/comob-v2/configs/cavity/heightfield-cavity-v2-join-goldens.json",
+      "source": "upstream/engine/comob-v2/configs/cavity/heightfield-cavity-v2-join-goldens.json",
+      "sha256": "d49d51e75a3524d8e09d9258ac89cae4627f0b1d130abe4cb0aede75c0ff43c0"
+    },
+    {
+      "path": "vendor/comob-v2/configs/cavity/heightfield-cavity-v2.json",
+      "source": "upstream/engine/comob-v2/configs/cavity/heightfield-cavity-v2.json",
+      "sha256": "a3563b6d17b5a322518ea137642200dc9530576614aad7654d4403733ff7e423"
+    },
+    {
+      "path": "vendor/comob-v2/configs/contracts/asset-contract-v1.json",
+      "source": "upstream/engine/comob-v2/configs/contracts/asset-contract-v1.json",
+      "sha256": "52adf2d89804600122e33c59b7b9f5e65eae2d0374462112bfaf0a190bad425a"
+    },
+    {
+      "path": "vendor/comob-v2/configs/contracts/balance-policy-v1.json",
+      "source": "upstream/engine/comob-v2/configs/contracts/balance-policy-v1.json",
+      "sha256": "07cbe47b7256124c6df361c6405a9b8f141e31a54e6515b2571fd7d1fae77207"
+    },
+    {
+      "path": "vendor/comob-v2/configs/contracts/geometry-contract-v1.json",
+      "source": "upstream/engine/comob-v2/configs/contracts/geometry-contract-v1.json",
+      "sha256": "8d6593effff793235407193b19c63d8e34beb05f758cb83765dc3ed1c0db9a1e"
+    },
+    {
+      "path": "vendor/comob-v2/configs/contracts/interaction-contract-v1.json",
+      "source": "upstream/engine/comob-v2/configs/contracts/interaction-contract-v1.json",
+      "sha256": "bbd901ea072ed23b2a80d43bf903ed2f09464b5d0c6c72f8d71f210ff2486d54"
+    },
+    {
+      "path": "vendor/comob-v2/configs/contracts/run-contract-v1.json",
+      "source": "upstream/engine/comob-v2/configs/contracts/run-contract-v1.json",
+      "sha256": "bf4ca738f4ed2a6a23f77fd4bc1f2b4cf0acda0e7ce2c64610aa8d262a6b0ae4"
+    },
+    {
+      "path": "vendor/comob-v2/configs/redesign-v1.json",
+      "source": "upstream/engine/comob-v2/configs/redesign-v1.json",
+      "sha256": "56321de488449e2d8ca515d689bd75f3b4756082243a886c62eb7938b8d609cd"
+    },
+    {
+      "path": "vendor/comob-v2/configs/sources/source-policy-v1.json",
+      "source": "upstream/engine/comob-v2/configs/sources/source-policy-v1.json",
+      "sha256": "e4d9ea2089421ad31cf5b0f6ae8891c20ed49384666b0ba7cc5cdadc98a8b27d"
+    },
+    {
+      "path": "vendor/comob-v2/configs/tags/general-role-contract-v1.json",
+      "source": "upstream/engine/comob-v2/configs/tags/general-role-contract-v1.json",
+      "sha256": "9b54ab5a35c802145be47eadc7a2a4ac7b1facd18f351ca949d6be14aeab3f35"
+    },
+    {
+      "path": "vendor/comob-v2/configs/tags/surface-cavity-contract-v1.json",
+      "source": "upstream/engine/comob-v2/configs/tags/surface-cavity-contract-v1.json",
+      "sha256": "f0d1879c41f865c123ab8c52efd19e76f921e6bed6992f08ebdd94c9f75ae663"
+    },
+    {
+      "path": "vendor/comob-v2/configs/tags/tag-contract-v1.json",
+      "source": "upstream/engine/comob-v2/configs/tags/tag-contract-v1.json",
+      "sha256": "08f48117d566fff39c5cb13974a15584bfb7a85a58ecbe669490fbf8bb28de3e"
+    },
+    {
+      "path": "vendor/comob-v2/configs/tags/tag-projection-golden-100000-v1.json",
+      "source": "upstream/engine/comob-v2/configs/tags/tag-projection-golden-100000-v1.json",
+      "sha256": "b2b3c200926d3fa3ec7d37308d2dd0607aa579c6494d0cc659171847076a4108"
+    },
+    {
+      "path": "vendor/comob-v2/configs/tags/tag-projection-golden-1000000-v1.json",
+      "source": "upstream/engine/comob-v2/configs/tags/tag-projection-golden-1000000-v1.json",
+      "sha256": "5ab2f8ee2f2573b8ae8bac5fc44e213a3ae5b68502014e0adb3565d5b20648c6"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/__init__.py",
+      "sha256": "e7aa4d4a3c23d1f18e6552c064f5c9864724f18451f8f223f0238c8f59ce1d68"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/__main__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/__main__.py",
+      "sha256": "2e8fe1b87de3203ea98212b33fcef3b1a595262e8720c8a81ebebc24dc1a2acc"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/assets/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/assets/__init__.py",
+      "sha256": "2f40658c228180531e0895ab4857a3672c4dc48fe11fb943b203f55e48e96e1d"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/assets/canonical.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/assets/canonical.py",
+      "sha256": "32078147132ceb080cb8f230a369b8470d376c298445a03c0dfe226b002b3be2"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/assets/decoder_lock.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/assets/decoder_lock.py",
+      "sha256": "8f33d7c6f2655b3d8f4941a1ab6e06de9520a11f9b15d12c4f9e3d1037835bfb"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/assets/front_congruence.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/assets/front_congruence.py",
+      "sha256": "93b6b210f87a4bf93ce27be4791021ed2c82e53315383967f898a43f56c51696"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/assets/front_decode.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/assets/front_decode.py",
+      "sha256": "950ee394529e8af9a52dd4792626b01ef0aead990a0c47614089c9ee86ae6602"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/assets/importer.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/assets/importer.py",
+      "sha256": "4eb891ebb5ac19c88a887ea4db77803a2a954210e3272796140bc126f63b8297"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/assets/multiformat.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/assets/multiformat.py",
+      "sha256": "7021491c706a9347b21945be6f3436bdb38135dc7d06396ad4d49d452737785e"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/audit/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/audit/__init__.py",
+      "sha256": "6cb8ca580fa91057cc7611206eec97f27a1c7093c5933cbadbe8b64b43516a99"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/audit/balance_projection.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/audit/balance_projection.py",
+      "sha256": "3a9cdeac8e387e3fd2da30aef8cb224d57761345e9bf304e7ef09d09713ecff2"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/audit/gate_authority.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/audit/gate_authority.py",
+      "sha256": "8aaa88000e9403962995ca45890af13ec1603b4346da468d82d5f7afca17c996"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/audit/gate_raw.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/audit/gate_raw.py",
+      "sha256": "66dd53e00709e5fa691fc9647e2f8574ebbcd054cfe66e3a7dbc067bb17cd480"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/__init__.py",
+      "sha256": "991a514efb8aca9e7d6763e21e7b9800a85208ba32cea90758d09381d050da65"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/admission.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/admission.py",
+      "sha256": "df1f443d0fb62fe0863fb0697b3a0bdf2011310c1149637096957a3992529d05"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/confined_fs.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/confined_fs.py",
+      "sha256": "7fbd51e4baad8edba8734d2f46d62ca3f4170a819a8e70642a67c62992c91ea5"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/front.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/front.py",
+      "sha256": "b95214e02f8306482a1cd7f6ece5739a87f3875b477b43628f4f80a93277f588"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/gltf_bundle.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/gltf_bundle.py",
+      "sha256": "8849b075993d5d8a7199e759afd90019cf3d9ee9884082f745b2f89456e1d300"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/models.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/models.py",
+      "sha256": "e1cca91090a77586caf3d4f47037464917b9b9894ec730ac61114ed234615c6a"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/payload.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/payload.py",
+      "sha256": "11132750c28bddf7ef1543acd193ba2c5a89fea13a9d53b205f4000c2a01c9a1"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/probe.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/probe.py",
+      "sha256": "d5b429765a522a7cdb5783134a1132dda6a3c59e8e1cf53c01d8ef741bd8c23f"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/publication.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/publication.py",
+      "sha256": "976fbd4717944c3de129a48f90568b716a228c24635cf0b9c4116df18253c739"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/snapshot.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/snapshot.py",
+      "sha256": "8c4367d2d0e5884b78fd6f6ed2709d4714adc14c96864115509dd48d3c0ac7cd"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/catalog/trellis.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/trellis.py",
+      "sha256": "d0cba7f3229ae0d772c806fd8bbe95047a52339e1efe2243484c1212a42869b7"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/cli.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/cli.py",
+      "sha256": "3d7b845f6e2e1119f7175c3b2ffd203476d808599ef306d3016fe3d06b63fffb"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/__init__.py",
+      "sha256": "1bede832e8e12b4688a35702c0f5dde507f98a0bd8538477ec62e0725bd2697c"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/admission.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/admission.py",
+      "sha256": "f8d38f5143ba76ad2a522f8b9547f789e25fa3c3aecb13efdadd054bbc82263b"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/authority.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/authority.py",
+      "sha256": "33c965ee57d5b07d41e19995c8ff0e5b1c7e52b64b113d315f0a7ffe67ce24a5"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/balance_policy.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/balance_policy.py",
+      "sha256": "5bed38a86e32de40e79bdcfe9c2370751f5c078e1a4025a384ec41f80241f8b7"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/canonical_json.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/canonical_json.py",
+      "sha256": "53c106d96f81cf28b67ecc9bb560c31e3238ccbf2ddd6d842126da311155d6fa"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/cavity_v2.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/cavity_v2.py",
+      "sha256": "5a4d7634009cafecfc90908c30b2cd683620385032c77f379407669ba6143beb"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/cleanroom.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/cleanroom.py",
+      "sha256": "ccc9d6b59b51e36df48a8e9b1d36bcf8636a0a83d0a2eaf581596f2b5c96a331"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/config.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/config.py",
+      "sha256": "ad39925fef6bcbed4b95a39a1b73d50b9ccff1f582b58b25c501d38f6182417f"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/contract_data.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/contract_data.py",
+      "sha256": "410bdf973d849006809b94506495fd74f1f20c5950703a6567c1371a78550f98"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/counters.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/counters.py",
+      "sha256": "b424b7f368993cc3c22f37f6249b1341a14aecee90f54e086b84c6c255905039"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/cv2z.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/cv2z.py",
+      "sha256": "76ba360fe4807bc7de898de0b53eca05cf84574b992707ef31d48ff68916af71"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/environment_lock.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/environment_lock.py",
+      "sha256": "ed762c4087c94b6c063d15cf98a280b0a0b5f3efbdc60bcda1a519c788459488"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/errors.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/errors.py",
+      "sha256": "9feaf8bc58ac21b83c0f7a4ad30063fbded849e5b177e44521cd3578453f1159"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/hashing.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/hashing.py",
+      "sha256": "06b9cd886f5b42a63d2551d57ba202be5801e2228c1849c82170412d85022694"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/identifiers.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/identifiers.py",
+      "sha256": "5e5c70ecdbd94144f4550d1241b5de7035140574ea89cf1574d8f947b19f5eac"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/rational.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/rational.py",
+      "sha256": "f01743dceda0e5286c6393e9b36a92dac5c7696e4fa8eacbae74c9dfb4924cad"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/scale.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/scale.py",
+      "sha256": "abe893cb630a8adb3bb1467739429d89374c34077c39e7d963a49b8fdcbf5860"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/scene.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/scene.py",
+      "sha256": "d90e1f6941d36c5e88a1acab311722632ae36b254d7540c810983afd9db1f281"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/schemas.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/schemas.py",
+      "sha256": "dcdb6849e77acb7190bc64fa084ebefae879b64645e4c86edff670c5da62782d"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/contracts/transforms.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/transforms.py",
+      "sha256": "cd0a268ed1289f8e895c0c95d46a129d4af2bdfd779545a507c73c0e40f0e8bb"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/descriptors/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/descriptors/__init__.py",
+      "sha256": "2e1d650313454f28e6f422dcc7f1b92dbaf816e4e17da055316c12d8f8b2d729"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/descriptors/cavity.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/descriptors/cavity.py",
+      "sha256": "f65d7af31fd5ec8fcedeabf812d4a30ed35ac79184d22872c68816a87972d483"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/descriptors/core.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/descriptors/core.py",
+      "sha256": "cc3a37fbf4db1cd135b2a1885716cca205f5343f0f14490b2ffdb5a2fa2d47b0"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/descriptors/proxy.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/descriptors/proxy.py",
+      "sha256": "65d749ec334fcdadec0ddf27872a091697cb1759bcf4276074c33e2873922bef"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/descriptors/tag_bridge.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/descriptors/tag_bridge.py",
+      "sha256": "e7447358ebcce92eab24dd08fdca1f5d4468811c8305415a11854f81c9b3c1b5"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/__init__.py",
+      "sha256": "1e4b651482d6c505a0e5c4d98a06ade6ed6a31b727b95744ea2ba767a35041ae"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/authority.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/authority.py",
+      "sha256": "d5e012afcb680b08786f3202d99749b1dbea3a0393dc11b20a33d1181be05f5d"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/bvh.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/bvh.py",
+      "sha256": "341b2f14b5d17931d73f690c41ac1ddc22edd7186a72b5b3271aa9f2d417639f"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/cavity.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/cavity.py",
+      "sha256": "3be9172db2299d5468758eda074a90fe484e6a6d8ae8e1e3450038b45ba3a078"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/exact.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/exact.py",
+      "sha256": "430bc533dee742a47dd9731e139540abfb273ebe1ddfb41d0ee0a0476d054794"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/heightfield_v2.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/heightfield_v2.py",
+      "sha256": "a7d5d2b804197214029e7d9909402d730b6185e0998ebe1624efd694e0efc107"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/patches.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/patches.py",
+      "sha256": "27b634ba6a4d9f7ff6016b9181c927485c73b6d5cc9ad3ec0549ed468ee6e72c"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/polygons.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/polygons.py",
+      "sha256": "673429e0cfcbb7dadc74ce80637b4edb3d44dfc29229d2352ea5fee049859a8b"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/sampling.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/sampling.py",
+      "sha256": "7754b2abc5498fd280c3dbef27ae801f3954c74c7d8d8110e3881780efd2875b"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/triangles.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/triangles.py",
+      "sha256": "2c74c2d1bfc8cddfe3c169a387a50aa7877edd20eb6d7e673ac03ea1630af95a"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/geometry/winding.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/geometry/winding.py",
+      "sha256": "c32927cffa41a366b4d10707b4dc989e28ec5658c1ff485073f3741d12a22963"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/interactions/__init__.py",
+      "sha256": "898b1ad72c6ed09476d6b01cad07fb5ca3d92c277a9221ca30a0972abc3812b7"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/classifier.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/interactions/classifier.py",
+      "sha256": "33a66e7c8bb1ec04718ec4f9dd73035334cc166e637fae2d8b1edfc2c7979a64"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/containment.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/interactions/containment.py",
+      "sha256": "72c1f6cbc4c6458b291bac5778300d8ce35a5938209bdf8a2c6d5cbba84f6373"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/evidence.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/interactions/evidence.py",
+      "sha256": "16b1d041d747ce89c2e586f32d8190254a6b25c267e216e926577d1ad19db106"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/reducer.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/interactions/reducer.py",
+      "sha256": "745ced67c3b832ed8dfe6d0ae31663fa40325c82edc7507c43b9cfbc6b271c6c"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/relations.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/interactions/relations.py",
+      "sha256": "cb6570772731d13ac3cb992f17f31c057f41d70bf61f5a27da70e0137cb15e72"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/robdd.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/interactions/robdd.py",
+      "sha256": "17e897c5ac3c43f5daa171df7a291dec29d307d21e2e66b4aff67f59bfc31581"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/__init__.py",
+      "sha256": "25f0c085ac5dbe1a144bc1cab189568b075888f9b290718380a11024cfaedbf4"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/catalog_artifacts.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/catalog_artifacts.py",
+      "sha256": "742eed4493691cb9cff40f1f64aecf5d442f24629480043387b12d1cc9515d90"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/checkpoint_statistics.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/checkpoint_statistics.py",
+      "sha256": "d53cc658c35fdbf8dc4de5e80b439ce65caf4ebccac9804d0c1532bd91451be5"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/composition.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/composition.py",
+      "sha256": "c0c6146022305fe2e87c113f44d676d677f2538f8766d4daecda987825563f10"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/composition_cache.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/composition_cache.py",
+      "sha256": "4729515c4bc77af5bb89d013f74ea8d188e7a7577b3fa22233c4a19519f4c710"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/examples.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/examples.py",
+      "sha256": "528b11f48ed8e9315559cb8760fa34d58d90ee73c529ecae5e2778defebf1ff1"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/membership.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/membership.py",
+      "sha256": "f790aaf4758f9b8ea30ff968228fd778ccd931488a359324fe2938af864b7cab"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/statistics.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/statistics.py",
+      "sha256": "2efc94c8e911b852f02b28286f01a8515ca2e34ecc6e350c7b09c3bb1c2a1eeb"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/statistics_v2.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/statistics_v2.py",
+      "sha256": "0912e44e76962ebf4ccd0049898ce09732d1a612703bbd9211338a1df5c16d96"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/tagging.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/tagging.py",
+      "sha256": "d6cfaf0988d4da41eada775e66f83960686d68f478886531024a39c7f61ac623"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/tagging_v2.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/pipeline/tagging_v2.py",
+      "sha256": "a11f6b188906bc19d183733e98ada54e63fde30f7b5a11384659c5bf853179af"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/scheduler/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/scheduler/__init__.py",
+      "sha256": "405a7b9b1cf3d589eff167e2b6ff4e460fe306b5d38c0d80af471b90b621d826"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/scheduler/resume_state.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/scheduler/resume_state.py",
+      "sha256": "df45a6c15c89edce08420a1a14645b343fd34b8e56c7181af418778692c6ef3f"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/tags/__init__.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/tags/__init__.py",
+      "sha256": "fccd9f4fd148c47a8e3633b4a2ac64bfdac9e4f9ba418a76541bb14e95286589"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/tags/contract.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/tags/contract.py",
+      "sha256": "7a8217c12797121cc219ad5e194871326f9b9041d6aeac54aa9a020ae9e679ae"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/tags/essential.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/tags/essential.py",
+      "sha256": "743e90b1a756fc6f9b91862175dc9ccba7c5511bac699ec2e55e4f236009f65f"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/tags/evaluator.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/tags/evaluator.py",
+      "sha256": "f0f3ff7daf2b2cd8ad524aef95b8db9a0dd8aaebfaf5ad516ad1c29ecbd85ac0"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/tags/general.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/tags/general.py",
+      "sha256": "1dfce18bb37af78babb977291e87d6fe8d8f479ee9c6b7c3b7b4046f0f5dbc29"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/tags/projection.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/tags/projection.py",
+      "sha256": "2632b8558b12222df14c627aa1053a0e112b2c82e5a3ba0b8bf8107e5a0b24c7"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/tags/surface_cavity.py",
+      "source": "upstream/engine/comob-v2/src/comob_v2/tags/surface_cavity.py",
+      "sha256": "fe049bbd6dd00d3fd70f13d89a8156e9abab96a6701dab9863e4660c50bf3de2"
+    },
+    {
+      "path": "vendor/comob-v3/src/comob_v3/__init__.py",
+      "source": "upstream/__init__.py",
+      "sha256": "54ccc1e9c1e2d23247576110347e4824dd90bf943da46befe32dc23621cda2b5"
+    },
+    {
+      "path": "vendor/comob-v3/src/comob_v3/appearance.py",
+      "source": "upstream/appearance.py",
+      "sha256": "f5a47070e12587405cd9e2f3c52c3e40fbdad353e2c35ce94a4b8e7d509ad92e"
+    },
+    {
+      "path": "vendor/comob-v3/src/comob_v3/dashboard.py",
+      "source": "upstream/dashboard.py",
+      "sha256": "8970884198238ab9f31091013d0b72f271aa077777e6b9e4e5fa58f25ca73366"
+    },
+    {
+      "path": "vendor/comob-v3/src/comob_v3/primitives.py",
+      "source": "upstream/primitives.py",
+      "sha256": "eee797dbf51d8d26d559b2e2972829e8064913fa8898db0505f7c1bcec8f7586"
+    },
+    {
+      "path": "vendor/comob-v3/src/comob_v3/simulation.py",
+      "source": "upstream/simulation.py",
+      "sha256": "c923914adc6702a53198e62caf662ee01e7063eb3e5cbb8a12587094f4f94a2b"
+    },
+    {
+      "path": "vendor/comob-v3/src/comob_v3/v2_bridge.py",
+      "source": "upstream/v2_bridge.py",
+      "sha256": "5211e1c49458e1ae976cb92ae42b08e481af944cbacf1b63db67c5ff6555b606"
+    }
+  ]
+}

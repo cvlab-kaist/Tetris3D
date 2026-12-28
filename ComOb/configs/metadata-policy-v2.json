@@ -1,0 +1,32 @@
+{
+  "schema": "comob-metadata-role-policy-v2",
+  "name": "usable-surfaces-purposeful-containers-v2",
+  "stack_provider": {
+    "normal_degrees_max": 10.0,
+    "plane_band_fraction": 0.01,
+    "top_band_fraction": 2.0,
+    "area_footprint_fraction_min": 0.08,
+    "usable_width_fraction_min": 0.12,
+    "usable_area_min": 0.025,
+    "hole_fraction_max": 0.02
+  },
+  "can_contain": {
+    "basin_depth_height_fraction_min": 0.04,
+    "opening_footprint_fraction_min": 0.01,
+    "opening_inradius_cells_min": 2,
+    "aperture_diameter_horizontal_fraction_min": 0.10,
+    "rim_height_fraction_min": 0.50,
+    "depth_normalized_min": 0.06,
+    "depth_object_height_fraction_min": 0.15,
+    "depth_aperture_fraction_min": 0.20
+  },
+  "semantic_policy": {"unknown_action": "review"},
+  "perforated_container": {"wall_coverage_min": 0.15, "gap_aperture_fraction_max": 0.60},
+  "container_quality": {
+    "wall_coverage_min": 0.85,
+    "free_floor_fraction_min": 0.50,
+    "capacity_bbox_fraction_min": 0.02,
+    "unknown_opening_footprint_fraction_min": 0.12,
+    "unknown_capacity_bbox_fraction_min": 0.04
+  }
+}

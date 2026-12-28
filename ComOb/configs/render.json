@@ -1,0 +1,155 @@
+{
+  "appearance": {
+    "emission_strength": 0.8,
+    "exposure": 0.0,
+    "film_transparent": true,
+    "gamma": 1.0,
+    "lighting_mix": [
+      {
+        "lighting": {
+          "ambient_strength": 0.08,
+          "elevation_bias": 0.95,
+          "shadows": false,
+          "sun_energy": 4.57
+        },
+        "name": "B",
+        "shader": "uniform-lit",
+        "weight": 1
+      },
+      {
+        "lighting": {
+          "ambient_strength": 0.02,
+          "elevation_bias": 1.0,
+          "shadows": false,
+          "sun_energy": 5.14
+        },
+        "name": "C",
+        "shader": "uniform-lit",
+        "weight": 1
+      },
+      {
+        "lighting": {
+          "backbone_total_strength": 1.5
+        },
+        "name": "D",
+        "shader": "backbone-random",
+        "weight": 1
+      }
+    ],
+    "look": "None",
+    "scene_webp_color_mode": "RGBA",
+    "shader": "mixed",
+    "surface": {
+      "roughness": 0.55,
+      "specular": 0.35
+    },
+    "target_webp_color_mode": "RGBA",
+    "view_transform": "Standard",
+    "webp_quality": 95
+  },
+  "camera_policy": {
+    "azimuth_bins": 18,
+    "camera_floor_margin": 0.02,
+    "candidate_count": 144,
+    "candidate_preview_resolution": 128,
+    "elevation_bins": 8,
+    "elevation_mixture": {
+      "low_candidate_fraction": 0.2,
+      "low_range_degrees": [
+        -10,
+        20
+      ],
+      "main_range_degrees": [
+        20,
+        85
+      ]
+    },
+    "elevation_range_degrees": [
+      -10.0,
+      85.0
+    ],
+    "far_clip": 20.0,
+    "fov_range_degrees": [
+      35.0,
+      75.0
+    ],
+    "framing_scope": "complete_scene",
+    "look_at_jitter_fraction": 0.12,
+    "near_clip": 0.01,
+    "policy_version": "comob-target-camera-stratified-v2",
+    "radius_hyperparameters": [
+      2.4,
+      2.68,
+      2.96,
+      3.24
+    ],
+    "radius_jitter_fraction": 0.08,
+    "resolution": 768
+  },
+  "dataset_name": "comob_render_v1",
+  "rendering": {
+    "blender_cpu_threads_per_process": 2,
+    "blender_engine": "CYCLES",
+    "candidate_prepass_backend": "nvdiffrast_depth",
+    "candidate_prepass_batch_size": 16,
+    "candidate_prepass_processes_per_gpu": 1,
+    "candidate_preview_samples": 1,
+    "cycles_samples": 4,
+    "cycles_use_denoising": false,
+    "depth_background": 65504.0,
+    "eevee_taa_samples": 16,
+    "gpus": [
+      0
+    ],
+    "pipeline": "fast_raster_v1",
+    "processes_per_gpu": 1,
+    "resume": true,
+    "rgb_engine": "BLENDER_EEVEE_NEXT",
+    "tight_framing_fallback": {
+      "enabled": true,
+      "policy_version": "complete-scene-forward-camera-v1"
+    }
+  },
+  "resolution": 768,
+  "run_seed": 20261211,
+  "scene_count": 0,
+  "schema": "comob-render-smoke-config-v1",
+  "view_safety": {
+    "all_view_tiers": true,
+    "frustum_scope": "complete_scene",
+    "furniture_context": "at_least_one_other_object",
+    "interaction_context": "all_other_objects",
+    "minimum_context_frame_fraction": 0.0,
+    "minimum_context_visible_fraction": 0.0,
+    "policy_version": "whole-target-frustum-soft-context-v2",
+    "preferred_context_frame_fraction": 0.002,
+    "preferred_context_visible_fraction": 0.2,
+    "tabletop_context": "all_other_objects",
+    "target_border_margin_pixels": 4
+  },
+  "view_selection": {
+    "context_preference_weight": 0.25,
+    "diverse_view_scoring": "novelty-visible-area-soft-v1",
+    "maximum_views": 2,
+    "maximum_visible_outside_amodal_pixels_final": 0,
+    "maximum_visible_outside_amodal_pixels_preview": 4,
+    "minimum_amodal_pixels_preview": 64,
+    "minimum_views": 1,
+    "novelty_stop_threshold": 0.0,
+    "reject_border_touch": true,
+    "representative_view_scoring": "visible-area-soft-v1",
+    "require_unoccluded_view": true,
+    "visibility_percent_bins": 100,
+    "visible_fraction_range": [
+      0.5,
+      0.9
+    ],
+    "weights": {
+      "camera_direction": 0.4,
+      "fov": 0.1,
+      "look_at": 0.1,
+      "mask_iou_distance": 0.3,
+      "radius": 0.1
+    }
+  }
+}

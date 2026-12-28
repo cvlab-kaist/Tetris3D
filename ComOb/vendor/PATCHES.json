@@ -1,0 +1,23 @@
+{
+  "revision": "2026-12-01-v5-source-envelope",
+  "files": [
+    {
+      "path": "vendor/comob-v2/src/comob_v2/pipeline/composition.py",
+      "original": "vendor/originals/comob-v2/pipeline/composition.py",
+      "original_sha256": "c0c6146022305fe2e87c113f44d676d677f2538f8766d4daecda987825563f10",
+      "patched_sha256": "4fce2d8170ef150bee83fd3030a3e5eb70237bf6e11cda205fb79db11df68af3"
+    },
+    {
+      "path": "vendor/comob-v2/src/comob_v2/interactions/reducer.py",
+      "original": "vendor/originals/comob-v2/interactions/reducer.py",
+      "original_sha256": "745ced67c3b832ed8dfe6d0ae31663fa40325c82edc7507c43b9cfbc6b271c6c",
+      "patched_sha256": "ff8a6a9bf33f6684ab2a54c20925b329d0619a4b0439c2748d9224ea2b1f20d7"
+    },
+    {
+      "path": "vendor/comob-v3/src/comob_v3/simulation.py",
+      "original": "vendor/originals/comob-v3/simulation.py",
+      "original_sha256": "c923914adc6702a53198e62caf662ee01e7063eb3e5cbb8a12587094f4f94a2b",
+      "patched_sha256": "7d8c88c32545a18b0f6066ae5acc014711932b08de164b3140e30ea0dacb6606"
+    }
+  ]
+}

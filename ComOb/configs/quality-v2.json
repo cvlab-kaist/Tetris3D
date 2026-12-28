@@ -1,0 +1,48 @@
+{
+  "composition": {
+    "maximum_object_role_attempts": 16,
+    "piled_settle_steps": 4000,
+    "quiet_steps": 60,
+    "settle_steps": 500,
+    "timestep_seconds": 0.002
+  },
+  "schema": "comob-v2-redesign-v1",
+  "stable_standing": {
+    "angular_speed_max_rad_s": 0.12,
+    "candidate_limit": 6,
+    "linear_speed_max_m_s": 0.025,
+    "maximum_angle_drift_degrees": 12.0,
+    "maximum_xy_drift_fraction": 0.04,
+    "penetration_tolerance_m": 0.001,
+    "proxy_vertex_limit": 1024,
+    "quiet_steps": 60,
+    "settle_steps": 500,
+    "timestep_seconds": 0.002
+  },
+  "stack_provider": {
+    "normal_duplicate_cosine": 0.985,
+    "witness_limit": 6
+  },
+  "tagging": {
+    "shard_size": 1000,
+    "task_timeout_seconds": 60.0
+  },
+  "version": 1,
+  "source_geometry": {
+    "policy": "source-surface-quality-v2",
+    "stack_provider": {
+      "normal_degrees_max": 3.0,
+      "plane_band_fraction": 0.0025,
+      "top_band_fraction": 0.03,
+      "area_footprint_fraction_min": 0.08,
+      "usable_width_fraction_min": 0.12,
+      "usable_area_min": 0.025,
+      "hole_fraction_max": 0.02
+    },
+    "can_contain": {
+      "depth_normalized_min": 0.06,
+      "depth_object_height_fraction_min": 0.15,
+      "depth_aperture_fraction_min": 0.2
+    }
+  }
+}
