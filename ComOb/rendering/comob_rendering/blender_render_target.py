@@ -774,17 +774,7 @@ def _signed_axis_align(
         if (overlap, -bounds_error) > (best_overlap, -best_bounds_error):
             best_overlap = overlap
             best_bounds_error = bounds_error
-        # Source importers can retain/remove duplicated seam vertices
-        # differently from the immutable cache even when the rendered surface
-        # is identical, so an exact vertex-set match is too strict.
-        #
-        # Lowered from 0.99 to 0.98 after a 500-scene run rejected 17 targets
-        # (3.4%), 6 of them in 0.9826-0.9896 with bounds_error 1.5e-8..4.7e-8 --
-        # three orders under the 2.0e-5 gate, i.e. the geometry landed exactly
-        # and only the seam-vertex count differed. The known skinned-pose
-        # failure sits at ~0.968, so 0.98 still separates it. Everything below
-        # stays rejected: the next cases down are 0.92 and 0.9156, which are a
-        # different surface rather than a reindexed one.
+        # Importers can split seam vertices differently while preserving the surface. Check both overlap and bounds.
         if overlap >= 0.98 and bounds_error <= 2.0e-5:
             return axis, overlap, bounds_error
         if bounds_error <= 2.0e-5:
@@ -819,8 +809,7 @@ def _flatten_material_to_diffuse(material: bpy.types.Material) -> None:
         for socket, value in (
             ("Metallic", 0.0),
             ("Roughness", _LIT_ROUGHNESS),
-            # 4.x renamed this; accept both so the flattening cannot silently
-            # skip the one socket that matters most here.
+            # Blender 4 renamed this material socket.
             ("Specular IOR Level", _LIT_SPECULAR),
             ("Specular", _LIT_SPECULAR),
             ("Sheen Weight", 0.0),
@@ -1002,7 +991,6 @@ def _load_appearance_object(
                 )
                 alignment_mode = "flat-static-hierarchy"
             except RuntimeError:
-                # An optimization must not remove the original import path.
                 aligned = import_and_align(restore_glb_static_pose=False)
         else:
             aligned = import_and_align(restore_glb_static_pose=False)
@@ -1095,10 +1083,7 @@ def _load_appearance_object(
                 obj.data.materials[slot_index] = fallback_material
                 material = fallback_material
             if material.as_pointer() not in converted_materials:
-                # Under the lit contract the source Principled BSDF is what we
-                # want -- moving Base Color to Emission would make the light rig
-                # a no-op -- but its specular/metal terms are flattened so the
-                # rendered colour stays the albedo.
+                # Retain source albedo and remove specular highlights.
                 if _ACTIVE_SHADER != "emission-unlit":
                     _flatten_material_to_diffuse(material)
                 else:
@@ -1441,22 +1426,7 @@ _LIGHT_DIRECTIONS = tuple(
 
 
 def _configure_uniform_lighting(scene: bpy.types.Scene, config: dict[str, Any]) -> None:
-    """Even world-space illumination for the shaded appearance contract.
-
-    A perfectly uniform environment gives every surface point the same
-    irradiance regardless of its normal, so an isotropic rig renders as flat as
-    the unlit shader -- which is what the first version did. Form needs the
-    incident light to vary with direction, so the twelve icosahedral suns are
-    weighted towards a key direction: `elevation_bias` 0 keeps the old
-    isotropic rig, 1 lights the object only from the key side.
-
-    The rig is fixed in world space and fully deterministic: the same object
-    renders with the same shading from every camera, which is the property the
-    emission-unlit contract had and the reason not to attach lights to the view.
-    Shadows stay off by default -- they would make one object's appearance
-    depend on what happens to sit near it, and the occlusion signal is already
-    carried exactly by the instance and amodal masks.
-    """
+    """Weight a fixed set of directional lights toward a configurable key direction."""
 
     appearance = config["appearance"]
     lighting = appearance.get("lighting", {})
@@ -1471,12 +1441,7 @@ def _configure_uniform_lighting(scene: bpy.types.Scene, config: dict[str, Any]) 
     background.inputs["Strength"].default_value = ambient
     scene.world = world
 
-    # Ambient occlusion is the one shape cue that survives an untextured
-    # surface: it darkens creases and contacts from geometry alone, so a flat
-    # colour object still reads as solid. It is also view-independent, which
-    # the directional term is not, so it does not reintroduce the per-camera
-    # appearance the unlit contract avoided. Distance is in render-world units
-    # and the scene is normalised into a unit cube.
+    # Ambient occlusion adds shape cues to untextured surfaces.
     occlusion = float(lighting.get("ambient_occlusion", 0.0))
     if occlusion > 0.0:
         scene.eevee.use_gtao = True
@@ -1512,16 +1477,7 @@ def _configure_uniform_lighting(scene: bpy.types.Scene, config: dict[str, Any]) 
 def resolve_lighting_variant(
     config: dict[str, Any], scene_id: str, target_id: str
 ) -> dict[str, Any]:
-    """Pick this target's lighting variant from the configured mix.
-
-    Mixing rigs spreads the corpus over several illumination distributions
-    instead of committing to one. The draw is per target rather than per view so
-    a target's views stay under one rig -- except the backbone rig, which
-    re-randomises per view by its own design.
-
-    Deterministic: the draw is a sha256 of (run_seed, scene, target), never
-    Python hash(), so a rerun reproduces the same assignment.
-    """
+    """Choose a lighting preset deterministically from the scene, target and run seed."""
 
     appearance = config["appearance"]
     mix = appearance.get("lighting_mix")
@@ -1579,20 +1535,7 @@ def lighting_seed(config: dict[str, Any], scene_id: str, target_id: str, view: i
 def configure_backbone_lighting(
     scene: bpy.types.Scene, config: dict[str, Any], view: dict[str, Any]
 ) -> None:
-    """Reproduce the Pixal3D backbone's per-view random point-light rig.
-
-    Ported from data_toolkit/blender_script/render_cond.py::init_random_lighting
-    so this corpus can be rendered under the same illumination distribution the
-    backbone trains its conditional views on: 1-3 point lights on an
-    upward-biased random direction with soft shadows, an energy budget split
-    between the lights and the residual environment, and inverse-square
-    compensation so distance does not change exposure.
-
-    The backbone seeds this from global RNG state; here it is seeded from
-    (run_seed, scene, target, view) so a rerun reproduces the same lighting
-    exactly. That keeps the corpus deterministic without changing the
-    distribution being sampled from.
-    """
+    """Sample per-view point lights based on the Pixal3D init_random_lighting routine."""
 
     for obj in [o for o in bpy.data.objects if o.type == "LIGHT"]:
         bpy.data.objects.remove(obj, do_unlink=True)

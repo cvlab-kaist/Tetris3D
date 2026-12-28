@@ -28,7 +28,6 @@ def environment(config):
         COMOB_BAKE_PYTHON=config['runtime']['engine_python'],
         COMOB_V2_SRC=str(ROOT/'vendor/comob-v2/src'),COMOB_V3_SRC=str(ROOT/'vendor/comob-v3/src'))
     env['PYTHONPATH']=os.pathsep.join(str(p) for p in [ROOT,ROOT/'src',ROOT/'vendor/comob-v2/src',ROOT/'vendor/comob-v3/src',ROOT/'rendering'])
-    # A different process imports each Tetris3D flavor; do not inherit a pixal3d tree.
     if config['runtime']['container_image']:
         env['BLENDER_CONTAINER_IMAGE']=config['runtime']['container_image']
         env['BLENDER_CONTAINER_MOUNTS']=os.pathsep.join(config['runtime']['container_mounts'])
@@ -111,7 +110,7 @@ def command(config, stage, resolved):
     return [engine if stage in ('prepare-render','interaction-pool') else render,ROOT/'deploy_worker.py',stage,'--config',resolved]
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description='Portable CoMoB → Tetris3D raw dataset pipeline',allow_abbrev=False)
+    p=argparse.ArgumentParser(description='Build and verify a ComOb RGB-D dataset',allow_abbrev=False)
     p.add_argument('stage',choices=('plan','doctor','run',*STAGES))
     p.add_argument('--config',type=Path,required=True)
     p.add_argument('--set',action='append',default=[],metavar='SECTION.KEY=JSON_VALUE')

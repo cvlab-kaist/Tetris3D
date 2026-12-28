@@ -37,6 +37,8 @@
 - **Objects that fit:** model interactions such as support, containment, and leaning during generation.
 - **Complete, separate meshes:** recover individual objects together with their placement in a shared scene.
 
+Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tetris3D/#demos) and [compare results across methods](https://cvlab-kaist.github.io/Tetris3D/#toys4k) on the project page.
+
 <a id="todo"></a>
 
 ## 📌 TODO
@@ -45,7 +47,7 @@
 - [ ] Release inference code and a runnable single-image example.
 - [ ] Release training and evaluation code with configurations.
 - [x] Release the [ComOb dataset construction code](ComOb/).
-- [ ] Release the ComOb dataset and scene compositions.
+- [ ] Release the ComOb dataset used to train Tetris3D and the scene compositions.
 - [ ] Release pretrained model checkpoints.
 
 <a id="news"></a>
@@ -60,7 +62,7 @@
 
 ## 🚀 Getting started
 
-The [ComOb construction code](ComOb/) is available now. The dataset, training and inference code, and pretrained checkpoints will follow.
+The [ComOb construction code](ComOb/) is available now. Training code, inference code, and pretrained checkpoints are coming soon.
 
 ```bash
 git clone https://github.com/cvlab-kaist/Tetris3D.git
@@ -77,7 +79,7 @@ Start with the [installation guide](ComOb/README.md#setup) and [example configur
 
 The default rendering pipeline produces one to three views per accepted target with RGB, camera-space depth, instance labels, amodal masks, and camera parameters. It also records object poses and physical relations.
 
-To explore the results now, open the [3D scene viewer](https://cvlab-kaist.github.io/Tetris3D/#demos) or the [qualitative comparisons](https://cvlab-kaist.github.io/Tetris3D/#toys4k).
+**We will release the ComOb dataset used to train Tetris3D.** The download link will appear here.
 
 ## Inference
 

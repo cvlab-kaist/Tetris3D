@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Seal a COMOB render corpus with pair, file, camera, and geometry identity.
-
-Collection fans out over worker processes (--workers, default 32): the original
-single-threaded walk read ~25 GB of per-scene JSON at ~12 MB/s and then spent
-tens of minutes building ~950k pair dicts in one interpreter, which put a
-366k-scene seal at 40+ minutes with no visible progress. Workers now return
-canonically-serialized JSONL lines, so the parent only merges bytes, keeps a
-progress line on stderr, and stays at a few hundred MB of memory instead of
-12 GB. Every published record and manifest field is unchanged.
-"""
+"""Collect per-scene records in parallel and seal the ComOb corpus manifest."""
 
 from __future__ import annotations
 
@@ -85,12 +76,7 @@ def _write_jsonl_lines(path: Path, lines: Iterable[bytes]) -> dict[str, Any]:
     }
 
 
-# Payload suffixes whose content hashing is skipped. Hashing every published
-# image made sealing read the whole ~1 TB corpus (~3 h at the measured
-# 90 MB/s) for a provenance record nobody consumes: the downstream pilot does
-# its own exact pair/hash sealing, and the operator ruled the corpus immutable
-# (2026-08-23). Existence and size are still asserted for every artifact, and
-# small JSON contracts keep their content hashes.
+# Record size and existence for image payloads. Hash the JSON metadata separately.
 _UNHASHED_PAYLOAD_SUFFIXES = {".webp", ".exr", ".png"}
 
 
@@ -158,10 +144,7 @@ def _camera_contract(config: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-# ---------------------------------------------------------------------------
-# Worker-side collection. Each worker handles whole scenes and returns
-# serialized JSONL lines plus counters; the parent only merges.
-# ---------------------------------------------------------------------------
+# Workers return serialized scene records and counters for the parent to merge.
 
 _W: dict[str, Any] = {}
 
@@ -668,9 +651,7 @@ def main() -> int:
         },
     }
     _atomic_json(corpus_root / "manifest.json", manifest)
-    # The manifest embeds the full prepare_rejected_scenes list (31k+ rows for
-    # an operator cutoff), so echo only the decision surface instead of the
-    # multi-megabyte document the old version dumped.
+    # Keep the full rejection list in the manifest.
     summary = {
         "complete": complete,
         "sealed": complete,

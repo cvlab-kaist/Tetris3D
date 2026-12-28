@@ -22,7 +22,7 @@ class ProximityIndex:
             self.buckets[member] = buckets
 
     def pairs(self, data, left, right, tolerance):
-        """Return exactly the old sphere-overlap pairs, in the old order."""
+        """Return overlapping sphere pairs in deterministic order."""
         model = self.model
         first, second = self.indices[left], self.indices[right]
         slack = tolerance * 1.01 + 1e-9

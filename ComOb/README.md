@@ -2,6 +2,8 @@
 
 Build scenes with **stacking, leaning, touching, containing, and piled** interactions. MuJoCo settles objects before the pipeline checks their contacts and physical relations. In `primitive` mode, real objects interact with fixed geometric scaffolds. In `object-only` mode, all real objects can be targets.
 
+We plan to release the ComOb dataset used to train Tetris3D. Until then, you can generate scenes with your own assets.
+
 ## Setup
 
 Run the following commands from `ComOb/` on Linux with Python 3.11 and a C/C++ compiler. Dataset construction works independently of the Tetris3D model.
@@ -29,6 +31,8 @@ python deploy.py run --config configs/local.yaml --stages prepare,tag,interactio
 WORK="$(realpath outputs/example)"  # Adjust if you changed work_dir.
 python scripts/verify_run.py "$WORK/generation"
 ```
+
+For a reproducibility check, use a fresh work directory, a fixed seed and `--workers 1`. With multiple workers, parallel reservations can change which objects the sampler selects.
 
 Check `generation/summary.json` for accepted, failed, and pending counts. Each interaction has a separate quota. The verifier checks the recorded simulation steps, scene hashes, relation graph, and ground and contact evidence. It does not rerun the simulation.
 

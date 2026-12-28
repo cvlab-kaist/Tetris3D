@@ -15,9 +15,6 @@ from .metadata_semantics import build_index
 from .workers import bounded_map
 
 WORK = ROOT / "outputs/metadata"
-PINNED = ("Sofa_bcfc7aa7-555f-4b9f-b242-2b78b4e6bd7e", "Cabinet_Shelf_Desk_5aa1b510-1f7f-4cc8-a018-b92c395afec1",
-          "B07QFRS812", "B07RJFG359", "B07G34HDQL", "B07G341G97", "Bed_0c669d87-9e77-41ff-81c4-d7abcb4207e7",
-          "Cabinet_Shelf_Desk_2e731c41-1add-4d54-aca6-74d3d1524e45", "Others_c0c851cf-236e-4f80-9283-506c7ce37bec")
 
 
 def connect(path):
@@ -34,7 +31,7 @@ def discover(db, source, limit=None):
     with sqlite3.connect(f"file:{source}/queue.sqlite3?mode=ro", uri=True) as original:
         rows = original.execute("SELECT dataset,object_id,receipt,roles FROM jobs WHERE state='done'").fetchall()
         source_failures = dict(original.execute("SELECT dataset,count(*) FROM jobs WHERE state='failed' GROUP BY dataset"))
-    rows.sort(key=lambda x: (x[1] not in PINNED, not json.loads(x[3])["can_contain"], digest([x[0], x[1]])))
+    rows.sort(key=lambda x: (not json.loads(x[3])["can_contain"], digest([x[0], x[1]])))
     if limit is not None:
         rows = rows[:limit]
     before = db.total_changes
@@ -159,11 +156,6 @@ def run(args):
                 atomic_json(output / "exports.json", exports)
                 atomic_json(root / "current.json", {"selection_identity": identity, "profile": str(output), "exports": exports})
                 dirty = False
-            if args.public:
-                from .metadata_role_gallery import build, publication
-                marker, public_identity = publication(output, args.public)
-                if not marker.exists() or read_json(marker) != public_identity:
-                    build(output, args.public, root / "status.json")
             current = report(db, identity, policy, source_failures, "watching_measurements" if args.watch else "complete")
             atomic_json(root / "status.json", current)
             if args.public:
@@ -184,7 +176,7 @@ def main(argv=None):
     p.add_argument("--task-timeout", type=float, default=300)
     p.add_argument("--poll-seconds", type=float, default=60)
     p.add_argument("--limit", type=int)
-    p.add_argument("--public", type=Path)
+    p.add_argument("--public", type=Path, help="Write JSON progress reports to this directory")
     p.add_argument("--watch", action="store_true")
     p.add_argument("--refresh-semantics", action="store_true")
     args = p.parse_args(argv)

@@ -67,12 +67,7 @@ def _iter_scene_paths(run_root: Path) -> Iterable[Path]:
 def select_random_scene_paths(
     run_root: Path, *, count: int, seed: int, on_progress: Any = None
 ) -> tuple[list[Path], int]:
-    """Uniform reservoir sample over the stable source traversal order.
-
-    ``on_progress`` is called with the running scene count. Walking a
-    400k-scene source tree takes minutes with nothing else to show, so the
-    caller can surface that instead of appearing to hang.
-    """
+    """Sample scenes uniformly from a deterministic traversal and report progress."""
 
     if count < 1:
         raise ScenePreparationError("scene count must be positive")
@@ -99,14 +94,7 @@ def select_random_scene_paths(
 def _cached_materialized_arrays(
     cache_root: Path, *, item_id: str, asset_id: str, surface_id: str
 ):
-    """Decompress one composition-cache entry at most once per worker run.
-
-    The cache NPZ is zip-compressed and costs ~161 ms to open cold (median
-    0.15 MiB but up to 29 MiB). Scenes are dispatched one object at a time and
-    an object contributes about five scenes, all sharing this one entry, so a
-    tiny cache turns four of every five decompressions into a hit. The cap is
-    deliberately small because a single entry can hold millions of triangles.
-    """
+    """Cache decompressed mesh arrays per worker with a bounded number of entries."""
 
     return composition_cache.load_cached_materialized_arrays(
         cache_root, item_id=item_id, asset_id=asset_id, surface_id=surface_id
@@ -289,8 +277,7 @@ def prepare_scene_contract(
         if not destination.exists():
             destination.parent.mkdir(parents=True, exist_ok=True)
             temporary = destination.with_name(f".{destination.name}.tmp-{os.getpid()}.npz")
-            # Uncompressed: these primitive payloads average 1.6 KB, so zlib
-            # only adds write latency on the hot path.
+            # Store small primitive arrays without compression.
             np.savez(
                 temporary,
                 vertices=np.ascontiguousarray(vertices, dtype="<f8"),

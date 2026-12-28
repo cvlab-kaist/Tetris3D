@@ -420,11 +420,7 @@ def _validate_gate_evidence(
 
 @dataclass(slots=True)
 class ProjectionPublicationChain:
-    """Validates the only legal definition-to-result visibility sequence.
-
-    Slice A freezes this interface.  Slice F supplies the durable publication
-    adapter and scheduler dry-run implementation after their own review gates.
-    """
+    """Validate the order of projection definitions and results."""
 
     definition: dict[str, Any] | None = None
     pilot_binding: dict[str, Any] | None = None

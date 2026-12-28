@@ -15,7 +15,7 @@ import zlib
 
 import numpy as np
 
-from .common import ROOT, DEFAULT_TAG_CONFIG, atomic_bytes, atomic_json, digest, exclusive_lock, file_sha, json_bytes, read_json
+from .common import ROOT, DEFAULT_TAG_CONFIG, atomic_json, digest, exclusive_lock, file_sha, json_bytes, read_json
 from .measurements import measure_one, load_measurement, measurement_identity
 from .metadata_policy import classify, policy_identity, validate_policy
 from .workers import bounded_map
@@ -434,8 +434,6 @@ def watch(args):
         if identity_path.exists() and read_json(identity_path) != identity:
             raise ValueError("Measurement pipeline identity changed; use a new root or select a new policy separately")
         atomic_json(identity_path, identity)
-        if args.public:
-            atomic_bytes(args.public/"index.html", (ROOT/"gallery/metadata.html").read_bytes())
         db = connect(root)
         db.execute("UPDATE jobs SET state='pending' WHERE state='running'")
         if args.retry_failed:
@@ -549,7 +547,7 @@ def main(argv=None):
     watcher.add_argument("--poll-seconds", type=float, default=60)
     watcher.add_argument("--export-seconds", type=float, default=600)
     watcher.add_argument("--reserve-gib", type=float, default=20)
-    watcher.add_argument("--public", type=Path)
+    watcher.add_argument("--public", type=Path, help="Write JSON progress reports to this directory")
     watcher.add_argument("--once", action="store_true", help="One discovery/batch/export for validation")
     watcher.add_argument("--retry-failed", action="store_true")
     selector.add_argument("--output", type=Path, required=True)

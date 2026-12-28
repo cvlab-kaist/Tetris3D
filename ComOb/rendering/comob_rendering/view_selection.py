@@ -321,13 +321,7 @@ def select_diverse_views(
         selection_novelty.append(float(novelty))
         remaining.remove(best)
 
-    # One clear look at the target, on top of the diverse set. The 10-90% band
-    # exists to guarantee occlusion is present, but it also means a consumer may
-    # never see the object unoccluded: views above 90% surface only through the
-    # fallback tier, which is consulted solely when the primary tier is empty.
-    # This adds the least-occluded eligible view regardless of the band, and it
-    # sits outside `maximum_views` on purpose so raising it never trades a
-    # diverse view away for the clear one.
+    # Add one less occluded view outside the diversity budget when it improves visibility.
     unoccluded_index: int | None = None
     if bool(policy.get("require_unoccluded_view", True)):
         chosen = {id(row) for row in selected}
@@ -345,7 +339,6 @@ def select_diverse_views(
                     -int(row["candidate"]["candidate_index"]),
                 ),
             )
-            # Only spend a view on it when it actually beats what is already in.
             if clearest["visible_fraction"] > best_already:
                 novelty = min(
                     (

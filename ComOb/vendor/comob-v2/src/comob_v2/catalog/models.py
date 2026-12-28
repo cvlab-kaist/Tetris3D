@@ -37,32 +37,6 @@ ACCESSOR_TYPES = (
     b"MAT4",
 )
 COMPONENT_TYPES = frozenset((5120, 5121, 5122, 5123, 5125, 5126))
-BLUEPRINT_DECISION_SHA256 = "15dfeebd7102f11eca9e64b3390e125aa5a6ac2eee1ce3816140cfdd1733ad10"
-SLICE_B_R3_DECISION_SHA256 = "badd7f79978fbe15efbc3dd44cbad0ba130197f2776d473c79f0e071221610aa"
-C1_CODE_SCOPE_PATHS = (
-    "configs/sources/source-policy-v1.json",
-    "schemas/source-policy-v1.schema.json",
-    "schemas/source-probe-claim-v1.schema.json",
-    "schemas/source-probe-execution-decision-v1.schema.json",
-    "schemas/source-probe-execution-manifest-v1.schema.json",
-    "schemas/source-probe-operational-v1.schema.json",
-    "schemas/source-probe-ready-v1.schema.json",
-    "schemas/source-probe-report-v1.schema.json",
-    "schemas/source-probe-scope-v1.schema.json",
-    "schemas/source-record-v1.schema.json",
-    "schemas/source-root-map-v1.schema.json",
-    "schemas/source-snapshot-v1.schema.json",
-    "src/comob_v2/catalog/__init__.py",
-    "src/comob_v2/catalog/admission.py",
-    "src/comob_v2/catalog/confined_fs.py",
-    "src/comob_v2/catalog/models.py",
-    "src/comob_v2/catalog/probe.py",
-    "src/comob_v2/catalog/publication.py",
-    "src/comob_v2/cli.py",
-    "src/comob_v2/contracts/schemas.py",
-)
-
-
 def _u64(value: int, label: str, *, allow_no_index: bool = True) -> int:
     maximum = MAX_U64 if allow_no_index else MAX_U64 - 1
     if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= maximum:

@@ -162,13 +162,7 @@ def sample_target_candidates(
     seed = _seed(scene_id, target_id, version, run_seed)
     rng = np.random.default_rng(seed)
     target_scale = float(np.max(extent))
-    # Frame every target the same, whatever its size in the scene. The scene is
-    # normalised as a whole, so a small object stays small: at a fixed absolute
-    # distance the measured frame coverage spanned 44x between the smallest and
-    # largest targets (median 1.6% vs 13.7%). Scaling the orbit by the target's
-    # own bounding-sphere radius makes `radius_hyperparameters` a multiple of
-    # that radius instead of an absolute distance, so coverage stops depending
-    # on how the object compares to its scene.
+    # Scale the camera orbit with target size to keep projected coverage comparable.
     target_radius = float(np.linalg.norm(bounds[1] - center))
     if not math.isfinite(target_radius) or target_radius <= 0.0:
         raise CameraPolicyError("target has no positive extent")

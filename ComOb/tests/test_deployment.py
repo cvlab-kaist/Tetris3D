@@ -169,3 +169,23 @@ def test_cli_plan_does_not_create_output(tmp_path):
     result=subprocess.run([sys.executable,str(ROOT/'deploy.py'),'plan','--config',str(path)],capture_output=True,text=True)
     assert result.returncode==0,result.stderr
     assert not (tmp_path/'not-created').exists()
+
+
+def test_catalog_csv_quoted_fields():
+    import run
+    from comob_v2.catalog.trellis import DEFAULT_CAPS, _decode_record
+
+    record = b'asset,"a,b","two ""quotes""",'
+    assert _decode_record(record, DEFAULT_CAPS) == (b'asset', b'a,b', b'two "quotes"', b'')
+
+
+def test_catalog_csv_rejects_invalid_records():
+    import run
+    from dataclasses import replace
+    from comob_v2.catalog.trellis import DEFAULT_CAPS, _decode_record
+    from comob_v2.contracts.errors import ContractError
+
+    with pytest.raises(ContractError, match="unclosed_quote"):
+        _decode_record(b'"unterminated', DEFAULT_CAPS)
+    with pytest.raises(ContractError, match="field_byte_cap"):
+        _decode_record(b'abcd', replace(DEFAULT_CAPS, csv_field_bytes=3))

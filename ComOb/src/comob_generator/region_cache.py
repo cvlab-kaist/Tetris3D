@@ -23,11 +23,6 @@ from .region_backing import backing_code,measure_backing,annotate_backing
 
 SCHEMA = "comob-source-regions-v1"
 ARRAY_SCHEMA = "ragged-role-fields-v1"
-NEW_FEEDBACK = ("f43199f19c3142c68cc672db55d9a40d", "fd9fd67d24af48bcacd19c5cdce697ae",
-                "Others_9c7e4654-1a6b-4c58-8be0-b0b8e5cc01e2", "483f877d49f742be8c04c37a2bcc8d18")
-SUPPORT_FEEDBACK = ("9e2d3bd39bca4068b90abe3c8e84d5d2", "0a20c632474e43649ae12f1c0284689b",
-                    "Pier_Stool_7fe102e7-1b44-401c-a3fa-4362b5e2d77d", "xxxx354d66d6x42e6x420fx8c38x7f2c17de5c94")
-SQUARE_FEEDBACK = ("3d6a8f153f0b48aca726d62ed2474a2d", "3ea18e66ec074de5ae18a30ca27ef495")
 BOX = re.compile(r"\b(box(?:es)?|hampers?)\b", re.I)
 FOOTWEAR = re.compile(r"\b(shoes?|sneakers?|boots?|footwear)\b", re.I)
 CARGO = re.compile(r"\b(trucks?|pickups?|pickup trucks?|cargo beds?|cargo holds?|load beds?|trailers?)\b", re.I)

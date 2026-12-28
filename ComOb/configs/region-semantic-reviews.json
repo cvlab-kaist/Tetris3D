@@ -1,1 +1,11 @@
-{"reviews":{"3dfuture/Others_9c7e4654-1a6b-4c58-8be0-b0b8e5cc01e2":{"evidence":"reports/regions-v1/feedback-meshes.png","label":"woven wicker basket","method":"source_bound_visual_description","reason":"Original dataset annotation is only Others. This records the observed object description; ordinary region geometry thresholds still decide eligibility.","source_sha256":"bc5512af7dd7b82393b5621c1e3cf27d7850550a936fb0d4ae200b8f349c6718"}},"schema":"comob-source-description-reviews-v1"}
+{
+  "reviews": {
+    "3dfuture/Others_9c7e4654-1a6b-4c58-8be0-b0b8e5cc01e2": {
+      "label": "woven wicker basket",
+      "method": "source_bound_visual_description",
+      "reason": "Original dataset annotation is only Others. This records the observed object description; ordinary region geometry thresholds still decide eligibility.",
+      "source_sha256": "bc5512af7dd7b82393b5621c1e3cf27d7850550a936fb0d4ae200b8f349c6718"
+    }
+  },
+  "schema": "comob-source-description-reviews-v1"
+}

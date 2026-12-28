@@ -18,7 +18,6 @@ from .primitives import ApertureTag, ConditionalInfeasible, PrimitiveContractErr
 
 
 V2_ROOT = Path(__file__).resolve().parents[3] / "comob-v2"
-DEFAULT_TAG_RESULTS = V2_ROOT / "outputs/tagging/redesign-production-100k-v2/tag-results.jsonl"
 DEFAULT_ASSET_CACHE = V2_ROOT / "outputs/asset-cache"
 PILOT_SCALE_INDEX = 4
 PILOT_SCALE_M = float(SCALE_BINS[PILOT_SCALE_INDEX])
@@ -46,17 +45,13 @@ def scene_seed(
 
 def select_pilot_inventory(
     *,
-    tag_results: Path = DEFAULT_TAG_RESULTS,
+    tag_results: Path,
     count: int = 100,
     seed: int = 20_260_819,
 ) -> tuple[v2_composition.InventoryRow, ...]:
     inventory = v2_composition.load_inventory(tag_results)
-    if len(inventory) != 79_671:
-        raise PrimitiveContractError(
-            f"P1 expects the complete 79,671-row v2 inventory, got {len(inventory)}"
-        )
     if not 1 <= count <= len(inventory):
-        raise PrimitiveContractError("pilot inventory count is out of range")
+        raise PrimitiveContractError("inventory count is out of range")
     ranked = sorted(
         inventory,
         key=lambda row: (

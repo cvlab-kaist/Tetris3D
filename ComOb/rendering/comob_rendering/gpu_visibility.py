@@ -209,10 +209,7 @@ def rasterize_visibility(
         projection_b = -(2.0 * far_clip * near_clip) / (far_clip - near_clip)
         setup_seconds = time.monotonic() - started
         raster_started = time.monotonic()
-        # The per-batch camera tensor is (batch, vertices, 3) float32. A
-        # multi-million vertex scene at the nominal batch size allocates close
-        # to a gigabyte, which both lengthens the critical section and thrashes
-        # a GPU that is already sharing memory with another job.
+        # Bound memory for the float32 camera tensor of shape (batch, vertices, 3).
         effective_batch = max(
             1, min(batch_size, _VERTEX_VIEW_BUDGET // max(len(vertices), 1))
         )

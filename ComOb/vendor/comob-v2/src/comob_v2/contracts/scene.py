@@ -37,7 +37,6 @@ RELATION_BIT_EVIDENCE: Final[dict[str, tuple[str, str]]] = {
     "rim_held_target_to_source": ("rim_held", "target_to_source"),
 }
 
-# Slice A freezes the evidence interface; Slice B will compute these values.
 # Keys are (metric, optional component). A passing decision carries the exact
 # complete set. A fail/ambiguous decision may stop at a decisive subset, but
 # may never introduce a metric outside its predicate contract.
@@ -238,7 +237,7 @@ def rim_contact_witness_id(
     rim_point_m: list[Mapping[str, Any]],
     payload_point_m: list[Mapping[str, Any]],
 ) -> str:
-    """Return the amendment's exact geometry-bound rim witness ID."""
+    """Return the geometry-bound rim witness ID."""
 
     digest = H(
         "rim-contact-witness-v1",
@@ -2005,7 +2004,7 @@ def _validate_primary_roles(
 
 
 def validate_cache_entry_identity(entry: Mapping[str, Any]) -> None:
-    """Enforce Round-3's one authoritative geometry-derived asset ID."""
+    """Enforce a unique geometry-derived asset ID."""
 
     validate_record(entry, expected_schema="cache-entry-v1")
     if entry["entry_hash"] != cache_entry_hash(entry):

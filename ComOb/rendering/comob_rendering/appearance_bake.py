@@ -77,9 +77,6 @@ def _canonicalizer():
     return canonicalize_source_mesh, matches_surface_id
 
 
-# --------------------------------------------------------------------------
-# source staging
-# --------------------------------------------------------------------------
 
 
 def stage_source(source: dict[str, Any], staging_root: Path) -> Path:
@@ -114,9 +111,6 @@ def stage_source(source: dict[str, Any], staging_root: Path) -> Path:
     return staging_root / member
 
 
-# --------------------------------------------------------------------------
-# attribute walks, mirroring comob_v2's decoders instance for instance
-# --------------------------------------------------------------------------
 
 
 def _glb_attributes(path: Path, v2: dict[str, Any]) -> dict[str, Any]:
@@ -350,9 +344,7 @@ def _recover_vertex_map(
         np.asarray(surface.vertices, dtype=np.float64) * _GRID_DENOMINATOR
     ).astype(np.int64)
     target = {tuple(int(v) for v in row): index for index, row in enumerate(canonical)}
-    # Start from the vertices of triangles that carry area: unreferenced padding
-    # rows and zero-area triangles would otherwise distort the very AABB we are
-    # solving for, which is exactly why the pipeline drops them first.
+    # Use only vertices of nondegenerate faces when computing the source bounds.
     source_faces = np.asarray(source_faces, dtype=np.int64)
     if len(source_faces):
         distinct = (
@@ -415,9 +407,6 @@ def _image_key(image: Any) -> str:
     return f"{type(image).__name__}:{getattr(image, 'size', None)}"
 
 
-# --------------------------------------------------------------------------
-# bake
-# --------------------------------------------------------------------------
 
 
 def bake_appearance(

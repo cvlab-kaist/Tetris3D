@@ -228,7 +228,7 @@ def _select_scene_rows(
     if not passing:
         raise ContractError("selected example assets have no relative-scale-compatible bins")
     if category == "containing":
-        # Prefer a smaller payload while keeping the user-approved 0.3 gate.
+        # Prefer smaller payloads that satisfy the 0.3 threshold.
         key = lambda scales: (
             SCALE_BINS[scales[1]] / SCALE_BINS[scales[0]],
             _hash_u64(seed, category, ordinal, attempt, scales),

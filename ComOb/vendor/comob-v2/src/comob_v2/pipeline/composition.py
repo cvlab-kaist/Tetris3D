@@ -2508,12 +2508,7 @@ def _source_mesh_contact_distances(
     *,
     reuse_collision_managers: bool = False,
 ) -> list[dict[str, Any]]:
-    """Validate final geometry without consulting the requested category label.
-
-    ``reuse_collision_managers`` is kept off at the call site until the B5a-only
-    benchmark finishes.  The cached path keeps one FCL object per scene object
-    and changes only its rigid transform for the existing queries.
-    """
+    """Check final mesh contacts independently of the requested interaction label."""
 
     import trimesh
     from trimesh.collision import CollisionManager

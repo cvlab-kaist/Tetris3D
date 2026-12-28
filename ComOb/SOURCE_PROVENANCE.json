@@ -37,11 +37,6 @@
       "sha256": "d21029aea5a4b86e41527dfa5163c5168810492fbe963f1d97fd612218ed406e"
     },
     {
-      "path": "src/comob_generator/metadata_role_gallery.py",
-      "source": "comob-generator/src/comob_generator/metadata_role_gallery.py",
-      "sha256": "497b0b9e39579d55693f292d01919c888f0772437b3ea93e327297d3214cda95"
-    },
-    {
       "path": "src/comob_generator/metadata_role_stats.py",
       "source": "comob-generator/src/comob_generator/metadata_role_stats.py",
       "sha256": "e1459850d5a94e03c994f08b853822ef939b150545f9bb9d4d77365f40e9d0b2"
@@ -105,11 +100,6 @@
       "path": "src/comob_generator/region_geometry.py",
       "source": "comob-generator/src/comob_generator/region_geometry.py",
       "sha256": "4d5d4a990a48a309434fdb2cfd6f0b5edc98f1ebb78720a2c3c7e59e01d37277"
-    },
-    {
-      "path": "src/comob_generator/region_gallery.py",
-      "source": "comob-generator/src/comob_generator/region_gallery.py",
-      "sha256": "4da5a811b0be6cabbe41c4800e3226a8080fd3e2a61994b9e27570e0a8f48480"
     },
     {
       "path": "src/comob_generator/anchored_context.py",
@@ -192,21 +182,6 @@
       "sha256": "d5336c30024768c2288ab66bb2c1deceb83385569a36f97e52d8cc0eba675aed"
     },
     {
-      "path": "vendor/originals/comob-v3/simulation.py",
-      "source": "comob-generator/vendor/originals/comob-v3/simulation.py",
-      "sha256": "c923914adc6702a53198e62caf662ee01e7063eb3e5cbb8a12587094f4f94a2b"
-    },
-    {
-      "path": "vendor/originals/comob-v2/interactions/reducer.py",
-      "source": "comob-generator/vendor/originals/comob-v2/interactions/reducer.py",
-      "sha256": "745ced67c3b832ed8dfe6d0ae31663fa40325c82edc7507c43b9cfbc6b271c6c"
-    },
-    {
-      "path": "vendor/originals/comob-v2/pipeline/composition.py",
-      "source": "comob-generator/vendor/originals/comob-v2/pipeline/composition.py",
-      "sha256": "c0c6146022305fe2e87c113f44d676d677f2538f8766d4daecda987825563f10"
-    },
-    {
       "path": "vendor/comob-v3/src/comob_v3/appearance.py",
       "source": "comob-generator/vendor/comob-v3/src/comob_v3/appearance.py",
       "sha256": "f5a47070e12587405cd9e2f3c52c3e40fbdad353e2c35ce94a4b8e7d509ad92e"
@@ -240,16 +215,6 @@
       "path": "vendor/comob-v2/configs/redesign-v1.json",
       "source": "comob-generator/vendor/comob-v2/configs/redesign-v1.json",
       "sha256": "56321de488449e2d8ca515d689bd75f3b4756082243a886c62eb7938b8d609cd"
-    },
-    {
-      "path": "vendor/comob-v2/src/comob_v2/__main__.py",
-      "source": "comob-generator/vendor/comob-v2/src/comob_v2/__main__.py",
-      "sha256": "2e8fe1b87de3203ea98212b33fcef3b1a595262e8720c8a81ebebc24dc1a2acc"
-    },
-    {
-      "path": "vendor/comob-v2/src/comob_v2/cli.py",
-      "source": "comob-generator/vendor/comob-v2/src/comob_v2/cli.py",
-      "sha256": "3d7b845f6e2e1119f7175c3b2ffd203476d808599ef306d3016fe3d06b63fffb"
     },
     {
       "path": "vendor/comob-v2/src/comob_v2/__init__.py",
@@ -342,11 +307,6 @@
       "sha256": "7fbd51e4baad8edba8734d2f46d62ca3f4170a819a8e70642a67c62992c91ea5"
     },
     {
-      "path": "vendor/comob-v2/src/comob_v2/catalog/publication.py",
-      "source": "comob-generator/vendor/comob-v2/src/comob_v2/catalog/publication.py",
-      "sha256": "976fbd4717944c3de129a48f90568b716a228c24635cf0b9c4116df18253c739"
-    },
-    {
       "path": "vendor/comob-v2/src/comob_v2/catalog/payload.py",
       "source": "comob-generator/vendor/comob-v2/src/comob_v2/catalog/payload.py",
       "sha256": "11132750c28bddf7ef1543acd193ba2c5a89fea13a9d53b205f4000c2a01c9a1"
@@ -357,19 +317,9 @@
       "sha256": "b95214e02f8306482a1cd7f6ece5739a87f3875b477b43628f4f80a93277f588"
     },
     {
-      "path": "vendor/comob-v2/src/comob_v2/catalog/admission.py",
-      "source": "comob-generator/vendor/comob-v2/src/comob_v2/catalog/admission.py",
-      "sha256": "df1f443d0fb62fe0863fb0697b3a0bdf2011310c1149637096957a3992529d05"
-    },
-    {
       "path": "vendor/comob-v2/src/comob_v2/catalog/trellis.py",
       "source": "comob-generator/vendor/comob-v2/src/comob_v2/catalog/trellis.py",
       "sha256": "d0cba7f3229ae0d772c806fd8bbe95047a52339e1efe2243484c1212a42869b7"
-    },
-    {
-      "path": "vendor/comob-v2/src/comob_v2/catalog/probe.py",
-      "source": "comob-generator/vendor/comob-v2/src/comob_v2/catalog/probe.py",
-      "sha256": "d5b429765a522a7cdb5783134a1132dda6a3c59e8e1cf53c01d8ef741bd8c23f"
     },
     {
       "path": "vendor/comob-v2/src/comob_v2/catalog/gltf_bundle.py",
@@ -427,11 +377,6 @@
       "sha256": "f01743dceda0e5286c6393e9b36a92dac5c7696e4fa8eacbae74c9dfb4924cad"
     },
     {
-      "path": "vendor/comob-v2/src/comob_v2/contracts/authority.py",
-      "source": "comob-generator/vendor/comob-v2/src/comob_v2/contracts/authority.py",
-      "sha256": "33c965ee57d5b07d41e19995c8ff0e5b1c7e52b64b113d315f0a7ffe67ce24a5"
-    },
-    {
       "path": "vendor/comob-v2/src/comob_v2/contracts/environment_lock.py",
       "source": "comob-generator/vendor/comob-v2/src/comob_v2/contracts/environment_lock.py",
       "sha256": "ed762c4087c94b6c063d15cf98a280b0a0b5f3efbdc60bcda1a519c788459488"
@@ -460,11 +405,6 @@
       "path": "vendor/comob-v2/src/comob_v2/contracts/cleanroom.py",
       "source": "comob-generator/vendor/comob-v2/src/comob_v2/contracts/cleanroom.py",
       "sha256": "ccc9d6b59b51e36df48a8e9b1d36bcf8636a0a83d0a2eaf581596f2b5c96a331"
-    },
-    {
-      "path": "vendor/comob-v2/src/comob_v2/contracts/admission.py",
-      "source": "comob-generator/vendor/comob-v2/src/comob_v2/contracts/admission.py",
-      "sha256": "f8d38f5143ba76ad2a522f8b9547f789e25fa3c3aecb13efdadd054bbc82263b"
     },
     {
       "path": "vendor/comob-v2/src/comob_v2/contracts/counters.py",
@@ -840,11 +780,6 @@
       "path": "vendor/comob-v2/configs/sources/source-policy-v1.json",
       "source": "comob-generator/vendor/comob-v2/configs/sources/source-policy-v1.json",
       "sha256": "e4d9ea2089421ad31cf5b0f6ae8891c20ed49384666b0ba7cc5cdadc98a8b27d"
-    },
-    {
-      "path": "vendor/comob-v2/configs/admissions/slice-a-development-scope-v1.json",
-      "source": "comob-generator/vendor/comob-v2/configs/admissions/slice-a-development-scope-v1.json",
-      "sha256": "4112d5c587da654bf2507be3ff8f8734112c08b4779dea54b0180c97c4188e4f"
     },
     {
       "path": "vendor/comob-v2/configs/tags/surface-cavity-contract-v1.json",

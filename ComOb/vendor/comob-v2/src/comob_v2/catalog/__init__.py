@@ -22,7 +22,6 @@ from comob_v2.catalog.front import (
 
 from comob_v2.catalog.models import (
     ACCESSOR_TYPES,
-    BLUEPRINT_DECISION_SHA256,
     COMPONENT_TYPES,
     DEFAULT_CAPS,
     LOGICAL_ROOT_ORDER,
@@ -74,7 +73,6 @@ __all__ = [
     "FRONT_OCCURRENCE_GOLDEN",
     "FRONT_ROOM_GOLDEN",
     "ACCESSOR_TYPES",
-    "BLUEPRINT_DECISION_SHA256",
     "COMPONENT_TYPES",
     "C3SampleMembership",
     "C3SourceSnapshot",

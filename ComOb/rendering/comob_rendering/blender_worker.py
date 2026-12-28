@@ -1,26 +1,5 @@
 #!/usr/bin/env python3
-"""Persistent COMOB RGB render worker inside Blender 4.2.
-
-Launched once per render slot by ``tools/render_comob_smoke.py`` (pipeline
-``fast_raster_v1``) and kept alive across scenes.  It renders only the unlit
-scene/target RGBA WEBPs with EEVEE-Next; final depth/instance/amodal rasters
-come from the batched nvdiffrast path in ``gpu_visibility.py``.
-
-Protocol: one JSON object per stdin line.
-
-    {"op": "render_views", "scene_contract": ..., "target_id": ...,
-     "views_json": ..., "output_dir": ...}
-    {"op": "shutdown"}
-
-Every reply is one stdout line ``[comob-worker] RESULT {...}`` (or ``READY``
-after startup).  Blender's own render chatter is interleaved on stdout and
-must be skipped by the reader.
-
-Note on GPUs: EEVEE in background mode picks its OpenGL/EGL device itself and
-does not honor ``CUDA_VISIBLE_DEVICES``.  Measured on this host, all workers
-share one graphics device with ample headroom; the CUDA rasters are pinned
-per GPU by the orchestrator instead.
-"""
+"""Render RGB in a persistent Blender worker. The rasterizer supplies depth, instance labels and amodal masks."""
 
 from __future__ import annotations
 
@@ -94,18 +73,14 @@ class _SceneState:
         scene = bpy.context.scene
         brt._configure_color(scene, config)
         if shader in {"uniform-lit", "backbone-random"}:
-            # Replaces the black, zero-strength world that the unlit contract
-            # relies on; must run after _configure_color for that reason.
+            # Install lighting after configuring the default world.
             brt._configure_uniform_lighting(scene, config)
         resolution = int(config["resolution"])
         scene.render.resolution_x = resolution
         scene.render.resolution_y = resolution
         scene.render.resolution_percentage = 100
         rendering = config["rendering"]
-        # EEVEE always renders on the EGL default device (GPU 0) and no
-        # environment variable moves it, so a run that must stay off GPU 0
-        # selects CYCLES here: it honors CUDA_VISIBLE_DEVICES and therefore
-        # stays on the GPU this worker was pinned to.
+        # Cycles respects CUDA_VISIBLE_DEVICES. EEVEE uses the default EGL device.
         self.engine = str(rendering.get("rgb_engine", "BLENDER_EEVEE_NEXT"))
         if self.engine == "CYCLES":
             self.device = brt._configure_cycles(scene, config)
@@ -158,11 +133,7 @@ class _SceneState:
             settings.color_mode = "RGBA"
             self.scene.render.filepath = str(scene_dir / f"rgb_{index:04d}.webp")
             bpy.ops.render.render(write_still=True)
-            # Target RGB goes to a lossless intermediate: the orchestrator
-            # replaces its alpha with the exact raster amodal mask and encodes
-            # the published WEBP once, avoiding a second lossy generation.
-            # Compression 0: the file is deleted right after postprocess and
-            # zlib effort at 768x768 costs more than the extra bytes.
+            # Save a lossless intermediate until the rasterized amodal alpha is available.
             brt._set_visibility(self.objects, target_id)
             settings.file_format = "PNG"
             settings.color_mode = "RGBA"

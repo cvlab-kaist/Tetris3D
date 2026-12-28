@@ -56,14 +56,7 @@ _GEOMETRY_SIZE_CACHE: dict[str, int] = {}
 
 
 class _RenderProgress:
-    """Single-line render progress with a live rate and ETA.
-
-    A production run covers hundreds of thousands of targets, so the previous
-    one-line-per-target output was unreadable and carried no rate or estimate.
-    Repaints on a timer as well as on completions: targets vary by orders of
-    magnitude, so one slow scene must not make a live run look stalled. Falls
-    back to periodic plain lines when stderr is not a tty (nohup, CI).
-    """
+    """Track completed targets, throughput and estimated time remaining."""
 
     def __init__(self, total: int, *, enabled: bool = True, width: int = 32) -> None:
         self.total = max(int(total), 1)
@@ -278,15 +271,7 @@ def _docker() -> str:
 
 
 def start_gpu_containers(image: str, gpus: list[str], run_tag: str) -> dict[str, str]:
-    """Start one long-lived container per GPU; return {gpu: container name}.
-
-    The container is what pins EEVEE: its NVIDIA runtime exposes exactly one
-    device, so the EGL default becomes that GPU. Measured on this host, a single
-    container holding several GPUs puts *every* Blender process on the first one,
-    which is why the grouping is per GPU rather than one for the whole run.
-    Workers attach with ``docker exec``, so one container serves every render
-    slot on its GPU and they share a single CPU quota.
-    """
+    """Start one container per GPU so each EEVEE worker sees the intended EGL device."""
 
     mounts = [
         path
@@ -306,9 +291,7 @@ def start_gpu_containers(image: str, gpus: list[str], run_tag: str) -> dict[str,
             "-e", "HOME=/tmp",
         ]
         if cpus:
-            # --threads bounds only Blender's render threads; asset import and
-            # depsgraph evaluation still fan out over every core. Capping the
-            # per-GPU group gives its slots one shared, predictable CPU budget.
+            # The CPU quota covers asset import and dependency graph evaluation as well as rendering.
             command.extend(("--cpus", cpus))
         for path in mounts:
             if Path(path).exists():
@@ -332,12 +315,7 @@ def stop_gpu_containers(names: list[str]) -> None:
 
 
 def _container_command(container: str, inner: list[str]) -> list[str]:
-    """Attach one worker to its GPU's container over the job protocol.
-
-    ``-i`` keeps the stdin/stdout protocol intact. Containers inherit the docker
-    daemon's priority rather than the launcher's, so niceness is applied here
-    instead of relying on ``nice ./script/renderer.sh``.
-    """
+    """Connect a worker to its GPU container over stdin and stdout."""
 
     command = [_docker(), "exec", "-i"]
     for variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -388,11 +366,7 @@ class BlenderWorkerClient:
             ("--python", str(BLENDER_WORKER_SCRIPT), "--", "--config", str(config_path))
         )
         if container:
-            # EEVEE always renders on the EGL default device and no environment
-            # variable moves it. Attaching to a container whose NVIDIA runtime
-            # exposes only this GPU makes that default the GPU we want, which is
-            # the only way to keep the RGB stage off GPU 0 without falling back
-            # to the much slower Cycles path.
+            # Use a single visible EGL device per container to pin EEVEE to the requested GPU.
             command = _container_command(container, blender_command)
             environment.pop("CUDA_VISIBLE_DEVICES", None)
         else:
@@ -1173,9 +1147,7 @@ def _target_job(
         timings["prepass_seconds"] = 0.0
     elif prepass_backend == "nvdiffrast_depth":
         try:
-            # The GPU lock is taken per batch inside the rasterizer, so a
-            # million-triangle scene yields the device between batches instead
-            # of stalling every other worker sharing it.
+            # Release the GPU lock between rasterization batches.
             instances, amodals, prepass_metrics = rasterize_visibility(
                 contract=scene,
                 corpus_root=corpus_root,
@@ -1199,8 +1171,7 @@ def _target_job(
         prepass_metrics["queue_wait_seconds"] = prepass_wait_seconds
         timings["prepass_seconds"] = float(prepass_metrics["total_seconds"])
         selection_started = time.monotonic()
-        # The mask-metric loop is pure numpy; running it in the shared process
-        # pool keeps 10+ worker threads from serializing on the GIL.
+        # Run mask metrics in the process pool.
         if config.get('view_safety'):
             selection = select_safe_views(
                 select_fn=_mask_selection, candidates=candidates,
@@ -1480,12 +1451,7 @@ def _target_inventory(
 
 
 def _scene_geometry_bytes(scene: dict[str, Any]) -> int:
-    """Cheap scene-size proxy: total bytes of the referenced geometry arrays.
-
-    Rendering cost is dominated by triangle count, which the contract does not
-    record; the shared NPZ payload size tracks it closely and costs one stat
-    per distinct asset.
-    """
+    """Estimate rendering cost from the sizes of the referenced mesh files."""
 
     total = 0
     for row in scene.get("objects", ()):
@@ -1506,16 +1472,7 @@ def _scene_geometry_bytes(scene: dict[str, Any]) -> int:
 def _jobs(
     rows: list[dict[str, Any]], *, force: bool
 ) -> list[tuple[str, list[str]]]:
-    """Group unfinished targets by scene; terminal targets are resume-skipped.
-
-    Order is smallest-geometry-first by default (RENDER_ORDER=heavy-first for the
-    old behaviour). Longest-processing-time-first is the better makespan
-    heuristic and is what this used to do, but it front-loads the multi-minute
-    million-triangle scenes: the first hours produce almost nothing, so a
-    time-boxed or interrupted run keeps very little. Smallest-first inverts that
-    -- the bulk of the corpus lands early -- at the cost of a straggler tail,
-    since the heavy scenes then finish alone while other workers idle.
-    """
+    """Group pending targets by scene and order them by estimated geometry size."""
 
     # Fresh work goes first. A transiently failed scene must not monopolize a
     # small RUN_SCENE_LIMIT on every resume; retries are drained after all
@@ -2017,13 +1974,7 @@ def main() -> int:
             return client
 
         def drain_one() -> None:
-            # Take a future that has already finished when there is one. Jobs
-            # are dispatched largest-geometry-first, so the oldest entry is
-            # usually the slowest; draining strictly in order kept every
-            # finished light target invisible until a heavy one ahead of it
-            # returned, which showed as 0 completions for minutes while a dozen
-            # done.json files already existed on disk. Falls back to the head,
-            # which blocks, only when nothing has finished yet.
+            # Drain completed jobs first so a slow target does not delay progress reporting.
             index = next(
                 (i for i, entry in enumerate(pending) if entry["future"].done()),
                 0,

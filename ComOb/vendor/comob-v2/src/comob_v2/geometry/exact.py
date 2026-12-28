@@ -1,4 +1,4 @@
-"""Exact dyadic/rational primitives used by the Slice B reference path.
+"""Exact dyadic/rational primitives for the reference geometry routines.
 
 World-space coordinates arrive as finite IEEE-754 binary64 values.  Converting
 them with :meth:`fractions.Fraction.from_float` preserves their exact dyadic

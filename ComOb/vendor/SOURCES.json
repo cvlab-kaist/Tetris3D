@@ -1,11 +1,6 @@
 {
-  "description": "COMOB-v2 shared engine; COMOB-v3 includes 2026-08-31 counterfactual compile-error fix. Original source trees are untouched.",
+  "description": "Source digests for the ComOb geometry and physics engines before release adaptations.",
   "files": [
-    {
-      "path": "vendor/comob-v2/configs/admissions/slice-a-development-scope-v1.json",
-      "source": "upstream/engine/comob-v2/configs/admissions/slice-a-development-scope-v1.json",
-      "sha256": "4112d5c587da654bf2507be3ff8f8734112c08b4779dea54b0180c97c4188e4f"
-    },
     {
       "path": "vendor/comob-v2/configs/cavity/heightfield-cavity-v2-byte-contract.json",
       "source": "upstream/engine/comob-v2/configs/cavity/heightfield-cavity-v2-byte-contract.json",
@@ -97,11 +92,6 @@
       "sha256": "e7aa4d4a3c23d1f18e6552c064f5c9864724f18451f8f223f0238c8f59ce1d68"
     },
     {
-      "path": "vendor/comob-v2/src/comob_v2/__main__.py",
-      "source": "upstream/engine/comob-v2/src/comob_v2/__main__.py",
-      "sha256": "2e8fe1b87de3203ea98212b33fcef3b1a595262e8720c8a81ebebc24dc1a2acc"
-    },
-    {
       "path": "vendor/comob-v2/src/comob_v2/assets/__init__.py",
       "source": "upstream/engine/comob-v2/src/comob_v2/assets/__init__.py",
       "sha256": "2f40658c228180531e0895ab4857a3672c4dc48fe11fb943b203f55e48e96e1d"
@@ -162,11 +152,6 @@
       "sha256": "991a514efb8aca9e7d6763e21e7b9800a85208ba32cea90758d09381d050da65"
     },
     {
-      "path": "vendor/comob-v2/src/comob_v2/catalog/admission.py",
-      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/admission.py",
-      "sha256": "df1f443d0fb62fe0863fb0697b3a0bdf2011310c1149637096957a3992529d05"
-    },
-    {
       "path": "vendor/comob-v2/src/comob_v2/catalog/confined_fs.py",
       "source": "upstream/engine/comob-v2/src/comob_v2/catalog/confined_fs.py",
       "sha256": "7fbd51e4baad8edba8734d2f46d62ca3f4170a819a8e70642a67c62992c91ea5"
@@ -192,16 +177,6 @@
       "sha256": "11132750c28bddf7ef1543acd193ba2c5a89fea13a9d53b205f4000c2a01c9a1"
     },
     {
-      "path": "vendor/comob-v2/src/comob_v2/catalog/probe.py",
-      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/probe.py",
-      "sha256": "d5b429765a522a7cdb5783134a1132dda6a3c59e8e1cf53c01d8ef741bd8c23f"
-    },
-    {
-      "path": "vendor/comob-v2/src/comob_v2/catalog/publication.py",
-      "source": "upstream/engine/comob-v2/src/comob_v2/catalog/publication.py",
-      "sha256": "976fbd4717944c3de129a48f90568b716a228c24635cf0b9c4116df18253c739"
-    },
-    {
       "path": "vendor/comob-v2/src/comob_v2/catalog/snapshot.py",
       "source": "upstream/engine/comob-v2/src/comob_v2/catalog/snapshot.py",
       "sha256": "8c4367d2d0e5884b78fd6f6ed2709d4714adc14c96864115509dd48d3c0ac7cd"
@@ -212,24 +187,9 @@
       "sha256": "d0cba7f3229ae0d772c806fd8bbe95047a52339e1efe2243484c1212a42869b7"
     },
     {
-      "path": "vendor/comob-v2/src/comob_v2/cli.py",
-      "source": "upstream/engine/comob-v2/src/comob_v2/cli.py",
-      "sha256": "3d7b845f6e2e1119f7175c3b2ffd203476d808599ef306d3016fe3d06b63fffb"
-    },
-    {
       "path": "vendor/comob-v2/src/comob_v2/contracts/__init__.py",
       "source": "upstream/engine/comob-v2/src/comob_v2/contracts/__init__.py",
       "sha256": "1bede832e8e12b4688a35702c0f5dde507f98a0bd8538477ec62e0725bd2697c"
-    },
-    {
-      "path": "vendor/comob-v2/src/comob_v2/contracts/admission.py",
-      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/admission.py",
-      "sha256": "f8d38f5143ba76ad2a522f8b9547f789e25fa3c3aecb13efdadd054bbc82263b"
-    },
-    {
-      "path": "vendor/comob-v2/src/comob_v2/contracts/authority.py",
-      "source": "upstream/engine/comob-v2/src/comob_v2/contracts/authority.py",
-      "sha256": "33c965ee57d5b07d41e19995c8ff0e5b1c7e52b64b113d315f0a7ffe67ce24a5"
     },
     {
       "path": "vendor/comob-v2/src/comob_v2/contracts/balance_policy.py",

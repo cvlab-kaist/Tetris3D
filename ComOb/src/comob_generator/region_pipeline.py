@@ -9,9 +9,7 @@ import time
 
 from .common import ROOT,atomic_json,digest,exclusive_lock,file_sha,read_json
 from .metadata_pipeline import DATASETS,jsonl_writer
-from .metadata_role_pipeline import PINNED
-from .metadata_role_gallery import BASKET_EXAMPLES
-from .region_cache import NEW_FEEDBACK,SUPPORT_FEEDBACK,SQUARE_FEEDBACK,read_region,selection_identity,select_one,validate_policy
+from .region_cache import read_region, selection_identity, select_one, validate_policy
 from .workers import bounded_map
 
 WORK=ROOT.parent/'comob-final/preprocessed'
@@ -27,8 +25,7 @@ def connect(path):
 def discover(db,profile,limit=None):
     with sqlite3.connect(f'file:{profile}/queue.sqlite3?mode=ro',uri=True) as source:
         rows=source.execute("SELECT dataset,object_id,selection,roles FROM jobs WHERE state='done'").fetchall()
-    pinned=(*SQUARE_FEEDBACK,*SUPPORT_FEEDBACK,*NEW_FEEDBACK,*PINNED,*BASKET_EXAMPLES)
-    rows.sort(key=lambda r:(r[1] not in pinned,digest([r[0],r[1]])))
+    rows.sort(key=lambda r: digest([r[0], r[1]]))
     if limit is not None:rows=rows[:limit]
     before=db.total_changes
     db.executemany("INSERT INTO jobs(dataset,object_id,upstream_selection,previous_roles,state) VALUES(?,?,?,?,'pending') ON CONFLICT(dataset,object_id) DO UPDATE SET upstream_selection=excluded.upstream_selection,previous_roles=excluded.previous_roles,state='pending',selection=NULL,roles=NULL,counts=NULL,error=NULL,attempts=0 WHERE jobs.upstream_selection!=excluded.upstream_selection",rows)
@@ -173,10 +170,6 @@ def run(args):
                     atomic_json(output/'exports.json',exports)
                     atomic_json(root/'current.json',{'selection_identity':identity,'profile':str(output),'exports':exports})
                     dirty=False
-                if args.public:
-                    from .region_gallery import build,publication
-                    marker,expected=publication(output,args.public)
-                    if not marker.exists() or read_json(marker)!=expected:build(output,args.public,root/'status.json')
                 current=status(db,identity,policy,'watching_measurements' if args.watch else 'complete',upstream_status)
                 atomic_json(root/'status.json',current)
                 if args.public:atomic_json(args.public/'status.json',current)
@@ -194,7 +187,7 @@ def main(argv=None):
     p.add_argument('--measurement-root',type=Path,help='Reuse numeric region caches while keeping policy experiment outputs in a separate root')
     p.add_argument('--policy',type=Path,default=ROOT/'configs/region-policy-v1.json')
     p.add_argument('--reviews',type=Path,default=ROOT/'configs/region-semantic-reviews.json')
-    p.add_argument('--public',type=Path)
+    p.add_argument("--public", type=Path, help="Write JSON progress reports to this directory")
     p.add_argument('--workers',type=int,default=32)
     p.add_argument('--task-timeout',type=float,default=600)
     p.add_argument('--poll-seconds',type=float,default=60)

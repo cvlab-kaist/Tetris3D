@@ -14,9 +14,83 @@ from comob_v2.catalog.models import (
     trellis_archive_source_digest,
     trellis_direct_source_digest,
 )
-from comob_v2.catalog.probe import _decode_record
 from comob_v2.contracts.errors import ContractError, IntegrityError
 from comob_v2.contracts.hashing import Bytes, H, Text
+
+
+def _decode_record(raw: bytes, caps: ProbeCaps) -> tuple[bytes, ...]:
+    """Decode one bounded CSV record, including escaped quotes and quoted newlines."""
+    _START, _UNQUOTED, _QUOTED, _AFTER_QUOTE = range(4)
+    fields: list[bytes] = []
+    field = bytearray()
+    state = _START
+    index = 0
+
+    def finish_field() -> None:
+        value = bytes(field)
+        if len(value) > caps.csv_field_bytes:
+            raise ContractError("source_probe_csv_field_byte_cap")
+        try:
+            value.decode("utf-8", "strict")
+        except UnicodeError as exc:
+            raise ContractError("source_probe_csv_invalid_utf8") from exc
+        fields.append(value)
+        if len(fields) > caps.csv_fields:
+            raise ContractError("source_probe_csv_field_count_cap")
+        if sum(map(len, fields)) > caps.csv_record_field_bytes:
+            raise ContractError("source_probe_csv_decoded_record_byte_cap")
+        field.clear()
+
+    while index < len(raw):
+        value = raw[index]
+        if value == 0:
+            raise ContractError("source_probe_csv_nul")
+        if state == _START:
+            if value == 0x22:
+                state = _QUOTED
+            elif value == 0x2C:
+                finish_field()
+            elif value in (0x0D, 0x0A):
+                raise ContractError("source_probe_csv_unquoted_line_break")
+            else:
+                field.append(value)
+                state = _UNQUOTED
+        elif state == _UNQUOTED:
+            if value == 0x2C:
+                finish_field()
+                state = _START
+            elif value == 0x22 or value in (0x0D, 0x0A):
+                raise ContractError("source_probe_csv_invalid_unquoted_byte")
+            else:
+                field.append(value)
+        elif state == _QUOTED:
+            if value == 0x22:
+                state = _AFTER_QUOTE
+            elif value == 0x0D:
+                if index + 1 >= len(raw) or raw[index + 1] != 0x0A:
+                    raise ContractError("source_probe_csv_bare_cr")
+                field.extend(b"\r\n")
+                index += 1
+            elif value == 0x0A:
+                raise ContractError("source_probe_csv_bare_lf")
+            else:
+                field.append(value)
+        else:
+            if value == 0x22:
+                field.append(0x22)
+                state = _QUOTED
+            elif value == 0x2C:
+                finish_field()
+                state = _START
+            else:
+                raise ContractError("source_probe_csv_bytes_after_closing_quote")
+        if len(field) > caps.csv_field_bytes:
+            raise ContractError("source_probe_csv_field_byte_cap")
+        index += 1
+    if state == _QUOTED:
+        raise ContractError("source_probe_csv_unclosed_quote")
+    finish_field()
+    return tuple(fields)
 
 
 MANIFEST_HEADER = (
@@ -192,13 +266,7 @@ def _digest32(raw: bytes, label: str) -> bytes:
 
 
 def _manifest_lf_records(data: bytes, caps: ProbeCaps) -> Iterable[bytes]:
-    """Yield the pinned manifest's strict-LF logical records.
-
-    The older C1 schema-probe grammar is deliberately CRLF-only.  The pinned
-    58,577,709-byte successes manifest is byte-authenticated and has LF record
-    endings with no CR bytes, so C3 keeps that observed grammar local instead
-    of weakening the approved C1 scanner.
-    """
+    """Read LF-terminated manifest records and reject ambiguous line endings."""
 
     if len(data) > caps.manifest_bytes or not data.endswith(b"\n") or b"\r" in data:
         raise ContractError("Trellis manifest must use strict LF record endings")

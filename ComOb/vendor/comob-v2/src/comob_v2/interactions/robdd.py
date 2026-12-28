@@ -1,6 +1,6 @@
 """Pure-Python ROBDD proof of five-way primary-predicate exclusivity.
 
-The variable order is frozen by the approved user amendment: GROUND bits by
+The variable order starts with GROUND bits by
 node ID, then every unordered pair's OBSERVED_CONTACT, LATERAL, OBLIQUE, and
 both directed SUPPORT, LEAN_EDGE, FULL_CONTAINS, and RIM_HELD bits.
 """

@@ -1,1 +1,1 @@
-"""Configurable CoMoB generation and Tetris3D handover."""
+"""ComOb dataset generation and export."""

@@ -24,7 +24,7 @@ from .workers import bounded_map
 
 
 class CachedMaterializer:
-    """Shared pool resolver; does not require the historical 79,671-object catalog."""
+    """Resolve assets from prepared pools."""
     def __init__(self, maximum_entries=4, physics=False, strict_cavity=True):
         self.cache = OrderedDict()
         self.maximum_entries = maximum_entries

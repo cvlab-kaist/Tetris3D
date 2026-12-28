@@ -171,7 +171,7 @@ def effective_render(config):
     if high+int(render['view_selection'].get('require_unoccluded_view',True))>8:
         raise ValueError('maximum_views plus the optional unoccluded view must not exceed 8')
     if render['view_selection']['maximum_visible_outside_amodal_pixels_final'] != 0:
-        raise ValueError('Raw handover requires visible pixels to be a subset of amodal pixels')
+        raise ValueError('Visible pixels must lie inside the amodal mask')
     return render
 
 def load(path, changes=(), direct=None):

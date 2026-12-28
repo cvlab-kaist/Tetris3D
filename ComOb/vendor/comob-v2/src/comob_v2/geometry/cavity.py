@@ -1,9 +1,4 @@
-"""Exact procedural-grid cavity/opening/floor authority utilities.
-
-This module is deliberately data-source agnostic.  Slice C may feed canonical
-occupancy and authoritative triangles into it, while Slice B tests it only with
-bounded procedural grids.
-"""
+"""Compute cavities, openings and floors on occupancy grids."""
 
 from __future__ import annotations
 
