@@ -1,0 +1,307 @@
+{
+  "model": "Shape-SLat",
+  "stage": 2,
+  "initialization": {
+    "source": "slat/stage1",
+    "weights": "raw",
+    "model_only": true
+  },
+  "training": {
+    "max_steps": 70000,
+    "global_batch_size": 8,
+    "gradient_checkpointing": true,
+    "optimizer": {
+      "args": {
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "foreach": false,
+        "weight_decay": 0.01,
+        "lr": 0.0001
+      },
+      "name": "AdamW"
+    },
+    "ema_rate": [
+      0.9999
+    ],
+    "save_every": 500,
+    "keep_last": 5
+  },
+  "data": {
+    "input_fractions": {
+      "complete": 0.25,
+      "synthetic": 0.25,
+      "natural": 0.5
+    }
+  },
+  "conditioning": {
+    "support_plane": true,
+    "image_encoder": "DINOv3 + NAF",
+    "unconditional_probability": 0.1,
+    "surface_field": [
+      "unsigned_distance",
+      "direction",
+      "normal"
+    ],
+    "interaction_type": true,
+    "naf_target_size": 512
+  },
+  "denoiser": {
+    "args": {
+      "amodal_completion_attention": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "cfg_dropout_probability": 0.0,
+        "enabled": true,
+        "initialization": "shape_aware_pretrained_v1",
+        "initialization_seed": 20260826,
+        "kv_scope": "visible",
+        "visibility_depth_cfg_dropout_probability": 0.0,
+        "visibility_source": "projected_dino_validity_v2"
+      },
+      "cfg_conditioning_mode": "all_conditions",
+      "cond_channels": 1024,
+      "dtype": "bfloat16",
+      "image_attn_mode": "proj_sdf_control",
+      "in_channels": 32,
+      "initialization": "scaled",
+      "mlp_ratio": 5.3334,
+      "model_channels": 1536,
+      "num_blocks": 30,
+      "num_heads": 12,
+      "out_channels": 32,
+      "pe_mode": "rope",
+      "proj_in_channels": 2048,
+      "qk_rms_norm": true,
+      "qk_rms_norm_cross": true,
+      "resolution": 64,
+      "share_mod": true,
+      "slat_occlusion_capability": "masked_dual_null_v1",
+      "slat_occlusion_contract_sha256": "55bb5809b898788bb512f41f28754175e06273247c14e3a8f8d4c6f0b6d046c7",
+      "surface_field_control": {
+        "allow_runtime_grid_override": false,
+        "allowed_runtime_grid_resolutions": [
+          64
+        ],
+        "normal_orientation": "raw_winding",
+        "tau_cells": 8.0,
+        "use_direction": true,
+        "use_distance": true,
+        "use_normal": true,
+        "use_projected_distance": false
+      },
+      "surface_field_hidden_channels": 256,
+      "surface_field_initialization_seed": 3407,
+      "surface_interaction_control": {
+        "distance_weighting_policy": "surface_proximity_one_minus_normalized_distance_v1",
+        "generic_interaction_type_id": 0,
+        "inactive_surface_row_policy": "exact_zero_delta_v1",
+        "num_interaction_types": 16,
+        "use_interaction_type_embedding": true,
+        "use_nearby_surface_normal": true,
+        "use_source_to_target_direction": true,
+        "use_usdf_embedding": true
+      },
+      "use_checkpoint": true
+    },
+    "name": "AmodalRobustElasticSLatFlowModel"
+  },
+  "dataset_args": {
+    "normalization": {
+      "mean": [
+        0.781296,
+        0.018091,
+        -0.495192,
+        -0.558457,
+        1.06053,
+        0.093252,
+        1.518149,
+        -0.933218,
+        -0.732996,
+        2.604095,
+        -0.118341,
+        -2.143904,
+        0.495076,
+        -2.179512,
+        -2.130751,
+        -0.996944,
+        0.261421,
+        -2.217463,
+        1.260067,
+        -0.150213,
+        3.790713,
+        1.481266,
+        -1.046058,
+        -1.523667,
+        -0.059621,
+        2.22078,
+        1.621212,
+        0.87723,
+        0.567247,
+        -3.175944,
+        -3.186688,
+        1.578665
+      ],
+      "std": [
+        5.972266,
+        4.706852,
+        5.44501,
+        5.209927,
+        5.32022,
+        4.547237,
+        5.020802,
+        5.444004,
+        5.226681,
+        5.683095,
+        4.831436,
+        5.286469,
+        5.652043,
+        5.367606,
+        5.525084,
+        4.730578,
+        4.805265,
+        5.124013,
+        5.530808,
+        5.619001,
+        5.10393,
+        5.41767,
+        5.269677,
+        5.547194,
+        5.634698,
+        5.235274,
+        6.110351,
+        5.511298,
+        6.237273,
+        4.879207,
+        5.347008,
+        5.405691
+      ]
+    },
+    "surface_field_control": {
+      "allow_runtime_grid_override": false,
+      "allowed_runtime_grid_resolutions": [
+        64
+      ],
+      "normal_orientation": "raw_winding",
+      "tau_cells": 8.0,
+      "use_direction": true,
+      "use_distance": true,
+      "use_normal": true,
+      "use_projected_distance": false
+    },
+    "synthetic_occlusion": {
+      "depth_epsilon_m": 1e-06,
+      "enabled": true,
+      "max_candidates": 8,
+      "minimum_remaining_fraction": 0.1,
+      "minimum_visible_pixels": 64,
+      "occluded_fraction_range": [
+        0.1,
+        0.9
+      ],
+      "occluder_count": 3,
+      "preset": "axolotl3d_formula_3dfront_world_v1",
+      "probability_given_complete": 1.0,
+      "seed": 20260826
+    },
+    "split": "train",
+    "max_tokens": 32768,
+    "max_cached_scenes": 8,
+    "allow_stale_appearance_size_metadata": true,
+    "input_variant_recipe": "stage2_25_25_50"
+  },
+  "trainer_args": {
+    "cfg_conditioning_mode": "all_conditions",
+    "cfg_independent_dropout_probabilities": {
+      "image": 0.05,
+      "surface_usdf": 0.05,
+      "surface_direction": 0.05,
+      "surface_normal": 0.05,
+      "interaction_type": 0.05
+    },
+    "elastic": {
+      "args": {
+        "max_mem_ratio_start": 0.1,
+        "target_ratio": 0.65,
+        "update_every": 10000000
+      },
+      "name": "LinearMemoryController"
+    },
+    "grad_clip": {
+      "args": {
+        "clip_percentile": 95,
+        "max_norm": 1.0
+      },
+      "name": "AdaptiveGradClipper"
+    },
+    "i_log": 1,
+    "i_print": 10,
+    "i_sample": -1,
+    "image_cond_model": {
+      "name": "PortableSLatDinoNafFeatureExtractor",
+      "image_attn_mode": "proj_sdf_control",
+      "args": {
+        "allow_model_download": false,
+        "image_size": 1024,
+        "grid_resolution": 64,
+        "naf_target_size": 512
+      }
+    },
+    "mix_precision_dtype": "bfloat16",
+    "mix_precision_mode": "amp",
+    "paired_training_seed": 20260826,
+    "prefetch_data": false,
+    "run_projection_test": false,
+    "sampler_resume_policy": "strict",
+    "sigma_min": 1e-05,
+    "snapshot_batch_size": 1,
+    "snapshot_num_samples": 1,
+    "t_schedule": {
+      "args": {},
+      "name": "uniform"
+    },
+    "cfg_conditioning_semantics": {
+      "image_drop_behavior": "unconditional_no_occlusion",
+      "relation_requires_surface_geometry": true,
+      "coupled_dropout_groups": {
+        "surface_geometry": [
+          "surface_usdf",
+          "surface_direction",
+          "surface_normal"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "model": "SS",
+  "stage": 2,
+  "initialization": {
+    "source": "ss/stage1",
+    "weights": "raw",
+    "model_only": true
+  },
+  "training": {
+    "max_steps": 500000,
+    "global_batch_size": 16,
+    "gradient_checkpointing": true,
+    "optimizer": {
+      "args": {
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "foreach": false,
+        "weight_decay": 0.01,
+        "lr": 0.0001
+      },
+      "name": "AdamW"
+    },
+    "ema_rate": [
+      0.9999
+    ],
+    "save_every": 500,
+    "keep_last": 5,
+    "lr_scheduler": {
+      "name": "MultiStepLR",
+      "args": {
+        "milestones": [
+          400000
+        ],
+        "gamma": 0.2
+      }
+    }
+  },
+  "data": {
+    "input_fractions": {
+      "complete": 0.25,
+      "synthetic": 0.25,
+      "natural": 0.5
+    },
+    "corpus_fractions": {
+      "comob": 0.5,
+      "3d_front": 0.25,
+      "legacy": 0.25
+    },
+    "room_neighbors": 2,
+    "context": "previous_objects_only",
+    "encode_latents_online": true
+  },
+  "conditioning": {
+    "support_plane": true,
+    "image_encoder": "DINOv3",
+    "unconditional_probability": 0.1,
+    "geometry": "nearest_surface_field"
+  },
+  "augmentation": {
+    "crop": {
+      "seed": 20261001,
+      "max_shift_fraction": 0.2,
+      "p_gt": 0.2,
+      "p_primitive": 0.4,
+      "p_visible25": 0.4,
+      "crop_scale_min": 0.7,
+      "crop_scale_max": 1.5,
+      "visible_crop_multiplier": 2.5,
+      "encoder_config_sha256": "12efe92a0d7dcd790f251acb94a6950957ea4398268e2838ef7319c3f20b071e",
+      "encoder_weights_sha256": "107874eeaa0feb82f51b19db5da7db534fb7e7f19e5a122b9ff1bc2e258bfc6d"
+    },
+    "depth": {
+      "schema": "tetris-depth-evidence-augmentation-v1",
+      "enabled": true,
+      "range_apply_probability": 0.3,
+      "range_scale_min": 0.7,
+      "range_scale_max": 1.5,
+      "interior_apply_probability": 0.5,
+      "interior_keep_min": 0.1,
+      "interior_keep_max": 0.7,
+      "seed": 20261011,
+      "boundary_erosion_pixels": 3,
+      "depth_jump_radius_pixels": 3,
+      "depth_jump_relative_threshold": 0.02,
+      "depth_jump_absolute_threshold": 0.01
+    },
+    "depth_position": {
+      "voxel_drop_probability": 0.3
+    }
+  },
+  "denoiser": {
+    "args": {
+      "amodal_completion_attention": {
+        "block_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "cfg_dropout_probability": 0.0,
+        "enabled": true,
+        "initialization": "shape_aware_pretrained_v1",
+        "initialization_seed": 20260826,
+        "kv_scope": "visible",
+        "visibility_depth_cfg_dropout_probability": 0.0,
+        "visibility_source": "projected_dino_validity_v2"
+      },
+      "cond_channels": 1024,
+      "exact_depth_floor": {
+        "contact_tolerance_cells": 0.5,
+        "depth_voxelization_mode": "visible_point_nearest_r16_v1",
+        "floor_normal_merge_policy": "floor_priority_v1",
+        "initialization_seed": 20260826,
+        "onto_support_id": 1,
+        "penetration_tolerance_cells": 0.5,
+        "physical_relation_vocab_size": 16,
+        "relation_cfg_dropout_probability": 0.05,
+        "schema_version": "pixal3d-exact-depth-floor-spec-v1",
+        "use_continuous_depth": true,
+        "use_floor": false,
+        "use_physical_relation": true
+      },
+      "in_channels": 8,
+      "initialization": "scaled",
+      "mlp_ratio": 5.3334,
+      "model_channels": 1536,
+      "nearest_surface_initialization_mode": "fresh_released_field_only_v1",
+      "num_blocks": 30,
+      "num_heads": 12,
+      "out_channels": 8,
+      "pe_mode": "rope",
+      "proj_in_channels": 1024,
+      "qk_rms_norm": true,
+      "qk_rms_norm_cross": true,
+      "resolution": 16,
+      "share_mod": true,
+      "ss_nearest_surface_field": {
+        "cfg_dropout_probability": 0.05,
+        "cfg_policy": "independent_nearest_surface_projection_then_keep_v1",
+        "cutoff_policy": "distance_equal_tau_active_greater_tau_zero_v1",
+        "direction_policy": "query_to_nearest_surface_v1",
+        "distance_policy": "truncated_unsigned_proximity_with_unit_vectors_v1",
+        "field_cache_size": 128,
+        "field_hidden_channels": 256,
+        "floor_normal_policy": "analytic_oriented_world_positive_z_v1",
+        "include_analytic_floor": true,
+        "initialization_seed": 20260901,
+        "mesh_cache_size": 128,
+        "object_normal_policy": "raw_winding_triangle_normal_v1",
+        "r16_coordinate_policy": "endpoint_nodes_coord_over_15_v1",
+        "relation_source_policy": "nearest_surface_winner_within_tau_v1",
+        "schema_version": "pixal3d-ss-nearest-surface-field-spec-v1",
+        "simulation_relation_mapping_policy": "stacking_piled_support_onto_containing_contain_leaning_lean_touching_contact_v1",
+        "tau_cells": 2.0,
+        "tie_policy": "distance2_inventory_order_original_face_index_v1",
+        "unavailable_source_policy": "drop_bad_source_keep_sample_counted_v1",
+        "use_legacy_inner_shell": false,
+        "use_legacy_preoccupied_geometry": false,
+        "use_nearest_surface_field": true,
+        "use_nearest_surface_relation": true
+      },
+      "use_checkpoint": true,
+      "image_attn_mode": "spatial_control",
+      "spatial_control": {
+        "depth_band_radius": 0,
+        "depth_feature_mode": "embedding",
+        "use_rayfill": true,
+        "use_depth": true,
+        "use_occupancy": false,
+        "occlusion_null_capability": "masked_null_mix_v3",
+        "occlusion_feature_mode": "masked_null_mix",
+        "cfg_conditioning_mode": "all_conditions"
+      },
+      "late_conditioning": {
+        "schema": "ss-late-null-v2i-off-v1",
+        "enabled": true,
+        "disabled_tail_fraction": 0.3
+      }
+    },
+    "name": "LateConditioningSSFlowModel"
+  },
+  "dataset_args": {
+    "allow_stale_appearance_size_metadata": true,
+    "augmentation_enabled": false,
+    "augmentation_launch_seed": 20260826,
+    "augmentation_probability_denominator": 1,
+    "augmentation_probability_numerator": 0,
+    "condition_image_mode": "partial",
+    "exact_depth_floor": {
+      "contact_tolerance_cells": 0.5,
+      "depth_voxelization_mode": "visible_point_nearest_r16_v1",
+      "floor_normal_merge_policy": "floor_priority_v1",
+      "initialization_seed": 20260826,
+      "onto_support_id": 1,
+      "penetration_tolerance_cells": 0.5,
+      "physical_relation_vocab_size": 16,
+      "relation_cfg_dropout_probability": 0.05,
+      "schema_version": "pixal3d-exact-depth-floor-spec-v1",
+      "use_continuous_depth": true,
+      "use_floor": false,
+      "use_physical_relation": true
+    },
+    "input_variant_recipe": "stage2_25_25_50",
+    "online_dino_runtime_identity": {
+      "forward_count": 2,
+      "forward_order": [
+        "crop_512",
+        "scene_1024"
+      ],
+      "input_abi": "uint8-hwc-v1",
+      "patch_mix": "valid-times-dino-plus-invalid-times-null-v1",
+      "provider": {
+        "model_id": "camenduru/dinov3-vitl16-pretrain-lvd1689m",
+        "revision": "3c276edd87d6f6e569ff0c4400e086807d0f3881",
+        "config_sha256": "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5",
+        "weights_size_bytes": 1212559808,
+        "weights_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+      },
+      "query_sampler": "bilinear-zero-pad-align-corners-false-v1",
+      "schema_version": "occluded-amodal-local-dino-runtime-v2"
+    },
+    "split": "train",
+    "ss_nearest_surface_field": {
+      "cfg_dropout_probability": 0.05,
+      "cfg_policy": "independent_nearest_surface_projection_then_keep_v1",
+      "cutoff_policy": "distance_equal_tau_active_greater_tau_zero_v1",
+      "direction_policy": "query_to_nearest_surface_v1",
+      "distance_policy": "truncated_unsigned_proximity_with_unit_vectors_v1",
+      "field_cache_size": 128,
+      "field_hidden_channels": 256,
+      "floor_normal_policy": "analytic_oriented_world_positive_z_v1",
+      "include_analytic_floor": true,
+      "initialization_seed": 20260901,
+      "mesh_cache_size": 128,
+      "object_normal_policy": "raw_winding_triangle_normal_v1",
+      "r16_coordinate_policy": "endpoint_nodes_coord_over_15_v1",
+      "relation_source_policy": "nearest_surface_winner_within_tau_v1",
+      "schema_version": "pixal3d-ss-nearest-surface-field-spec-v1",
+      "simulation_relation_mapping_policy": "stacking_piled_support_onto_containing_contain_leaning_lean_touching_contact_v1",
+      "tau_cells": 2.0,
+      "tie_policy": "distance2_inventory_order_original_face_index_v1",
+      "unavailable_source_policy": "drop_bad_source_keep_sample_counted_v1",
+      "use_legacy_inner_shell": false,
+      "use_legacy_preoccupied_geometry": false,
+      "use_nearest_surface_field": true,
+      "use_nearest_surface_relation": true
+    },
+    "synthetic_occlusion": {
+      "depth_epsilon_m": 1e-06,
+      "enabled": true,
+      "max_candidates": 8,
+      "minimum_remaining_fraction": 0.1,
+      "minimum_visible_pixels": 64,
+      "occluded_fraction_range": [
+        0.1,
+        0.9
+      ],
+      "occluder_count": 3,
+      "preset": "axolotl3d_formula_3dfront_world_v1",
+      "probability_given_complete": 1.0,
+      "seed": 20260826
+    },
+    "verify_exact_depth_pair_sha256": false,
+    "verify_pair_sha256": false
+  },
+  "trainer_args": {
+    "cfg_conditioning_mode": "all_conditions",
+    "cfg_conditioning_semantics": {
+      "coupled_dropout_groups": {
+        "image": [
+          "global_image",
+          "rayfill"
+        ]
+      },
+      "image_drop_behavior": "unconditional_no_occlusion"
+    },
+    "cfg_independent_dropout_probabilities": {
+      "depth": 0.05,
+      "global_image": 0.05,
+      "occupancy": 0.0,
+      "occupancy_normal": 0.0,
+      "rayfill": 0.05
+    },
+    "conditioning": {
+      "image_attn_mode": "spatial_control",
+      "image_cond_model": {
+        "args": {
+          "expected_identity": {
+            "model_id": "camenduru/dinov3-vitl16-pretrain-lvd1689m",
+            "revision": "3c276edd87d6f6e569ff0c4400e086807d0f3881",
+            "config_sha256": "135ecd23e34a70b6fbed8b083fdecb319b7e3a54e3d849258bbe4ddcf1783bb5",
+            "weights_size_bytes": 1212559808,
+            "weights_sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+          },
+          "grid_resolution": 16,
+          "image_size": 512,
+          "scene_image_size": 1024
+        },
+        "name": "OccludedAmodalLocalDinoFeatureExtractor",
+        "image_attn_mode": "spatial_control"
+      },
+      "spatial_control": {
+        "cfg_conditioning_mode": "all_conditions",
+        "depth_band_radius": 0,
+        "depth_feature_mode": "embedding",
+        "occlusion_feature_mode": "masked_null_mix",
+        "occlusion_null_capability": "masked_null_mix_v3",
+        "use_depth": true,
+        "use_occupancy": false,
+        "use_rayfill": true
+      }
+    },
+    "debug": false,
+    "depth_perturbation": {
+      "apply_probability": 1.0,
+      "enabled": false,
+      "seed": 20260818,
+      "stddev_cells": 0.0,
+      "target": "ss_depth_embedding_position"
+    },
+    "exact_depth_floor": {
+      "contact_tolerance_cells": 0.5,
+      "depth_voxelization_mode": "visible_point_nearest_r16_v1",
+      "floor_normal_merge_policy": "floor_priority_v1",
+      "initialization_seed": 20260826,
+      "onto_support_id": 1,
+      "penetration_tolerance_cells": 0.5,
+      "physical_relation_vocab_size": 16,
+      "relation_cfg_dropout_probability": 0.05,
+      "schema_version": "pixal3d-exact-depth-floor-spec-v1",
+      "use_continuous_depth": true,
+      "use_floor": false,
+      "use_physical_relation": true
+    },
+    "exact_depth_position_perturbation": {
+      "apply_probability": 0.3,
+      "enabled": true,
+      "max_neighbor_shift_cells": 2,
+      "schema_version": "pixal3d-exact-depth-position-perturbation-v1",
+      "seed": 20260826,
+      "stddev_cells": 0.4,
+      "voxel_drop_probability": 0.1
+    },
+    "grad_clip": {
+      "args": {
+        "clip_percentile": 95,
+        "max_norm": 1.0
+      },
+      "name": "AdaptiveGradClipper"
+    },
+    "i_log": 5,
+    "i_print": 20,
+    "i_sample": -1,
+    "mix_precision_dtype": "bfloat16",
+    "mix_precision_mode": "amp",
+    "paired_training_seed": 20260813,
+    "prefetch_data": false,
+    "run_projection_test": false,
+    "sampler_resume_policy": "elastic_global_cursor_v1",
+    "sigma_min": 1e-05,
+    "snapshot_batch_size": 1,
+    "snapshot_num_samples": 1,
+    "ss_nearest_surface_field": {
+      "cfg_dropout_probability": 0.05,
+      "cfg_policy": "independent_nearest_surface_projection_then_keep_v1",
+      "cutoff_policy": "distance_equal_tau_active_greater_tau_zero_v1",
+      "direction_policy": "query_to_nearest_surface_v1",
+      "distance_policy": "truncated_unsigned_proximity_with_unit_vectors_v1",
+      "field_cache_size": 128,
+      "field_hidden_channels": 256,
+      "floor_normal_policy": "analytic_oriented_world_positive_z_v1",
+      "include_analytic_floor": true,
+      "initialization_seed": 20260901,
+      "mesh_cache_size": 128,
+      "object_normal_policy": "raw_winding_triangle_normal_v1",
+      "r16_coordinate_policy": "endpoint_nodes_coord_over_15_v1",
+      "relation_source_policy": "nearest_surface_winner_within_tau_v1",
+      "schema_version": "pixal3d-ss-nearest-surface-field-spec-v1",
+      "simulation_relation_mapping_policy": "stacking_piled_support_onto_containing_contain_leaning_lean_touching_contact_v1",
+      "tau_cells": 2.0,
+      "tie_policy": "distance2_inventory_order_original_face_index_v1",
+      "unavailable_source_policy": "drop_bad_source_keep_sample_counted_v1",
+      "use_legacy_inner_shell": false,
+      "use_legacy_preoccupied_geometry": false,
+      "use_nearest_surface_field": true,
+      "use_nearest_surface_relation": true
+    },
+    "t_schedule": {
+      "args": {
+        "mean": 1.0,
+        "std": 1.0
+      },
+      "name": "logitNormal"
+    }
+  }
+}

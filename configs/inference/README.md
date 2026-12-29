@@ -1,0 +1,97 @@
+# Inference guide
+
+For the short version, see the [inference quick start](../../README.md#inference). Run the commands below from the repository root after [installation](../../README.md#getting-started). You can check a scene on CPU without model weights. Generating meshes requires the model files and one NVIDIA GPU.
+
+## Prepare the model files
+
+Inference runs offline. Copy the [model configuration template](../models.example.json) and edit the copy. Relative paths in this file start at the directory containing the JSON file.
+
+```bash
+cp configs/models.example.json configs/models.local.json
+```
+
+- **SS and Shape-SLat.** Set `ss_checkpoint` and `slat_checkpoint` to trusted denoiser checkpoint files. Keep the native filename, including the seven-digit step number and the `.pt` extension.
+- **Decoders.** Set `ss_decoder` and `slat_decoder` to file prefixes without extensions. For each prefix, provide both `.json` and `.safetensors` files. For example, `../weights/ss_decoder` resolves to `weights/ss_decoder.json` and `weights/ss_decoder.safetensors` under the repository root.
+- **DINOv3.** Set `dino` to the local ViT-L/16 snapshot directory containing `config.json` and `model.safetensors`. Use `camenduru/dinov3-vitl16-pretrain-lvd1689m` at revision `3c276edd87d6f6e569ff0c4400e086807d0f3881`. The runner checks the file hashes.
+- **NAF.** Place the [NAF](https://github.com/valeoai/NAF) source tree and weights under the directory returned by `torch.hub.get_dir()`. The runner looks for `valeoai_NAF_main/hubconf.py` and `checkpoints/naf_release.pth`.
+
+To locate the Torch Hub directory, run the following command in your inference environment.
+
+```bash
+python -c "import torch; print(torch.hub.get_dir())"
+```
+
+The model architectures are defined in [ss.json](ss.json) and [slat.json](slat.json).
+
+## Prepare the scene
+
+Create `inputs/scene.json`. The RGB image, depth array and label image must have the same height and width and use the same pixel coordinates. Paths are relative to the scene file. Replace the sample intrinsics and IDs below with values for your image.
+
+```json
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "K": [[800, 0, 320], [0, 800, 240], [0, 0, 1]],
+  "objects": [
+    {"id": "table", "instance_id": 1},
+    {"id": "cup", "instance_id": 2}
+  ]
+}
+```
+
+Use floating-point camera-Z depth in meters, a single-channel integer label PNG and a 3 × 3 pinhole matrix `K`. Each object needs a unique string ID and a matching positive label in the PNG. Label 0 supplies candidate background pixels for floor estimation.
+
+## Specify the generation order and relations
+
+Create `inputs/plan.json`. List each object once in `generation_order`. For a cup on a table, generate the table first and use it as the support for the cup.
+
+```json
+{
+  "generation_order": ["table", "cup"],
+  "relations": [
+    {"source": "floor", "target": "table", "type": "onto"},
+    {"source": "table", "target": "cup", "type": "onto"}
+  ]
+}
+```
+
+Each source must be `floor` or an object generated before the target. Supported types are `onto`, `contact`, `contain`, `lean` and `none`. Use `"relations": []` if the scene has no labeled relationships. The floor and earlier generated meshes still provide geometry when a relation is unlabeled.
+
+You can use a vision-language model, Codex or Claude to draft the plan from the RGB image and labeled masks. Review the IDs, support directions and order. The runner rejects forward references and preserves the supplied order.
+
+## Check inputs and generate meshes
+
+Use a fresh output directory for each command. Run the first check without weights. Once you have set up the models, add `--models` to check their paths, DINOv3 hashes and auxiliary dependencies before generation.
+
+```bash
+inputs=(--scene inputs/scene.json --plan inputs/plan.json)
+python inference.py check "${inputs[@]}" --output outputs/check
+python inference.py check "${inputs[@]}" --models configs/models.local.json --output outputs/check-models
+
+CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
+  --models configs/models.local.json --reliable-depth --depth-ratio 0.5 \
+  --output outputs/scene
+```
+
+### Depth selection
+
+Reliable depth is enabled by default. The runner excludes mask boundaries and depth discontinuities, then keeps the most interior 50% of eligible pixels. Set `--border-px` to change the erosion radius (default 3) and `--depth-ratio` to a value greater than 0 and at most 1.
+
+Use `--no-reliable-depth` to sample valid pixels without the interior filter. With `--depth-ratio 1` this retains all valid pixels. At least 64 pixels must remain for each object. If a check fails, inspect the mask and depth alignment before changing the ratio. The full valid depth anchors the 3D cube.
+
+### Support plane
+
+By default, the runner estimates the floor from background depth. To restrict the fit, add a `floor_mask` path to the scene JSON. Use a single-channel image with nonzero pixels on the visible floor. The estimated plane is finite. Check that it covers the objects when little floor is visible.
+
+To supply the floor yourself, set `floor.cam2world_opengl` to a rigid 4 × 4 camera-to-world transform and `floor.vertices_world` to four counterclockwise vertices of a convex horizontal quad in a Z-up world. Pass `--no-floor-estimation` to both `check` and `run`. This keeps the supplied support plane in the scene.
+
+## Inspect the results
+
+The runner verifies the output automatically. To repeat the check, run `python -m scripts.verify_output outputs/scene`.
+
+- `outputs/scene/inference/composited_scene.glb` contains the generated objects.
+- `outputs/scene/inference/composited_scene_with_support.glb` also includes the support plane.
+- `outputs/scene/verified.json` lists the verified objects. Per-object directories under `inference/` contain crops, masks, conditioning records and meshes.
+
+The default seed is 0. You can change it with `--seed`. GPU mesh simplification can give slightly different results even with a fixed seed. These differences can affect later objects because each generated mesh becomes part of their context.

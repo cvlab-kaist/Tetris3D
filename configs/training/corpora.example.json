@@ -1,0 +1,23 @@
+{
+  "schema_version": "pixal3d-comob-multicorpus-descriptor-v1",
+  "dataset_root": "./dataset",
+  "corpora": [
+    {
+      "name": "abo",
+      "stage2_root": "mounts/abo/stage2",
+      "raw_root": "mounts/abo/render",
+      "pair_index_path": "pair_index.train.jsonl",
+      "simulation_relation_index_path": "../post-stage2/simulation-relations-v1.sqlite",
+      "distance2_arithmetic_compatibility": true
+    }
+  ],
+  "assets": {
+    "dino": "weights/dinov3",
+    "ss_encoder": "weights/ss_enc_conv3d_16l8_fp16",
+    "pretrained/ss": "weights/ss_flow_img_dit_1_3B_64_bf16.safetensors",
+    "pretrained/shape_slat": "weights/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+    "ss/stage1": "outputs/ss/stage1/ckpts/denoiser_step0050000.pt",
+    "slat/stage1": "outputs/slat/stage1/ckpts/denoiser_step0030000.pt",
+    "ordered_index": "dataset/ordered"
+  }
+}

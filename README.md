@@ -44,29 +44,48 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 ## 📌 TODO
 
 - [x] Release the paper and project page.
-- [ ] Release inference code and a runnable single-image example.
-- [ ] Release training and evaluation code with configurations.
+- [x] Release inference code.
+- [x] Release training code and configurations for SS and Shape-SLat.
 - [x] Release the [ComOb dataset construction code](ComOb/).
 - [ ] Release the ComOb dataset used to train Tetris3D and the scene compositions.
-- [ ] Release pretrained model checkpoints.
+- [ ] Release pretrained checkpoints and example scenes.
 
 <a id="news"></a>
 
 ## 📰 News
 
 - **2026-12-28** — We released the [ComOb construction pipeline](ComOb/) for physics-based scene generation and RGB-D rendering.
-- **2026-10** — The [project page](https://cvlab-kaist.github.io/Tetris3D/) and examples are available.
+- **2026-10** — The [project page](https://cvlab-kaist.github.io/Tetris3D/) and qualitative comparisons are available.
 - **2026-10-07** — Our [arXiv preprint](https://arxiv.org/abs/2610.10539) is available.
 
 <a id="getting-started"></a>
 
 ## 🚀 Getting started
 
-The [ComOb construction code](ComOb/) is available now. Training code, inference code, and pretrained checkpoints are coming soon.
+**Pretrained checkpoints and example scenes — Available soon.**
+
+You can validate your own scene on CPU without model weights. For dataset construction, follow the [ComOb setup guide](ComOb/README.md#setup).
+
+Use Linux, Python 3.10 and an NVIDIA GPU. The reference environment uses PyTorch 2.6.0 with CUDA 12.4 on an RTX A6000 (48 GB).
 
 ```bash
 git clone https://github.com/cvlab-kaist/Tetris3D.git
-cd Tetris3D/ComOb
+cd Tetris3D
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip setuptools wheel packaging ninja
+python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -r requirements.txt
+```
+
+Prepare compatible wheels or local source trees from [Pixal3D](https://github.com/TencentARC/Pixal3D) and [TRELLIS.2](https://github.com/microsoft/TRELLIS.2). Set the variables below to their paths. The reference versions are nvdiffrast 0.4.0, CuMesh 0.0.1, FlexGEMM 1.0.0, utils3d 0.0.2 and o-voxel 0.0.1. Match the GPU architecture when compiling NATTEN (8.6 below).
+
+```bash
+python -m pip install --no-build-isolation flash-attn==2.7.3
+NATTEN_CUDA_ARCH=8.6 python -m pip install --no-build-isolation natten==0.21.0
+python -m pip install --no-build-isolation "$NVDIFFRAST" "$CUMESH" "$FLEXGEMM" "$UTILS3D"
+python -m pip install --no-build-isolation "$O_VOXEL"
+python -m pip check
 ```
 
 <a id="comob"></a>
@@ -83,11 +102,35 @@ The default rendering pipeline produces one to three views per accepted target w
 
 ## Inference
 
-🚧 To be updated
+Provide aligned RGB, depth, instance labels and camera intrinsics, plus a generation plan. See the [inference guide](configs/inference/README.md) for model setup, input formats and runtime options.
+
+```bash
+inputs=(--scene inputs/scene.json --plan inputs/plan.json)
+python inference.py check "${inputs[@]}" --output outputs/check
+CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
+  --models configs/models.local.json --output outputs/scene
+```
+
+Open `outputs/scene/inference/composited_scene.glb` to view the generated scene.
 
 ## Training
 
-🚧 To be updated
+Train sparse structure (SS) and structured latent (Shape-SLat) models in two stages. Stage 1 starts from the corresponding pretrained model and uses complete views. Stage 2 initializes from the Stage 1 weights of the same model and introduces occlusions.
+
+> We extended training of our SS model to a total of 500k steps, using a lower learning rate for the final 100k steps.
+
+See the [training guide](configs/training/README.md) for data preparation, sampling, geometric conditioning and augmentation.
+
+```bash
+python train.py --config configs/training/ss/stage1.json   --data corpora.json --output outputs/ss/stage1
+python train.py --config configs/training/ss/stage2.json   --data corpora.json --output outputs/ss/stage2
+python train.py --config configs/training/slat/stage1.json --data corpora.json --output outputs/slat/stage1
+python train.py --config configs/training/slat/stage2.json --data corpora.json --output outputs/slat/stage2
+```
+
+## License and credits
+
+See [LICENSE](LICENSE) and the [third-party notices](THIRD_PARTY_NOTICES.md). Model weights, datasets and third-party assets retain their respective licenses.
 
 ## Citation
 
