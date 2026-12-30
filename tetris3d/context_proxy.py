@@ -22,6 +22,11 @@ DEFAULT_FACES = 50000
 _CACHE = {}
 
 
+def clear_scene_cache():
+    """Release in-memory arrays after the scene worker has stopped."""
+    _CACHE.clear()
+
+
 def proxy_arrays(path, digest, *, face_budget=DEFAULT_FACES, cache_root=None):
     """A source-content key binds the cache; existing final geometry stays intact."""
     path = Path(path)

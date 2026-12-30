@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import gc
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 
 
 def checkpoint_label(selection) -> str:
@@ -10,11 +12,14 @@ def checkpoint_label(selection) -> str:
 
 
 def export_mesh(mesh_gpu, destination, matrix):
-    import trimesh
-
     from scripts import slat_sampling as shared
 
-    vertices, faces = shared._mesh_arrays(mesh_gpu)
+    return _write_mesh(*shared._mesh_arrays(mesh_gpu), destination, matrix)
+
+
+def _write_mesh(vertices, faces, destination, matrix):
+    import trimesh
+
     mesh = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
     mesh.export(destination / "local.glb")
     mesh.apply_transform(matrix)
@@ -23,9 +28,9 @@ def export_mesh(mesh_gpu, destination, matrix):
 
 
 class Runtime:
-    """Offload between image, sampling and decoder phases on the selected GPU."""
+    """Reuse the frozen modules across objects, with optional CPU offload."""
 
-    def __init__(self, args, selection, config, profile):
+    def __init__(self, args, selection, config, profile, *, resident=False, provider=None):
         import torch
 
         from scripts import slat_sampling as shared
@@ -46,23 +51,37 @@ class Runtime:
             flush=True,
         )
         self.decoder = None
+        self.resident = resident
+        self.provider = provider
+        if resident:
+            self.model.to(self.device)
+        self.conditioner = None
 
     def run(
         self, prepared, seed, output, *, image_context=None, initial_noise=None, mesh_exporter=None
     ):
         import numpy as np
         import torch
+        from pixal3d.inference.mesh_postprocess import postprocess_mesh
 
         from scripts import slat_sampling as shared
 
         sample = prepared.sample
         if image_context is None:
             print("[SLAT IMAGE] on-the-fly DINO/NAF visible-only input", flush=True)
+            if self.conditioner is None:
+                self.conditioner = shared._load_image_conditioner(
+                    self.config,
+                    allow_model_download=self.args.allow_model_download,
+                    provider=self.provider,
+                )
+                if self.resident:
+                    self.conditioner.to(self.device)
             context = shared._extract_image_context(
                 sample,
-                self.config,
                 device=self.device,
-                allow_model_download=self.args.allow_model_download,
+                conditioner=self.conditioner,
+                resident=self.resident,
             )
         else:
             print(
@@ -72,7 +91,7 @@ class Runtime:
         np.savez_compressed(
             output / "image_validity.npz",
             **{
-                k: context[k].numpy()
+                k: context[k].cpu().numpy()
                 for k in (
                     "global_image_valid_weight",
                     "proj_dino_valid_weight",
@@ -81,7 +100,8 @@ class Runtime:
             },
         )
         roles = {}
-        self.model.to(self.device)
+        if not self.resident:
+            self.model.to(self.device)
         noise_override = {} if initial_noise is None else {"initial_noise": initial_noise}
         with torch.no_grad():
             normalized = shared._sample_shape_slat(
@@ -100,10 +120,11 @@ class Runtime:
                 stats_out=roles,
                 **noise_override,
             )
-        self.model.cpu()
         del context
-        gc.collect()
-        torch.cuda.empty_cache()
+        if not self.resident:
+            self.model.cpu()
+            gc.collect()
+            torch.cuda.empty_cache()
         data_args = self.config["dataset"]["args"]
         norm = data_args.get("child_args", data_args)["normalization"]
         latent = normalized * torch.tensor(norm["std"]).reshape(1, 32) + torch.tensor(
@@ -120,32 +141,56 @@ class Runtime:
         print("[SLAT DECODE] released shape decoder, output resolution 1024", flush=True)
         if self.decoder is None:
             self.decoder, _ = shared._load_decoder(shared.DEFAULT_DECODER_PREFIX, device="cpu")
-        self.decoder.to(self.device)
+            self.decoder.to(self.device)
+        elif not self.resident:
+            self.decoder.to(self.device)
         sparse = shared._sparse_tensor(sample["coords"], latent, 32, device=self.device)
         with torch.no_grad():
             mesh = self.decoder(sparse)[0]
-        self.decoder.cpu()
         del sparse
-        gc.collect()
+        if not self.resident:
+            self.decoder.cpu()
+            gc.collect()
+        # CuMesh uses its own workspace outside the torch allocator.
         torch.cuda.empty_cache()
         for name in ("raw", "decimated"):
             (output / name).mkdir()
         exporter = export_mesh if mesh_exporter is None else mesh_exporter
-        raw = exporter(mesh, output / "raw", prepared.local_to_world)
-        from pixal3d.inference.mesh_postprocess import postprocess_mesh
+        print(f"[SLAT] Exporting raw mesh ({len(mesh.faces):,} faces)", flush=True)
+        parallel = self.resident and mesh_exporter is None
+        pool = ThreadPoolExecutor(max_workers=1) if parallel else nullcontext()
+        with pool as worker:
+            if parallel:
+                # The CPU snapshot must finish before in-place GPU postprocessing.
+                pending = worker.submit(
+                    _write_mesh,
+                    *shared._mesh_arrays(mesh),
+                    output / "raw",
+                    prepared.local_to_world.copy(),
+                )
+            else:
+                raw = exporter(mesh, output / "raw", prepared.local_to_world)
 
-        postprocessing = postprocess_mesh(
-            mesh,
-            target_faces=self.args.decimation_target,
-            fill_holes=not self.args.no_fill_holes,
-            remesh=self.args.remesh,
-            band=self.args.remesh_band,
-            project_back=self.args.remesh_project,
-        )
-        decimated = exporter(mesh, output / "decimated", prepared.local_to_world)
+            print(
+                f"[SLAT] Postprocessing mesh (target {self.args.decimation_target:,} faces)",
+                flush=True,
+            )
+            postprocessing = postprocess_mesh(
+                mesh,
+                target_faces=self.args.decimation_target,
+                fill_holes=not self.args.no_fill_holes,
+                remesh=self.args.remesh,
+                band=self.args.remesh_band,
+                project_back=self.args.remesh_project,
+            )
+            print(f"[SLAT] Exporting final mesh ({len(mesh.faces):,} faces)", flush=True)
+            decimated = exporter(mesh, output / "decimated", prepared.local_to_world)
+            if parallel:
+                raw = pending.result()
         del mesh
-        gc.collect()
-        torch.cuda.empty_cache()
+        if not self.resident:
+            gc.collect()
+            torch.cuda.empty_cache()
         return {
             "seed": seed,
             "amodal_roles": roles,

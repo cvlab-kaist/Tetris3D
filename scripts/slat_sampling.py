@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import gc
 import hashlib
 import json
 import math
@@ -190,14 +189,7 @@ def _sparse_tensor(coords, feats, channels: int, *, device):
     return sparse
 
 
-def _extract_image_context(
-    sample: dict[str, Any],
-    config: dict[str, Any],
-    *,
-    device,
-    allow_model_download: bool,
-) -> dict[str, Any]:
-    import torch
+def _load_image_conditioner(config, *, allow_model_download, provider=None):
     from pixal3d.trainers.flow_matching.mixins.slat_occluded_amodal_dino_naf import (
         PortableSLatDinoNafFeatureExtractor,
     )
@@ -207,8 +199,22 @@ def _extract_image_context(
         raise ValueError("resolved config does not use the DINO + NAF conditioner")
     conditioner_args = dict(model_config["args"])
     conditioner_args["allow_model_download"] = bool(allow_model_download)
-    conditioner = PortableSLatDinoNafFeatureExtractor(**conditioner_args).to(device).eval()
+    return PortableSLatDinoNafFeatureExtractor(
+        **conditioner_args, shared_dino=provider
+    ).eval()
 
+
+def _extract_image_context(
+    sample: dict[str, Any],
+    *,
+    device,
+    conditioner,
+    resident: bool,
+) -> dict[str, Any]:
+    import torch
+
+    if not resident:
+        conditioner.to(device)
     coords = sample["coords"]
     queries = _sparse_tensor(
         coords,
@@ -229,29 +235,20 @@ def _extract_image_context(
             projection_front_mask=front_mask,
             projection_in_crop_mask=crop_mask,
         )
+    # Release full-resolution diagnostics before processing another object.
+    conditioner._last_active_debug.clear()
+    target = device if resident else "cpu"
     result = {
-        "global": global_payload.detach().cpu().contiguous(),
-        "global_image_valid_weight": (global_weight.detach().cpu().contiguous()),
-        "proj": projected.feats.detach().cpu().contiguous(),
-        "proj_dino_valid_weight": (dino_weight.feats.detach().cpu().contiguous()),
-        "proj_naf_valid_weight": (naf_weight.feats.detach().cpu().contiguous()),
+        "global": global_payload.detach().to(target).contiguous(),
+        "global_image_valid_weight": (global_weight.detach().to(target).contiguous()),
+        "proj": projected.feats.detach().to(target).contiguous(),
+        "proj_dino_valid_weight": (dino_weight.feats.detach().to(target).contiguous()),
+        "proj_naf_valid_weight": (naf_weight.feats.detach().to(target).contiguous()),
         "dino_calls": int(conditioner.last_dino_call_count),
         "naf_calls": int(conditioner.last_naf_call_count),
     }
-    del (
-        conditioner,
-        queries,
-        condition,
-        front_mask,
-        crop_mask,
-        global_payload,
-        global_weight,
-        projected,
-        dino_weight,
-        naf_weight,
-    )
-    gc.collect()
-    torch.cuda.empty_cache()
+    if not resident:
+        conditioner.cpu()
     return result
 
 
@@ -279,7 +276,10 @@ def _load_denoiser(
         model_class = getattr(amodal_models, model_config["name"])
     else:
         model_class = getattr(models, model_config["name"])
-    model = model_class(**model_config["args"])
+    from tetris3d.checkpoint_init import CheckpointInit
+
+    with CheckpointInit():
+        model = model_class(**model_config["args"])
     if checkpoint_validation == "state-dict":
         from pixal3d.inference.slat_continuation import load_explicit_slat_state
 

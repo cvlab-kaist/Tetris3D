@@ -2,12 +2,12 @@
 
 import json
 import os
+from contextlib import ExitStack
 from pathlib import Path
 
 import torch
 
 POLICY = dict(schema="ss-late-null-v2i-off-v1", enabled=True, disabled_tail_fraction=0.3)
-_ACTIVE = None
 
 
 def write(path, data):
@@ -76,8 +76,11 @@ class NullAudit:
         self.done = True
 
 
-class Audit:
+class Audit(ExitStack):
+    """Scope hooks and attention evidence to a single scene."""
+
     def __init__(self, output):
+        super().__init__()
         self.output = Path(output)
         self.data = dict(
             training_contract=POLICY,
@@ -119,6 +122,7 @@ class Audit:
             )
             d["blocks"][str(i)] = record
             cross.set_debug_sink(NullAudit(cross, i < 21, record["null"]))
+            self.callback(cross.set_debug_sink, None)
 
             def observed(_m, args, output, r=record):
                 r["v2i_calls"] += 1
@@ -127,7 +131,7 @@ class Audit:
                     if not r["runtime_enabled"]:
                         assert r["first_residual_max"] == 0
 
-            branch.register_forward_hook(observed)
+            self.callback(branch.register_forward_hook(observed).remove)
             if i >= 21:
 
                 def forbidden(_m, args, r=record):
@@ -135,14 +139,14 @@ class Audit:
                     raise AssertionError("Late V2I unexpectedly executed Q/K/V or normalization")
 
                 for layer in (branch.norm, branch.to_q, branch.to_kv, branch.to_out):
-                    layer.register_forward_pre_hook(forbidden)
+                    self.callback(layer.register_forward_pre_hook(forbidden).remove)
 
         def observed_model(_m, args, output):
             d["forward_calls"] += 1
             if d["forward_calls"] in (1, 2) or d["forward_calls"] % 24 == 0:
                 self.save()
 
-        model.register_forward_hook(observed_model)
+        self.callback(model.register_forward_hook(observed_model).remove)
         self.save()
 
     def audit_slat(self, model):
@@ -162,7 +166,7 @@ class Audit:
         def observed(_m, args, output):
             self.data["slat"]["forward_calls"] += 1
 
-        model.register_forward_hook(observed)
+        self.callback(model.register_forward_hook(observed).remove)
         self.save()
 
     def finish(self):
@@ -175,30 +179,3 @@ class Audit:
                 assert r["null"]["proj_null_delta_max"] == r["null"]["global_null_delta_max"] == 0
         self.data.update(complete=True, passed=True)
         self.save()
-
-
-def install(output):
-    global _ACTIVE
-    assert _ACTIVE is None
-    from scripts import continue_ss_to_slat as slat
-    from scripts import ss_sampling as ss
-
-    _ACTIVE = Audit(output)
-    original_load, original_init = ss._load_runtime, slat.Runtime.__init__
-
-    def load(*args, **kwargs):
-        model, decoder, conditioner, receipt = original_load(*args, **kwargs)
-        _ACTIVE.apply_ss(model)
-        return model, decoder, conditioner, receipt
-
-    def initialize(runtime, *args, **kwargs):
-        original_init(runtime, *args, **kwargs)
-        _ACTIVE.audit_slat(runtime.model)
-
-    ss._load_runtime, slat.Runtime.__init__ = load, initialize
-    _ACTIVE.save()
-
-
-def finish():
-    assert _ACTIVE is not None
-    _ACTIVE.finish()

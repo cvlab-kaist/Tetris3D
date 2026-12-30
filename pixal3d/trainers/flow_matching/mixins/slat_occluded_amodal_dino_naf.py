@@ -369,6 +369,7 @@ class PortableSLatDinoNafFeatureExtractor(
         self,
         *,
         dino_snapshot: str | None = None,
+        shared_dino: LocalDinoV3FeatureProvider | None = None,
         dino_cache_dir: str | None = None,
         allow_model_download: bool = True,
         image_size: int = 1024,
@@ -400,11 +401,13 @@ class PortableSLatDinoNafFeatureExtractor(
             "dino": identity,
             "naf_source": "torch.hub:valeoai/NAF:naf:pretrained",
         }
-        self.dino_provider = LocalDinoV3FeatureProvider(
-            snapshot=str(identity["snapshot"]),
-            device="cpu",
-            expected_identity=identity,
-        )
+        if shared_dino is None:
+            shared_dino = LocalDinoV3FeatureProvider(
+                snapshot=str(identity["snapshot"]), device="cpu", expected_identity=identity
+            )
+        elif shared_dino.identity != identity or shared_dino.model.training:
+            raise ValueError("Shared DINO must match the validated inference snapshot")
+        self.dino_provider = shared_dino
         self.naf_model = load_portable_naf(
             allow_download=bool(allow_model_download)
         )

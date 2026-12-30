@@ -267,8 +267,9 @@ def _sample_ss(
     torch,
     verified_material_mask_r64=None,
     hard_filter_verified_material: bool = False,
+    resident: bool = False,
 ):
-    """Alternate DINO and SS residency without changing any CFG tensor."""
+    """Run SS with the same conditions under either weight placement policy."""
 
     from pixal3d.inference.generation import (
         generate_sparse_structure,
@@ -277,12 +278,11 @@ def _sample_ss(
 
     from scripts import ss_sampling as ss5
 
-    condition = _move_condition(condition, "cpu")
-    ss5._offload_conditioner(conditioner, torch)
-    activated = False
-    try:
+    if not resident:
+        condition = _move_condition(condition, "cpu")
+        ss5._offload_conditioner(conditioner, torch)
         ss5._activate_sampler(model, decoder, device, torch)
-        activated = True
+    try:
         condition = _move_condition(condition, device)
         noise = make_dense_ss_noise(seed=seed, device=device)
         generation = generate_sparse_structure(
@@ -296,7 +296,6 @@ def _sample_ss(
         )
         del noise
     finally:
-        if activated:
+        if not resident:
             ss5._offload_sampler(model, decoder, torch)
-        ss5._activate_conditioner(conditioner, torch)
     return generation, condition

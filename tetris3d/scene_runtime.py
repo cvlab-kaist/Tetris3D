@@ -3,6 +3,7 @@
 import gc
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from functools import partial
 from pathlib import Path
@@ -11,7 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 
-from .context_proxy import generated_context
+from .context_proxy import clear_scene_cache, generated_context, proxy_arrays
 from .contract import (
     SUPPORT_INSTANCE,
     SUPPORT_SOURCE,
@@ -112,7 +113,7 @@ def save_ss(folder, generation, condition, metadata):
 
 
 class Runtime:
-    def __init__(self, plan, gpu):
+    def __init__(self, plan, gpu, *, memory_mode="auto"):
         import torch
         from pixal3d.inference.contracts import SpatialInferenceSpec
         from pixal3d.modules.slat_surface_field import SurfaceFieldSpec
@@ -122,6 +123,13 @@ class Runtime:
         from scripts import ss_sampling as ss5
 
         self.plan, self.gpu = plan, gpu
+        if memory_mode not in {"auto", "resident", "offload"}:
+            raise ValueError("Invalid inference memory mode")
+        free_mib = torch.cuda.mem_get_info(0)[0] // 2**20
+        self.resident = memory_mode == "resident" or (memory_mode == "auto" and free_mib >= 41000)
+        mode = "resident" if self.resident else "offload"
+        self.memory_mode = mode
+        print(f"[Memory] {mode} ({free_mib} MiB free at startup)", flush=True)
         self.ss5, self.complete, self.slat = ss5, complete, slat
         self.config = read(plan["ss_config"])
         self.slat_config = read(plan["slat_config"])
@@ -146,6 +154,9 @@ class Runtime:
         self.model, self.decoder, self.conditioner, self.ss_receipt = ss5._load_runtime(
             self.bundle, self.config, "cuda:0"
         )
+        if self.resident:
+            self.model.to("cuda:0")
+            self.decoder.to("cuda:0")
         spatial = self.config["models"]["denoiser"]["args"]["spatial_control"]
         self.spec = SpatialInferenceSpec(
             variant="rayfill_depth_B",
@@ -191,6 +202,18 @@ class Runtime:
         torch.backends.cudnn.allow_tf32 = False
 
     def run(self, task):
+        from .late_conditioning import Audit
+
+        with Audit(Path(task["output"]).parent) as audit:
+            audit.callback(clear_scene_cache)
+            audit.apply_ss(self.model)
+            if self.slat_runtime is not None:
+                audit.audit_slat(self.slat_runtime.model)
+            with ThreadPoolExecutor(max_workers=1) as worker:
+                self._run_scene(task, worker, audit)
+            audit.finish()
+
+    def _run_scene(self, task, worker, audit_hooks):
         import torch
         import trimesh
         from pixal3d.inference.bounded_surface_query import (
@@ -257,6 +280,7 @@ class Runtime:
             source=scene["floor_method"] + "_support_plane",
         )
         link(prepared_root, root / "input")
+        pending_proxy = None
         completed = []
         objects = {obj["object_key"]: obj for obj in scene["objects"]}
         for rank, step in enumerate(graph["steps"]):
@@ -331,6 +355,9 @@ class Runtime:
                 prepared.crop_box_pixel_edges, np.array(preflight["final_crop_box_pixel_edges"])
             )
             assert preflight["condition_depth_pixels"] == geometry_audit["condition_depth_pixels"]
+            if pending_proxy is not None:
+                pending_proxy.result()
+                pending_proxy = None
             meshes, sources, receipts = generated_context(completed, obj["instance_id"])
             meshes.insert(0, support_live)
             sources.insert(0, support_source)
@@ -385,7 +412,8 @@ class Runtime:
             if not (ss_output / "manifest.json").exists():
                 if ss_output.exists():
                     raise ValueError("Incomplete SS artifact needs review: " + str(ss_output))
-                self.ss5._activate_conditioner(self.conditioner, torch)
+                if not self.resident:
+                    self.ss5._activate_conditioner(self.conditioner, torch)
                 base = _build_3dfront_nearest_surface_condition(
                     prepared,
                     self.conditioner.provider,
@@ -422,6 +450,7 @@ class Runtime:
                         seed=seed,
                         sampler=self.sampler,
                         torch=torch,
+                        resident=self.resident,
                     )
                 save_ss(
                     ss_output,
@@ -438,7 +467,6 @@ class Runtime:
                 )
                 write(ss_output / "cfg_audit.json", cfg.report())
                 del generation, condition
-                self.ss5._offload_conditioner(self.conditioner, torch)
             elif read(ss_output / "manifest.json")["run_identity"] != run_identity:
                 raise ValueError("SS resume provenance differs")
             with np.load(ss_output / "tensors/ss_generation.npz", allow_pickle=False) as data:
@@ -477,8 +505,14 @@ class Runtime:
             write(slat_output / "input_audit.json", slat_prepared.audit)
             if self.slat_runtime is None:
                 self.slat_runtime = self.slat.Runtime(
-                    self.slat_args, self.selection, self.slat_config, self.profile
+                    self.slat_args,
+                    self.selection,
+                    self.slat_config,
+                    self.profile,
+                    resident=self.resident,
+                    provider=self.conditioner.provider if self.resident else None,
                 )
+                audit_hooks.audit_slat(self.slat_runtime.model)
             write(root / "slat_load.json", self.slat_runtime.receipt)
             with InferenceCfgAudit(self.slat_runtime.model, family="slat", profile=self.profile) as cfg:
                 result = self.slat_runtime.run(slat_prepared, seed, slat_output)
@@ -500,11 +534,15 @@ class Runtime:
             )
             write(result_file, receipt)
             completed.append(receipt)
-            publish_prefix_scene(completed, root / "composited_scene.glb")
-            publish_prefix_scene(
-                [dict(object_id=SUPPORT_SOURCE, decimated_world=str(support_path)), *completed],
-                root / "composited_scene_with_support.glb",
-            )
+            if rank + 1 < len(graph["steps"]):
+                # Stage the next context from the exact GLB used by the synchronous path.
+                if self.resident:
+                    pending_proxy = worker.submit(proxy_arrays, mesh_path, receipt["decimated_sha256"])
+                publish_prefix_scene(completed, root / "composited_scene.glb")
+                publish_prefix_scene(
+                    [dict(object_id=SUPPORT_SOURCE, decimated_world=str(support_path)), *completed],
+                    root / "composited_scene_with_support.glb",
+                )
             del (
                 slat_prepared,
                 prepared,
@@ -516,8 +554,11 @@ class Runtime:
                 full_depth,
                 selected_depth,
             )
-            gc.collect()
-            torch.cuda.empty_cache()
+            if not self.resident:
+                gc.collect()
+                torch.cuda.empty_cache()
+        if pending_proxy is not None:
+            pending_proxy.result()
         publish_prefix_scene(completed, root / "composited_scene.glb")
         publish_prefix_scene(
             [dict(object_id=SUPPORT_SOURCE, decimated_world=str(support_path)), *completed],
@@ -529,6 +570,7 @@ class Runtime:
                 phase="complete",
                 complete=True,
                 gpu=self.gpu,
+                memory_mode=self.memory_mode,
                 completed=len(completed),
                 total=len(graph["steps"]),
                 variant=task["variant"],

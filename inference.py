@@ -1,4 +1,4 @@
-"""Validate one RGB-D scene or run Late70 SS and Shape-SLat on one GPU."""
+"""Validate RGB-D scenes or run Late70 SS and Shape-SLat on one GPU."""
 
 import argparse
 import os
@@ -14,10 +14,15 @@ def arguments():
     for name in ("check", "run"):
         p = actions.add_parser(name)
         p.add_argument(
-            "--scene", type=Path, required=True, help="Scene JSON with aligned RGB-D and labels"
+            "--scene",
+            type=Path,
+            action="append",
+            required=True,
+            help="Scene JSON with aligned RGB-D and labels. Repeat to reuse models.",
         )
         p.add_argument(
             "--plan",
+            action="append",
             type=Path,
             help="Explicit relations and generation_order JSON (default: scene file)",
         )
@@ -50,9 +55,17 @@ def arguments():
         )
         if name == "run":
             p.add_argument(
+                "--memory-mode",
+                choices=("auto", "resident", "offload"),
+                default="auto",
+                help="Keep weights on CUDA, offload between stages, or choose by free VRAM",
+            )
+            p.add_argument(
                 "--gpu", type=int, help="Physical index, or index into CUDA_VISIBLE_DEVICES when set"
             )
     args = parser.parse_args()
+    if args.plan and len(args.plan) != len(args.scene):
+        parser.error("Provide one --plan per --scene or include all plans in the scene files")
     if args.seed < 0 or not 0 < args.depth_ratio <= 1:
         parser.error("seed must be nonnegative and depth ratio must be in (0, 1]")
     if not __debug__:
@@ -136,23 +149,32 @@ def main():
     plan = model_plan(args.models) if args.models is not None else None
     args.output = args.output.expanduser().resolve()
     args.output.mkdir(parents=True, exist_ok=False)
-    task = prepare_scene(args)
-    check_geometry(task)
-    write(args.output / "task.json", task)
+    tasks = []
+    for index, scene in enumerate(args.scene):
+        job = argparse.Namespace(**vars(args))
+        job.scene = scene
+        job.plan = args.plan[index] if args.plan else None
+        if len(args.scene) > 1:
+            job.output = args.output / f"{index:04d}"
+            job.output.mkdir()
+        task = prepare_scene(job)
+        check_geometry(task)
+        write(job.output / "task.json", task)
+        tasks.append((job.output, task))
     if plan is not None:
-        check_assets(plan, task["objects"])
+        check_assets(plan, max(task["objects"] for _, task in tasks))
     if gpu is not None:
-        from tetris3d import late_conditioning
         from tetris3d.scene_runtime import Runtime
-
-        late_conditioning.install(args.output)
-        Runtime(plan, gpu).run(task)
-        late_conditioning.finish()
         from scripts.verify_output import verify
 
-        verify(args.output)
+        runtime = Runtime(plan, gpu, memory_mode=args.memory_mode)
+        for output, task in tasks:
+            runtime.run(task)
+            verify(output)
     print("Complete:", args.output)
 
 
 if __name__ == "__main__":
+    # Avoid synchronous huge-page compaction for large mesh buffers on Linux.
+    os.environ.setdefault("NUMPY_MADVISE_HUGEPAGE", "0")
     main()

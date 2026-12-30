@@ -102,12 +102,8 @@ def _load_decoder(device: str):
 
 
 def _load_runtime(bundle, config: Mapping[str, Any], device: str):
-    """Strict-load selected RAW/EMA SS, online DINO, and the released SS decoder.
-
-    Keep the denoiser/decoder on CPU while DINO constructs a condition.  The
-    shared evaluation GPU can transiently be occupied by the renderer, so the
-    runner deliberately avoids resident DINO + SS weights on CUDA at once.
-    """
+    """Strict-load SS on CPU and its online image provider on CUDA."""
+    from tetris3d.checkpoint_init import CheckpointInit
 
     import torch
     from pixal3d.trainers.flow_matching.mixins.occluded_amodal_local_dino import (
@@ -140,7 +136,8 @@ def _load_runtime(bundle, config: Mapping[str, Any], device: str):
     )
 
     weight_metadata = _ss_checkpoint_metadata(bundle.checkpoint)
-    model = model_cls(**model_row["args"])
+    with CheckpointInit():
+        model = model_cls(**model_row["args"])
     state = torch.load(
         bundle.checkpoint,
         map_location="cpu",

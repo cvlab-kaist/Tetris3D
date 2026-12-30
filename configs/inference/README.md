@@ -74,6 +74,21 @@ CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
   --output outputs/scene
 ```
 
+### GPU memory and multiple scenes
+
+The default `--memory-mode auto` checks free memory before loading the models. With at least 41,000 MiB free it selects `resident`, keeping both stages on the GPU and overlapping raw GLB export with mesh postprocessing. Otherwise it selects `offload`, which moves weights to the CPU between stages. You can request either mode explicitly. Large meshes can require additional workspace. If a run exceeds VRAM, retry with `--memory-mode offload` and a new output directory.
+
+Repeat `--scene` to process several scenes with the same weights, depth settings and seed. Provide a plan per scene in the same order, or embed the plans in all scene files. Each scene gets fresh image features, generated context and verification records.
+
+```bash
+python inference.py run --models configs/models.local.json \
+  --scene inputs/a.json --plan inputs/a-plan.json \
+  --scene inputs/b.json --plan inputs/b-plan.json \
+  --output outputs/batch
+```
+
+In this example, results go to `outputs/batch/0000` and `outputs/batch/0001`. A single scene keeps the original output layout. The chosen memory mode appears in `inference/status.json` after completion.
+
 ### Depth selection
 
 Reliable depth is enabled by default. The runner excludes mask boundaries and depth discontinuities, then keeps the most interior 50% of eligible pixels. Set `--border-px` to change the erosion radius (default 3) and `--depth-ratio` to a value greater than 0 and at most 1.

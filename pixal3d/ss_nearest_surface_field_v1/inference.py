@@ -164,7 +164,15 @@ def build_nearest_surface_field_from_world_meshes(
         if floor_z_world is None
         else _local_floor_plane(transform, float(floor_z_world))
     )
+    # Reuse the training BVH for dense context. A support quad alone does
+    # not justify building an index or compiling a second query kernel.
+    query = None
+    if len(prepared.triangles) > GRID_RESOLUTION**3:
+        from ..ss_ordered.bvh import query_bvh
+
+        query = query_bvh
     field = build_nearest_surface_field(
+        triangle_query=query,
         spec=spec,
         prepared=prepared,
         floor_plane_local=floor,
