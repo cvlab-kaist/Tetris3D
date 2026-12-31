@@ -1,0 +1,36 @@
+{
+  "generation_order": [
+    "sofa",
+    "armchair",
+    "coffee_table",
+    "dresser",
+    "side_table"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "sofa",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "armchair",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "coffee_table",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "dresser",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "side_table",
+      "type": "onto"
+    }
+  ]
+}

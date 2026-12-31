@@ -1,0 +1,56 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "K": [
+    [
+      865.5368728637695,
+      0.0,
+      672.0
+    ],
+    [
+      0.0,
+      865.5368928909302,
+      504.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "000_cup",
+      "instance_id": 1
+    },
+    {
+      "id": "001_plate",
+      "instance_id": 2
+    },
+    {
+      "id": "002_cup_2",
+      "instance_id": 3
+    },
+    {
+      "id": "003_soap",
+      "instance_id": 4
+    },
+    {
+      "id": "004_plate_2",
+      "instance_id": 5
+    },
+    {
+      "id": "005_spatula",
+      "instance_id": 6
+    },
+    {
+      "id": "006_plate_3",
+      "instance_id": 7
+    },
+    {
+      "id": "007_saucer",
+      "instance_id": 8
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "instance.png",
+  "floor_mask": "floor.png",
+  "K": [
+    [
+      335.3613739013672,
+      0.0,
+      384.0
+    ],
+    [
+      0.0,
+      335.3613739013672,
+      384.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "sofa",
+      "instance_id": 1
+    },
+    {
+      "id": "coffee_table",
+      "instance_id": 2
+    },
+    {
+      "id": "armchair",
+      "instance_id": 3
+    },
+    {
+      "id": "dresser",
+      "instance_id": 4
+    },
+    {
+      "id": "side_table",
+      "instance_id": 5
+    }
+  ]
+}

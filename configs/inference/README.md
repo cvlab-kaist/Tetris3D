@@ -11,7 +11,7 @@ hf download jy9394/Tetris3D ss_ema.safetensors shape_slat.safetensors --local-di
 cp configs/models.example.json configs/models.local.json
 ```
 
-To use the raw SS weights, run `hf download jy9394/Tetris3D ss_raw.safetensors --local-dir weights` and set `ss_checkpoint` to `../weights/ss_raw.safetensors`. Both SS variants use the same Shape-SLat weights. Keep the filenames so the inference logs identify the variant correctly.
+To use the raw SS weights, run `hf download jy9394/Tetris3D ss_raw.safetensors --local-dir weights` and set `ss_checkpoint` to `../weights/ss_raw.safetensors`. Both SS variants use the same Shape-SLat weights. Keep the original filenames. Using `--local-dir` preserves them when the loader resolves paths. Hugging Face cache symlinks can resolve to extensionless files.
 
 Inference runs offline. Paths in `configs/models.local.json` are relative to that file. The released files contain learned parameters only. The bundled configurations supply the model architecture and deterministic buffers. You can also use trusted native `.pt` checkpoints with their original filenames.
 
@@ -41,7 +41,7 @@ The model architectures are defined in [ss.json](ss.json) and [slat.json](slat.j
 
 ## Prepare the scene
 
-Create `inputs/scene.json`. The RGB image, depth array and label image must have the same height and width and use the same pixel coordinates. Paths are relative to the scene file. Replace the sample intrinsics and IDs below with values for your image.
+Try one of the [included scenes](../../examples/) or create `inputs/scene.json`. The RGB image, depth array and label image must have the same height and width and use the same pixel coordinates. Paths are relative to the scene file. Replace the sample intrinsics and IDs below with values for your image.
 
 ```json
 {

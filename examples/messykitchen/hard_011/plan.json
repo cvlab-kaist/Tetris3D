@@ -1,0 +1,54 @@
+{
+  "generation_order": [
+    "003_plate",
+    "004_saucer",
+    "007_saucer_2",
+    "000_cup",
+    "002_bowl_2",
+    "001_bowl",
+    "005_cup_2",
+    "006_bowl_3"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "003_plate",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "004_saucer",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "007_saucer_2",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "000_cup",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "002_bowl_2",
+      "type": "onto"
+    },
+    {
+      "source": "004_saucer",
+      "target": "001_bowl",
+      "type": "onto"
+    },
+    {
+      "source": "007_saucer_2",
+      "target": "005_cup_2",
+      "type": "onto"
+    },
+    {
+      "source": "003_plate",
+      "target": "006_bowl_3",
+      "type": "onto"
+    }
+  ]
+}

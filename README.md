@@ -50,6 +50,7 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 - [x] Release the [ComOb dataset construction code](ComOb/).
 - [x] Release [pretrained weights](https://huggingface.co/jy9394/Tetris3D).
 - [x] Release [ComOb scene compositions on Toys4K](ComOb/compositions/).
+- [x] Release [MessyKitchens and 3D-FRONT examples](examples/).
 - [ ] Release the ComOb dataset used to train Tetris3D.
 
 <a id="news"></a>
@@ -105,10 +106,11 @@ The [Toys4K scene compositions](ComOb/compositions/) include object placements, 
 
 ## Inference
 
-Prepare your RGB-D image, instance labels, camera intrinsics and generation plan using the [inference guide](configs/inference/README.md#prepare-the-scene).
+Try the [three MessyKitchens Hard scenes and a 3D-FRONT living room](examples/), or prepare your own inputs with the [inference guide](configs/inference/README.md#prepare-the-scene).
 
 ```bash
-inputs=(--scene inputs/scene.json --plan inputs/plan.json)
+scene=examples/3dfront/living_room
+inputs=(--scene "$scene/scene.json" --plan "$scene/plan.json")
 python inference.py check "${inputs[@]}" --output outputs/check
 CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
   --models configs/models.local.json --output outputs/scene
@@ -116,7 +118,7 @@ CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
 
 Open `outputs/scene/inference/composited_scene.glb` to view the generated scene.
 
-Example inputs for Realistic Compositional Scene, MessyKitchens and ComOb on Toys4K will be added separately.
+Realistic Compositional Scene examples will follow.
 
 ## Training
 
