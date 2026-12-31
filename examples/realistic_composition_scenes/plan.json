@@ -1,0 +1,41 @@
+{
+  "generation_order": [
+    "open_pine_crate",
+    "painted_wooden_ball",
+    "walnut_block",
+    "enamel_tin",
+    "painted_pine_plank"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "open_pine_crate",
+      "type": "onto"
+    },
+    {
+      "source": "open_pine_crate",
+      "target": "painted_wooden_ball",
+      "type": "contain"
+    },
+    {
+      "source": "floor",
+      "target": "walnut_block",
+      "type": "onto"
+    },
+    {
+      "source": "walnut_block",
+      "target": "enamel_tin",
+      "type": "onto"
+    },
+    {
+      "source": "open_pine_crate",
+      "target": "painted_pine_plank",
+      "type": "lean"
+    },
+    {
+      "source": "floor",
+      "target": "painted_pine_plank",
+      "type": "onto"
+    }
+  ]
+}

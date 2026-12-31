@@ -1,0 +1,44 @@
+{
+  "rgb": "rgb.png",
+  "labels": "labels.png",
+  "depth": "depth.npy",
+  "K": [
+    [
+      3333.333251953125,
+      0.0,
+      1000.0
+    ],
+    [
+      0.0,
+      3333.333251953125,
+      750.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "open_pine_crate",
+      "instance_id": 1
+    },
+    {
+      "id": "painted_wooden_ball",
+      "instance_id": 2
+    },
+    {
+      "id": "walnut_block",
+      "instance_id": 3
+    },
+    {
+      "id": "enamel_tin",
+      "instance_id": 4
+    },
+    {
+      "id": "painted_pine_plank",
+      "instance_id": 5
+    }
+  ]
+}

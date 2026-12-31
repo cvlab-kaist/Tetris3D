@@ -17,21 +17,31 @@ Inference runs offline. Paths in `configs/models.local.json` are relative to tha
 
 ### Additional files
 
-- **Decoders.** Set `ss_decoder` and `slat_decoder` to file prefixes without extensions. For each prefix, provide both `.json` and `.safetensors` files. For example, `../weights/ss_decoder` resolves to `weights/ss_decoder.json` and `weights/ss_decoder.safetensors` under the repository root.
-- **DINOv3.** Set `dino` to the local ViT-L/16 snapshot directory containing `config.json` and `model.safetensors`. Use `camenduru/dinov3-vitl16-pretrain-lvd1689m` at revision `3c276edd87d6f6e569ff0c4400e086807d0f3881`. The runner checks the file hashes.
-- **NAF.** Place the [NAF](https://github.com/valeoai/NAF) source tree and weights under the directory returned by `torch.hub.get_dir()`. The runner looks for `valeoai_NAF_main/hubconf.py` and `checkpoints/naf_release.pth`.
-
-To locate the Torch Hub directory, run the following command in your inference environment.
+The example config uses the [Pixal3D decoders](https://huggingface.co/TencentARC/Pixal3D/tree/b0cb2e1b794cab9aa0ac38a95d794a4d9337437f/ckpts), a [DINOv3 ViT-L/16 snapshot](https://huggingface.co/camenduru/dinov3-vitl16-pretrain-lvd1689m) and [NAF](https://github.com/valeoai/NAF). Run these commands once in Bash from the repository root. Skip the NAF commands if the same files are already installed in your Torch Hub directory.
 
 ```bash
-python -c "import torch; print(torch.hub.get_dir())"
+hf download TencentARC/Pixal3D \
+  ckpts/ss_dec_conv3d_16l8_fp16.{json,safetensors} \
+  ckpts/shape_dec_next_dc_f16c32_fp16.{json,safetensors} \
+  --revision b0cb2e1b794cab9aa0ac38a95d794a4d9337437f --local-dir weights
+hf download camenduru/dinov3-vitl16-pretrain-lvd1689m config.json model.safetensors \
+  --revision 3c276edd87d6f6e569ff0c4400e086807d0f3881 --local-dir weights/dinov3
+
+hub=$(python -c 'import torch; print(torch.hub.get_dir())')
+mkdir -p "$hub/checkpoints"
+git clone https://github.com/valeoai/NAF.git "$hub/valeoai_NAF_main"
+git -C "$hub/valeoai_NAF_main" checkout --detach 37f2dfc180f2de53d98bd601109c0da0dd6b0f43
+curl -fL https://github.com/valeoai/NAF/releases/download/model/naf_release.pth \
+  -o "$hub/checkpoints/naf_release.pth"
 ```
+
+If you keep these files elsewhere, set `ss_decoder` and `slat_decoder` to file prefixes without extensions. Each prefix needs both a `.json` and a `.safetensors` file. Set `dino` to the directory containing `config.json` and `model.safetensors`. The runner checks the DINOv3 file hashes.
 
 The model architectures are defined in [ss.json](ss.json) and [slat.json](slat.json).
 
 ## Prepare the scene
 
-Create `inputs/scene.json`. The RGB image, depth array and label image must have the same height and width and use the same pixel coordinates. Paths are relative to the scene file. Replace the sample intrinsics and IDs below with values for your image.
+To run a bundled scene, follow the [examples](../../examples/). For your own data, create `inputs/scene.json`. The RGB image, depth array and label image must have the same height and width and use the same pixel coordinates. Paths are relative to the scene file. Replace the sample intrinsics and IDs below with values for your image.
 
 ```json
 {

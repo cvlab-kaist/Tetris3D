@@ -1,0 +1,88 @@
+{
+  "format": "ComOb-compositions-v1",
+  "datasets": {
+    "toys-object-only": {
+      "group": "toys-object-only",
+      "unique_model_keys": 901,
+      "unique_asset_ids": 901,
+      "interactions": {
+        "containing": 349,
+        "leaning": 110,
+        "piled": 111,
+        "stacking": 200,
+        "touching": 230
+      },
+      "primitive_shapes": {},
+      "shards": [
+        {
+          "file": "toys-object-only/part-0000.jsonl.gz",
+          "sha256": "baf7924d6c786e850b1d887507453e5c34b4f39d777fc8ed1963763a9bd6afa0",
+          "bytes": 305383,
+          "objects": 2112,
+          "scenes": 1000,
+          "real_instances": 2112,
+          "evaluation_scenes": 970,
+          "evaluation_targets": 2052
+        }
+      ],
+      "scenes": 1000,
+      "objects": 2112,
+      "real_instances": 2112,
+      "evaluation_scenes": 970,
+      "evaluation_targets": 2052
+    },
+    "toys-primitive": {
+      "group": "toys-primitive",
+      "unique_model_keys": 3762,
+      "unique_asset_ids": 3762,
+      "interactions": {
+        "touching": 6327,
+        "leaning": 2967,
+        "containing": 6126,
+        "stacking": 5500,
+        "piled": 5817
+      },
+      "primitive_shapes": {
+        "open_bin": 3889,
+        "cone": 2400,
+        "box": 7766,
+        "wedge": 4255,
+        "poly_bin": 1458,
+        "cylinder": 7000,
+        "sphere": 1904,
+        "cup": 2235,
+        "plank": 2248,
+        "tube": 3684,
+        "bowl": 488,
+        "torus": 225
+      },
+      "shards": [
+        {
+          "file": "toys-primitive/part-0000.jsonl.gz",
+          "sha256": "7ed7b5df98f0b1dff4d49cdc437f6138c500a02ad89c4d492341e0b3cef37af3",
+          "bytes": 12248077,
+          "objects": 60115,
+          "scenes": 25000,
+          "real_instances": 25000,
+          "evaluation_scenes": 3346,
+          "evaluation_targets": 3346
+        },
+        {
+          "file": "toys-primitive/part-0001.jsonl.gz",
+          "sha256": "16cdd695805b1ac2b6ac70f57f62dc791dcd4b8030dfb56cbe916068addd0eb3",
+          "bytes": 837852,
+          "objects": 4174,
+          "scenes": 1737,
+          "real_instances": 1737
+        }
+      ],
+      "max_source_delta": 4.440892098500626e-16,
+      "max_render_delta": 8.881784197001252e-16,
+      "scenes": 26737,
+      "objects": 64289,
+      "real_instances": 26737,
+      "evaluation_scenes": 3346,
+      "evaluation_targets": 3346
+    }
+  }
+}

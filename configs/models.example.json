@@ -1,7 +1,7 @@
 {
   "ss_checkpoint": "../weights/ss_ema.safetensors",
   "slat_checkpoint": "../weights/shape_slat.safetensors",
-  "ss_decoder": "../weights/ss_dec_conv3d_16l8_fp16",
-  "slat_decoder": "../weights/shape_dec_next_dc_f16c32_fp16",
+  "ss_decoder": "../weights/ckpts/ss_dec_conv3d_16l8_fp16",
+  "slat_decoder": "../weights/ckpts/shape_dec_next_dc_f16c32_fp16",
   "dino": "../weights/dinov3"
 }

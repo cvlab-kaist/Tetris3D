@@ -1,0 +1,36 @@
+{
+  "rgb": "rgb.png",
+  "labels": "labels.png",
+  "depth": "depth.npy",
+  "K": [
+    [
+      814.3400001525879,
+      0.0,
+      672.0
+    ],
+    [
+      0.0,
+      814.3400201797485,
+      504.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "cup",
+      "instance_id": 1
+    },
+    {
+      "id": "cup_2",
+      "instance_id": 2
+    },
+    {
+      "id": "saucer",
+      "instance_id": 3
+    }
+  ]
+}
