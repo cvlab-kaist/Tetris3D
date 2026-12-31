@@ -4,13 +4,19 @@ For the short version, see the [inference quick start](../../README.md#inference
 
 ## Prepare the model files
 
-Inference runs offline. Copy the [model configuration template](../models.example.json) and edit the copy. Relative paths in this file start at the directory containing the JSON file.
+Download the [Tetris3D weights](https://huggingface.co/jy9394/Tetris3D) with the Hugging Face CLI. For inference, you need one SS variant (7.30 GB) and the shared Shape-SLat weights (3.40 GB). The example uses SS EMA.
 
 ```bash
+hf download jy9394/Tetris3D ss_ema.safetensors shape_slat.safetensors --local-dir weights
 cp configs/models.example.json configs/models.local.json
 ```
 
-- **SS and Shape-SLat.** Set `ss_checkpoint` and `slat_checkpoint` to trusted denoiser checkpoint files. Keep the native filename, including the seven-digit step number and the `.pt` extension.
+To use the raw SS weights, run `hf download jy9394/Tetris3D ss_raw.safetensors --local-dir weights` and set `ss_checkpoint` to `../weights/ss_raw.safetensors`. Both SS variants use the same Shape-SLat weights. Keep the filenames so the inference logs identify the variant correctly.
+
+Inference runs offline. Paths in `configs/models.local.json` are relative to that file. The released files contain learned parameters only. The bundled configurations supply the model architecture and deterministic buffers. You can also use trusted native `.pt` checkpoints with their original filenames.
+
+### Additional files
+
 - **Decoders.** Set `ss_decoder` and `slat_decoder` to file prefixes without extensions. For each prefix, provide both `.json` and `.safetensors` files. For example, `../weights/ss_decoder` resolves to `weights/ss_decoder.json` and `weights/ss_decoder.safetensors` under the repository root.
 - **DINOv3.** Set `dino` to the local ViT-L/16 snapshot directory containing `config.json` and `model.safetensors`. Use `camenduru/dinov3-vitl16-pretrain-lvd1689m` at revision `3c276edd87d6f6e569ff0c4400e086807d0f3881`. The runner checks the file hashes.
 - **NAF.** Place the [NAF](https://github.com/valeoai/NAF) source tree and weights under the directory returned by `torch.hub.get_dir()`. The runner looks for `valeoai_NAF_main/hubconf.py` and `checkpoints/naf_release.pth`.

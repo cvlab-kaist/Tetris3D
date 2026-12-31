@@ -33,7 +33,7 @@ class CheckpointSelection:
     resolved_config: Path
     family_receipt: Path | None
     kind: str
-    step: int
+    step: int | None
     ema_rate: float | None
 
 
@@ -137,6 +137,18 @@ def _resolve_checkpoint(args: argparse.Namespace) -> CheckpointSelection:
     checkpoint = checkpoint_raw.resolve(strict=True)
     if not checkpoint.is_file():
         raise ValueError("--checkpoint must be a real native checkpoint file")
+    if state_only and checkpoint.suffix == ".safetensors":
+        config = args.resolved_config.expanduser()
+        if config.is_symlink() or not config.is_file():
+            raise ValueError("Expected an inference configuration file")
+        return CheckpointSelection(
+            checkpoint=checkpoint,
+            resolved_config=config.resolve(strict=True),
+            family_receipt=None,
+            kind="normal",
+            step=None,
+            ema_rate=None,
+        )
     normal_match = NORMAL_CHECKPOINT_RE.fullmatch(checkpoint.name)
     ema_match = EMA_CHECKPOINT_RE.fullmatch(checkpoint.name)
     match = normal_match or ema_match

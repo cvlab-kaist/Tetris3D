@@ -1,6 +1,6 @@
 {
-  "ss_checkpoint": "../weights/ss/denoiser_step0500000.pt",
-  "slat_checkpoint": "../weights/shape/denoiser_step0070000.pt",
+  "ss_checkpoint": "../weights/ss_ema.safetensors",
+  "slat_checkpoint": "../weights/shape_slat.safetensors",
   "ss_decoder": "../weights/ss_dec_conv3d_16l8_fp16",
   "slat_decoder": "../weights/shape_dec_next_dc_f16c32_fp16",
   "dino": "../weights/dinov3"

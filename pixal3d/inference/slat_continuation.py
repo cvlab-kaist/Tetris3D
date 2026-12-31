@@ -16,9 +16,8 @@ import numpy as np
 def load_explicit_slat_state(model, config, selection) -> dict:
     """Strict inference-only loading when a transferred file has no receipt.
 
-    The caller explicitly selects a reference config. Key/shape/dtype, all
-    semantic digest buffers and finite parameters remain checked. This is NOT
-    an authenticated training family and never fabricates a family receipt.
+    Both formats require the reference architecture. Native checkpoints carry
+    semantic digests. Parameter-only files use buffers from the model config.
     """
     import hashlib
     import torch
@@ -36,13 +35,19 @@ def load_explicit_slat_state(model, config, selection) -> dict:
 
     before = selection.checkpoint.stat()
     checksum = sha(selection.checkpoint)
-    state = load_checkpoint_state_cpu(selection.checkpoint)
+    parameters_only = selection.checkpoint.suffix == ".safetensors"
+    if parameters_only:
+        from tetris3d.inference_weights import parameter_state
+
+        state = parameter_state(model, selection.checkpoint)
+    else:
+        state = load_checkpoint_state_cpu(selection.checkpoint)
     validate_surface_field_model_semantic_config(config, model)
     validate_native_surface_field_state_before_load(state, model, label="explicit inference state")
     target = model.state_dict()
     digests = []
     for name, value in target.items():
-        if name.endswith("contract_digest"):
+        if not parameters_only and name.endswith("contract_digest"):
             if not torch.equal(value.cpu(), state[name].cpu()):
                 raise ValueError(f"checkpoint conditioning digest differs: {name}")
             digests.append(name)
@@ -51,7 +56,8 @@ def load_explicit_slat_state(model, config, selection) -> dict:
         raise ValueError("checkpoint changed while loading")
     result = model.load_state_dict(state, strict=True)
     model._validate_surface_field_parameter_invariants(expect_zero_gate=None)
-    return {"validation_mode": "explicit_state_dict", "family_authenticated": False,
+    mode = "inference_parameters" if parameters_only else "explicit_state_dict"
+    return {"validation_mode": mode, "family_authenticated": False,
             "checkpoint_path": str(selection.checkpoint), "checkpoint_sha256": checksum,
             "checkpoint_kind": selection.kind, "ema_rate": selection.ema_rate,
             "reference_config": str(selection.resolved_config),

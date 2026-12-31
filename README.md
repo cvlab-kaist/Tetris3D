@@ -15,6 +15,7 @@
 <p align="center">
   <a href="https://cvlab-kaist.github.io/Tetris3D/"><img src="https://img.shields.io/badge/Project_Page-8057A2?style=flat-square" alt="Project Page"></a>
   <a href="https://cvlab-kaist.github.io/Tetris3D/assets/paper/tetris3d-paper.pdf?v=d69c4cedb978"><img src="https://img.shields.io/badge/Paper-PDF-41454D?style=flat-square" alt="Paper PDF"></a>
+  <a href="https://huggingface.co/jy9394/Tetris3D"><img src="https://img.shields.io/badge/Hugging_Face-Weights-FFD21E?style=flat-square" alt="Hugging Face weights"></a>
   <a href="https://arxiv.org/abs/2610.10539"><img src="https://img.shields.io/badge/arXiv-2610.10539-B31B1B?style=flat-square" alt="arXiv 2610.10539"></a>
 </p>
 
@@ -48,12 +49,14 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 - [x] Release training code and configurations for SS and Shape-SLat.
 - [x] Release the [ComOb dataset construction code](ComOb/).
 - [ ] Release the ComOb dataset used to train Tetris3D and the scene compositions.
-- [ ] Release pretrained checkpoints and example scenes.
+- [x] Release [pretrained weights](https://huggingface.co/jy9394/Tetris3D).
+- [ ] Release example scenes.
 
 <a id="news"></a>
 
 ## 📰 News
 
+- **2026-12-31** — [SS and Shape-SLat weights](https://huggingface.co/jy9394/Tetris3D) are available on Hugging Face.
 - **2026-12-28** — We released the [ComOb construction pipeline](ComOb/) for physics-based scene generation and RGB-D rendering.
 - **2026-10** — The [project page](https://cvlab-kaist.github.io/Tetris3D/) and qualitative comparisons are available.
 - **2026-10-07** — Our [arXiv preprint](https://arxiv.org/abs/2610.10539) is available.
@@ -62,7 +65,7 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 
 ## 🚀 Getting started
 
-**Pretrained checkpoints and example scenes — Available soon.**
+Download the [pretrained weights](https://huggingface.co/jy9394/Tetris3D) and follow the [model setup guide](configs/inference/README.md#prepare-the-model-files). Example scenes are coming soon.
 
 You can validate your own scene on CPU without model weights. For dataset construction, follow the [ComOb setup guide](ComOb/README.md#setup).
 

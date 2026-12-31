@@ -21,6 +21,9 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 def _ss_checkpoint_metadata(checkpoint: Path) -> dict[str, Any]:
     """Identify the actual SS weight file without aliasing EMA to a RAW name."""
+    if checkpoint.suffix == ".safetensors":
+        ema = "_ema" in checkpoint.stem
+        return dict(checkpoint_kind="ema" if ema else "raw", ema_rate=None, raw_weights=not ema)
     match = re.fullmatch(
         r"denoiser_(?:ema(?P<rate>0\.[0-9]+)_)?step[0-9]{7}\.pt",
         checkpoint.name,
@@ -52,7 +55,11 @@ def _validate_checkpoint_family(bundle) -> dict[str, Any]:
             checkpoint=str(bundle.checkpoint),
             config=str(bundle.resolved_config),
             native_family_verified=False,
-            note="Strict model keys/shapes/dtypes/semantic digests checked by runtime load",
+            note=(
+                "Strict parameter keys, shapes and dtypes. Buffers follow the inference config."
+                if bundle.checkpoint.suffix == ".safetensors"
+                else "Strict model keys/shapes/dtypes/semantic digests checked by runtime load"
+            ),
         )
 
     step = int(bundle.step)
@@ -138,12 +145,17 @@ def _load_runtime(bundle, config: Mapping[str, Any], device: str):
     weight_metadata = _ss_checkpoint_metadata(bundle.checkpoint)
     with CheckpointInit():
         model = model_cls(**model_row["args"])
-    state = torch.load(
-        bundle.checkpoint,
-        map_location="cpu",
-        weights_only=True,
-        mmap=True,
-    )
+    if bundle.checkpoint.suffix == ".safetensors":
+        from tetris3d.inference_weights import parameter_state
+
+        state = parameter_state(model, bundle.checkpoint)
+    else:
+        state = torch.load(
+            bundle.checkpoint,
+            map_location="cpu",
+            weights_only=True,
+            mmap=True,
+        )
     if not isinstance(state, Mapping):
         raise RuntimeError("SS checkpoint is not a flat state mapping")
     validate_strict_state_dict(

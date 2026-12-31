@@ -8,7 +8,7 @@ from contextlib import nullcontext
 def checkpoint_label(selection) -> str:
     """Never label an EMA comparison as RAW in console or exported galleries."""
     kind = f"EMA {selection.ema_rate:g}" if selection.kind == "ema" else "RAW"
-    return f"{kind} / step {selection.step}"
+    return kind if selection.step is None else f"{kind} / step {selection.step}"
 
 
 def export_mesh(mesh_gpu, destination, matrix):

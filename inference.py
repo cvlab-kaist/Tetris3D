@@ -86,8 +86,10 @@ def model_plan(path):
         elif key == "dino":
             files = [asset / "config.json"]
         else:
-            if not re.fullmatch(r"denoiser(?:_ema[0-9.]+)?_step[0-9]{7}\.pt", asset.name):
-                raise ValueError(f"Expected native denoiser checkpoint filename for {key}")
+            if asset.suffix != ".safetensors" and not re.fullmatch(
+                r"denoiser(?:_ema[0-9.]+)?_step[0-9]{7}\.pt", asset.name
+            ):
+                raise ValueError(f"Expected a .safetensors file or native .pt checkpoint for {key}")
             files = [asset]
         for file in files:
             if not file.is_file():

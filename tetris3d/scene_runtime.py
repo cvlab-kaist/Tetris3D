@@ -145,7 +145,10 @@ class Runtime:
             checkpoint=selected_checkpoint,
             run_dir=selected_checkpoint.parent,
             resolved_config=Path(plan["ss_config"]).resolve(strict=True),
-            step=int(Path(plan["ss_checkpoint"]).stem.rsplit("_step", 1)[1]),
+            step=(
+                None if selected_checkpoint.suffix == ".safetensors"
+                else int(selected_checkpoint.stem.rsplit("_step", 1)[1])
+            ),
             family_receipt=None,
             checkpoint_validation="state-dict",
         )
