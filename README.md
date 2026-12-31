@@ -49,14 +49,14 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 - [x] Release training code and configurations for SS and Shape-SLat.
 - [x] Release the [ComOb dataset construction code](ComOb/).
 - [x] Release [pretrained weights](https://huggingface.co/jy9394/Tetris3D).
-- [x] Release [example scenes](examples/) and [ComOb scene compositions on Toys4K](ComOb/compositions/).
+- [x] Release [ComOb scene compositions on Toys4K](ComOb/compositions/).
 - [ ] Release the ComOb dataset used to train Tetris3D.
 
 <a id="news"></a>
 
 ## 📰 News
 
-- **2026-12-31** — We released [SS and Shape-SLat weights](https://huggingface.co/jy9394/Tetris3D), [example scenes](examples/) and [Toys4K compositions](ComOb/compositions/).
+- **2026-12-31** — We released [SS and Shape-SLat weights](https://huggingface.co/jy9394/Tetris3D) and [Toys4K compositions](ComOb/compositions/).
 - **2026-12-28** — We released the [ComOb construction pipeline](ComOb/) for physics-based scene generation and RGB-D rendering.
 - **2026-10** — The [project page](https://cvlab-kaist.github.io/Tetris3D/) and qualitative comparisons are available.
 - **2026-10-07** — Our [arXiv preprint](https://arxiv.org/abs/2610.10539) is available.
@@ -65,7 +65,7 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 
 ## 🚀 Getting started
 
-Download the [pretrained weights](https://huggingface.co/jy9394/Tetris3D) and follow the [model setup guide](configs/inference/README.md#prepare-the-model-files). Try the [example scenes](examples/) or bring your own RGB-D inputs.
+Download the [pretrained weights](https://huggingface.co/jy9394/Tetris3D) and follow the [model setup guide](configs/inference/README.md#prepare-the-model-files).
 
 You can validate your own scene on CPU without model weights. For dataset construction, follow the [ComOb setup guide](ComOb/README.md#setup).
 
@@ -105,17 +105,18 @@ The [Toys4K scene compositions](ComOb/compositions/) include object placements, 
 
 ## Inference
 
-Run the bundled Demo41 example below, or choose [MessyKitchens or ComOb on Toys4K](examples/). See the [inference guide](configs/inference/README.md) for model setup, input formats and runtime options.
+Prepare your RGB-D image, instance labels, camera intrinsics and generation plan using the [inference guide](configs/inference/README.md#prepare-the-scene).
 
 ```bash
-scene=examples/realistic_composition_scenes
-inputs=(--scene "$scene/scene.json" --plan "$scene/plan.json")
+inputs=(--scene inputs/scene.json --plan inputs/plan.json)
 python inference.py check "${inputs[@]}" --output outputs/check
 CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
   --models configs/models.local.json --output outputs/scene
 ```
 
 Open `outputs/scene/inference/composited_scene.glb` to view the generated scene.
+
+Example inputs for Realistic Compositional Scene, MessyKitchens and ComOb on Toys4K will be added separately.
 
 ## Training
 

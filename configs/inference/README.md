@@ -41,7 +41,7 @@ The model architectures are defined in [ss.json](ss.json) and [slat.json](slat.j
 
 ## Prepare the scene
 
-To run a bundled scene, follow the [examples](../../examples/). For your own data, create `inputs/scene.json`. The RGB image, depth array and label image must have the same height and width and use the same pixel coordinates. Paths are relative to the scene file. Replace the sample intrinsics and IDs below with values for your image.
+Create `inputs/scene.json`. The RGB image, depth array and label image must have the same height and width and use the same pixel coordinates. Paths are relative to the scene file. Replace the sample intrinsics and IDs below with values for your image.
 
 ```json
 {
