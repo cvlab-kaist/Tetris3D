@@ -287,6 +287,10 @@ def prepare_slat_input(
         "full_to_crop": affine.tolist(), "local_to_world": local_to_world.tolist(),
         "image_background": "black", "crop_uses_gt_geometry": False,
         "source_ids": list(field.source_ids), "surface_tau_cells": field_spec.tau_cells,
+        "surface_rows_by_source": {
+            source: int((valid_rows & (field.source_indices == index)).sum())
+            for index, source in enumerate(field.source_ids)
+        },
         "surface_valid_rows": int(valid_rows.sum()),
         "field_contract_digest": field.contract_digest,
         "relation_counts": {str(int(k)): int((ids==k).sum()) for k in np.unique(ids)},

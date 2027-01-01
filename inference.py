@@ -46,6 +46,12 @@ def arguments():
             default=True,
             help="Estimate support from background. When disabled provide floor in scene JSON",
         )
+        p.add_argument(
+            "--floor-extent",
+            choices=("infinite", "finite"),
+            default="infinite",
+            help="Extend the support across every object grid (default) or use the finite quad",
+        )
         p.add_argument("--seed", type=int, default=0, help="Seed for pixel subsampling and generation")
         p.add_argument(
             "--models",

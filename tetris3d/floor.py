@@ -57,7 +57,7 @@ def frame_from_depth(depth, k, union):
 
 
 def supplied_frame(value: dict) -> dict:
-    """Use a finite support quad in a Z-up world without fitting the observed depth."""
+    """Read a horizontal support quad in a Z-up world."""
     camera = np.asarray(value["cam2world_opengl"], dtype=np.float64)
     quad = np.asarray(value["vertices_world"], dtype=np.float64)
     if (
@@ -82,3 +82,16 @@ def supplied_frame(value: dict) -> dict:
         faces=[[0, 1, 2], [0, 2, 3]],
         method="provided",
     )
+
+
+def support_preview(vertices, cubes):
+    """Clip the infinite plane to the combined grid bounds for GLB display only."""
+    low, high = vertices[:, :2].min(0), vertices[:, :2].max(0)
+    for matrix in cubes:
+        center = matrix[:2, 3]
+        radius = 0.5 * np.abs(matrix[:2, :3]).sum(axis=1)
+        low = np.minimum(low, center - radius)
+        high = np.maximum(high, center + radius)
+    z = vertices[0, 2]
+    return np.array([[low[0], low[1], z], [high[0], low[1], z],
+                     [high[0], high[1], z], [low[0], high[1], z]])

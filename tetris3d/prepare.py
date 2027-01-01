@@ -62,6 +62,8 @@ def prepare_scene(args) -> dict:
                 "--no-floor-estimation requires floor.cam2world_opengl and floor.vertices_world"
             )
         frame = supplied_frame(meta["floor"])
+    frame["extent"] = args.floor_extent
+    print("Floor:", frame["method"], frame["extent"], flush=True)
     folder = args.output / "prepared"
     folder.mkdir(parents=True)
     write(folder / "generation_plan.json", plan)

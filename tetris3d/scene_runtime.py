@@ -21,6 +21,7 @@ from .contract import (
     sha,
     write,
 )
+from .floor import support_preview
 from .frozen_geometry import crop_support_for_step, prepare_fixed_cube
 
 
@@ -229,6 +230,7 @@ class Runtime:
         )
         from pixal3d.inference.slat_continuation import (
             coords_from_ss_occupancy,
+            floor_source,
             prepare_slat_input,
         )
         from pixal3d.utils.slat_surface_field_geometry import SurfaceSourceMesh
@@ -264,23 +266,36 @@ class Runtime:
         labels = np.asarray(Image.open(scene["instance_labels"])).astype(np.int32)
         camera, k = np.array(frame["cam2world_opengl"]), np.array(scene["K"])
         support_vertices, support_faces = np.array(frame["vertices_world"]), np.array(frame["faces"])
+        infinite = frame["extent"] == "infinite"
+        floor_z = float(support_vertices[0, 2]) if infinite else None
         support_path = root / "support_plane_world.glb"
         if not support_path.exists():
-            mesh = trimesh.Trimesh(vertices=support_vertices, faces=support_faces, process=False)
+            preview = support_vertices
+            if infinite:
+                cubes = []
+                for key in graph["generation_order"]:
+                    audit = read(Path(task["preflight"]) / key / "geometry_audit.json")
+                    cubes.append(np.asarray(audit["full_depth_cube_local_to_world"]))
+                preview = support_preview(support_vertices, cubes)
+            mesh = trimesh.Trimesh(vertices=preview, faces=support_faces, process=False)
             mesh.visual.face_colors = [105, 165, 205, 255]
             mesh.export(support_path)
-        published = trimesh.load(support_path, force="scene", process=False).to_geometry()
-        support_vertices, support_faces = np.asarray(published.vertices), np.asarray(published.faces)
-        support_live = LiveOccludedAmodalMesh.create(
-            instance_id=SUPPORT_INSTANCE, vertices_world=support_vertices, faces=support_faces
-        )
-        support_source = SurfaceSourceMesh(SUPPORT_SOURCE, support_vertices, support_faces, np.eye(4))
+        if not infinite:
+            published = trimesh.load(support_path, force="scene", process=False).to_geometry()
+            support_vertices, support_faces = np.asarray(published.vertices), np.asarray(published.faces)
+            support_live = LiveOccludedAmodalMesh.create(
+                instance_id=SUPPORT_INSTANCE, vertices_world=support_vertices, faces=support_faces
+            )
+            support_source = SurfaceSourceMesh(SUPPORT_SOURCE, support_vertices, support_faces, np.eye(4))
         support_receipt = dict(
             instance_id=SUPPORT_INSTANCE,
             object_id=SUPPORT_SOURCE,
             mesh_path=str(support_path),
             sha256=sha(support_path),
             source=scene["floor_method"] + "_support_plane",
+            extent=frame["extent"],
+            floor_z_world=floor_z,
+            mesh_role="preview" if infinite else "conditioning",
         )
         link(prepared_root, root / "input")
         pending_proxy = None
@@ -362,7 +377,12 @@ class Runtime:
                 pending_proxy.result()
                 pending_proxy = None
             meshes, sources, receipts = generated_context(completed, obj["instance_id"])
-            meshes.insert(0, support_live)
+            if infinite:
+                # Every R64 query projects inside this patch, including the distance band.
+                patch = floor_source(matrix, floor_z, self.field_spec.tau_cells)
+                support_source = replace(patch, source_id=SUPPORT_SOURCE)
+            else:
+                meshes.insert(0, support_live)
             sources.insert(0, support_source)
             receipts.insert(0, support_receipt)
             ss_relations, slat_relations = relation_bindings(step, [s.source_id for s in sources])
@@ -373,7 +393,8 @@ class Runtime:
             ]:
                 raise ValueError("Expected the support plane and exactly the generated predecessors")
             field, relation = build_generated_field(
-                meshes, obj["instance_id"], matrix, self.config, ss_relations
+                meshes, obj["instance_id"], matrix, self.config, ss_relations,
+                floor_z_world=floor_z,
             )
             link(prepared_root / obj["object_key"], output / "input")
             Image.fromarray(prepared.crop_rgb_512).save(output / "ss_input_512.png")
@@ -432,7 +453,7 @@ class Runtime:
                     audit=dict(
                         condition.audit,
                         nearest_surface_relation_source=self.plan["relation_source"],
-                        analytic_floor_policy=scene["floor_method"],
+                        floor_method=scene["floor_method"],
                         ss_relation_by_instance=ss_relations,
                         slat_relation_by_source=slat_relations,
                     ),
@@ -496,6 +517,7 @@ class Runtime:
             )
             if not np.array_equal(matrix, slat_prepared.local_to_world):
                 raise ValueError("SLat unexpectedly changed the SS cube")
+            slat_prepared.audit["floor_extent"] = frame["extent"]
             slat_output = output / "slat"
             slat_output.mkdir(exist_ok=True)
             Image.fromarray(slat_prepared.crop_rgb_512).save(slat_output / "slat_input_512.png")

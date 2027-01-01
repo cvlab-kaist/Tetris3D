@@ -116,7 +116,7 @@ CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
   --models configs/models.local.json --output outputs/scene
 ```
 
-Open `outputs/scene/inference/composited_scene.glb` to view the generated scene.
+Open `outputs/scene/inference/composited_scene.glb` to view the generated scene. By default the [support plane](configs/inference/README.md#support-plane) extends under occluded objects. Use `--floor-extent finite` for a bounded surface such as a tabletop.
 
 Realistic Compositional Scene examples will follow.
 

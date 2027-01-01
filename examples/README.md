@@ -24,7 +24,7 @@ CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
   --output "outputs/$name"
 ```
 
-Open `outputs/<name>/inference/composited_scene.glb` to view the result. The file ending in `_with_support.glb` shows the support plane as well.
+Open `outputs/<name>/inference/composited_scene.glb` to view the result. The file ending in `_with_support.glb` shows the support plane as well. The [support plane](../configs/inference/README.md#support-plane) extends under occluded objects by default. Add `--floor-extent finite` to both commands to limit conditioning to the support quad.
 
 ## Data sources
 

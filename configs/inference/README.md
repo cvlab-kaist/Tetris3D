@@ -113,7 +113,14 @@ Use `--no-reliable-depth` to sample valid pixels without the interior filter. Wi
 
 ### Support plane
 
-By default, the runner estimates the floor from background depth. To restrict the fit, add a `floor_mask` path to the scene JSON. Use a single-channel image with nonzero pixels on the visible floor. The estimated plane is finite. Check that it covers the objects when little floor is visible.
+By default, the runner fits a plane to background depth. To restrict the fit, supply a single-channel `floor_mask` image with nonzero pixels on the visible floor. The mask controls which pixels contribute to the fit.
+
+Use the same `--floor-extent` setting for `check` and `run`.
+
+- `infinite` (default) extends the plane underneath occluded objects and beyond the image. SS computes the distance to the plane analytically. Shape-SLat covers each object's entire grid and distance band with a patch of the same plane.
+- `finite` uses the fitted or supplied quadrilateral for both stages. Use this for a tabletop with a known edge or to reproduce the earlier behavior.
+
+Both modes use the same vertical floor projections to size the generation cube. The extent changes geometric conditioning only. The relations in `plan.json` still determine which objects rest on the floor.
 
 To supply the floor yourself, set `floor.cam2world_opengl` to a rigid 4 × 4 camera-to-world transform and `floor.vertices_world` to four counterclockwise vertices of a convex horizontal quad in a Z-up world. Pass `--no-floor-estimation` to both `check` and `run`. This keeps the supplied support plane in the scene.
 
@@ -122,7 +129,7 @@ To supply the floor yourself, set `floor.cam2world_opengl` to a rigid 4 × 4 cam
 The runner verifies the output automatically. To repeat the check, run `python -m scripts.verify_output outputs/scene`.
 
 - `outputs/scene/inference/composited_scene.glb` contains the generated objects.
-- `outputs/scene/inference/composited_scene_with_support.glb` also includes the support plane.
-- `outputs/scene/verified.json` lists the verified objects. Per-object directories under `inference/` contain crops, masks, conditioning records and meshes.
+- `outputs/scene/inference/composited_scene_with_support.glb` also includes the support plane. For display, the infinite plane is clipped to the scene's grid bounds.
+- `outputs/scene/verified.json` reports the number of SS cells and Shape-SLat tokens for which the floor was the nearest surface within range. Check these counts if an object with a floor relation appears to float. Per-object directories under `inference/` contain crops, masks, conditioning records and meshes.
 
 The default seed is 0. You can change it with `--seed`. GPU mesh simplification can give slightly different results even with a fixed seed. These differences can affect later objects because each generated mesh becomes part of their context.
