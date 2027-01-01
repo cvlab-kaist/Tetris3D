@@ -1,0 +1,42 @@
+{
+  "generation_order": [
+    "lidded_wooden_crate",
+    "stacked_plastic_crate",
+    "steel_jerrycan",
+    "galvanised_bin",
+    "rusted_garden_spade",
+    "long_handled_axe"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "lidded_wooden_crate",
+      "type": "onto"
+    },
+    {
+      "source": "lidded_wooden_crate",
+      "target": "stacked_plastic_crate",
+      "type": "onto"
+    },
+    {
+      "source": "stacked_plastic_crate",
+      "target": "steel_jerrycan",
+      "type": "contain"
+    },
+    {
+      "source": "floor",
+      "target": "galvanised_bin",
+      "type": "onto"
+    },
+    {
+      "source": "galvanised_bin",
+      "target": "rusted_garden_spade",
+      "type": "contain"
+    },
+    {
+      "source": "galvanised_bin",
+      "target": "long_handled_axe",
+      "type": "contain"
+    }
+  ]
+}

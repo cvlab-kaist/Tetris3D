@@ -1,0 +1,49 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "floor_mask": "floor.png",
+  "K": [
+    [
+      3333.333251953125,
+      0.0,
+      1000.0
+    ],
+    [
+      0.0,
+      3333.333251953125,
+      750.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "open_pencil_box",
+      "instance_id": 2
+    },
+    {
+      "id": "green_pencil",
+      "instance_id": 3
+    },
+    {
+      "id": "second_green_pencil",
+      "instance_id": 4
+    },
+    {
+      "id": "grey_linen_ledger",
+      "instance_id": 5
+    },
+    {
+      "id": "ceramic_mug",
+      "instance_id": 6
+    },
+    {
+      "id": "boxwood_rule",
+      "instance_id": 7
+    }
+  ]
+}

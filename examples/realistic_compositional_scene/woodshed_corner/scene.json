@@ -1,0 +1,53 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "floor_mask": "floor.png",
+  "K": [
+    [
+      3333.333251953125,
+      0.0,
+      1000.0
+    ],
+    [
+      0.0,
+      3333.333251953125,
+      750.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "open_wooden_barrel",
+      "instance_id": 2
+    },
+    {
+      "id": "wooden_handled_axe",
+      "instance_id": 3
+    },
+    {
+      "id": "worn_machete",
+      "instance_id": 4
+    },
+    {
+      "id": "painted_wooden_bench",
+      "instance_id": 5
+    },
+    {
+      "id": "folded_cement_sack",
+      "instance_id": 6
+    },
+    {
+      "id": "small_oil_can",
+      "instance_id": 7
+    },
+    {
+      "id": "small_metal_tin",
+      "instance_id": 8
+    }
+  ]
+}

@@ -50,7 +50,7 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 - [x] Release the [ComOb dataset construction code](ComOb/).
 - [x] Release [pretrained weights](https://huggingface.co/jy9394/Tetris3D).
 - [x] Release [ComOb scene compositions on Toys4K](ComOb/compositions/).
-- [x] Release [MessyKitchens and 3D-FRONT examples](examples/).
+- [x] Release [inference examples](examples/) for Realistic Compositional Scene, MessyKitchens and 3D-FRONT.
 - [ ] Release the ComOb dataset used to train Tetris3D.
 
 <a id="news"></a>
@@ -106,7 +106,7 @@ The [Toys4K scene compositions](ComOb/compositions/) include object placements, 
 
 ## Inference
 
-Try the [three MessyKitchens Hard scenes and a 3D-FRONT living room](examples/), or prepare your own inputs with the [inference guide](configs/inference/README.md#prepare-the-scene).
+Choose from [14 examples](examples/), including [10 Realistic Compositional Scene inputs](examples/#realistic-compositional-scene), three MessyKitchens Hard scenes and a 3D-FRONT living room. For your own scene, follow the [inference guide](configs/inference/README.md#prepare-the-scene).
 
 ```bash
 scene=examples/3dfront/living_room
@@ -117,8 +117,6 @@ CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
 ```
 
 Open `outputs/scene/inference/composited_scene.glb` to view the generated scene. By default the [support plane](configs/inference/README.md#support-plane) extends under occluded objects. Use `--floor-extent finite` for a bounded surface such as a tabletop.
-
-Realistic Compositional Scene examples will follow.
 
 ## Training
 

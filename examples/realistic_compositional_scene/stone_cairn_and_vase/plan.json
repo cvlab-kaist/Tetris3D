@@ -1,0 +1,47 @@
+{
+  "generation_order": [
+    "upholstered_ottoman",
+    "flat_grey_stone",
+    "speckled_round_stone",
+    "small_pale_stone",
+    "empty_terracotta_pot",
+    "dry_branch"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "upholstered_ottoman",
+      "type": "onto"
+    },
+    {
+      "source": "upholstered_ottoman",
+      "target": "flat_grey_stone",
+      "type": "onto"
+    },
+    {
+      "source": "flat_grey_stone",
+      "target": "speckled_round_stone",
+      "type": "onto"
+    },
+    {
+      "source": "speckled_round_stone",
+      "target": "small_pale_stone",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "empty_terracotta_pot",
+      "type": "onto"
+    },
+    {
+      "source": "speckled_round_stone",
+      "target": "dry_branch",
+      "type": "lean"
+    },
+    {
+      "source": "empty_terracotta_pot",
+      "target": "dry_branch",
+      "type": "contain"
+    }
+  ]
+}

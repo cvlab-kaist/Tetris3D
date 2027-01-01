@@ -1,0 +1,49 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "floor_mask": "floor.png",
+  "K": [
+    [
+      3333.333251953125,
+      0.0,
+      1000.0
+    ],
+    [
+      0.0,
+      3333.333251953125,
+      750.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "lidded_wooden_crate",
+      "instance_id": 2
+    },
+    {
+      "id": "stacked_plastic_crate",
+      "instance_id": 3
+    },
+    {
+      "id": "steel_jerrycan",
+      "instance_id": 4
+    },
+    {
+      "id": "galvanised_bin",
+      "instance_id": 5
+    },
+    {
+      "id": "rusted_garden_spade",
+      "instance_id": 6
+    },
+    {
+      "id": "long_handled_axe",
+      "instance_id": 7
+    }
+  ]
+}

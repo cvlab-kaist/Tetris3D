@@ -1,0 +1,47 @@
+{
+  "generation_order": [
+    "tool_chest",
+    "laptop",
+    "circuit_board",
+    "screwdriver",
+    "pliers",
+    "multimeter"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "tool_chest",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "laptop",
+      "type": "onto"
+    },
+    {
+      "source": "laptop",
+      "target": "circuit_board",
+      "type": "onto"
+    },
+    {
+      "source": "tool_chest",
+      "target": "screwdriver",
+      "type": "contain"
+    },
+    {
+      "source": "tool_chest",
+      "target": "pliers",
+      "type": "contain"
+    },
+    {
+      "source": "floor",
+      "target": "multimeter",
+      "type": "onto"
+    },
+    {
+      "source": "tool_chest",
+      "target": "multimeter",
+      "type": "lean"
+    }
+  ]
+}

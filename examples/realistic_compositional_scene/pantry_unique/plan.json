@@ -1,0 +1,47 @@
+{
+  "generation_order": [
+    "basket",
+    "ginger",
+    "kiwi",
+    "jug",
+    "pomegranate",
+    "lid"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "basket",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "ginger",
+      "type": "onto"
+    },
+    {
+      "source": "basket",
+      "target": "kiwi",
+      "type": "contain"
+    },
+    {
+      "source": "floor",
+      "target": "jug",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "pomegranate",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "lid",
+      "type": "onto"
+    },
+    {
+      "source": "basket",
+      "target": "lid",
+      "type": "lean"
+    }
+  ]
+}

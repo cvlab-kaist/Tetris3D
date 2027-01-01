@@ -1,0 +1,48 @@
+{
+  "generation_order": [
+    "open_wooden_barrel",
+    "wooden_handled_axe",
+    "worn_machete",
+    "painted_wooden_bench",
+    "folded_cement_sack",
+    "small_oil_can",
+    "small_metal_tin"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "open_wooden_barrel",
+      "type": "onto"
+    },
+    {
+      "source": "open_wooden_barrel",
+      "target": "wooden_handled_axe",
+      "type": "contain"
+    },
+    {
+      "source": "open_wooden_barrel",
+      "target": "worn_machete",
+      "type": "contain"
+    },
+    {
+      "source": "floor",
+      "target": "painted_wooden_bench",
+      "type": "onto"
+    },
+    {
+      "source": "painted_wooden_bench",
+      "target": "folded_cement_sack",
+      "type": "onto"
+    },
+    {
+      "source": "folded_cement_sack",
+      "target": "small_oil_can",
+      "type": "onto"
+    },
+    {
+      "source": "painted_wooden_bench",
+      "target": "small_metal_tin",
+      "type": "onto"
+    }
+  ]
+}

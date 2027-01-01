@@ -1,0 +1,49 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "floor_mask": "floor.png",
+  "K": [
+    [
+      3500.0,
+      0.0,
+      1000.0
+    ],
+    [
+      0.0,
+      3500.0,
+      750.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "tray",
+      "instance_id": 2
+    },
+    {
+      "id": "plate",
+      "instance_id": 3
+    },
+    {
+      "id": "mug",
+      "instance_id": 5
+    },
+    {
+      "id": "croissant",
+      "instance_id": 4
+    },
+    {
+      "id": "small_croissant",
+      "instance_id": 7
+    },
+    {
+      "id": "teaspoon",
+      "instance_id": 6
+    }
+  ]
+}

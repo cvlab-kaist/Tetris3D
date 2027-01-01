@@ -1,0 +1,47 @@
+{
+  "generation_order": [
+    "plate",
+    "bowl",
+    "storage_jar",
+    "apple",
+    "lemon",
+    "cutting_board"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "plate",
+      "type": "onto"
+    },
+    {
+      "source": "plate",
+      "target": "bowl",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "storage_jar",
+      "type": "onto"
+    },
+    {
+      "source": "bowl",
+      "target": "apple",
+      "type": "contain"
+    },
+    {
+      "source": "bowl",
+      "target": "lemon",
+      "type": "contain"
+    },
+    {
+      "source": "floor",
+      "target": "cutting_board",
+      "type": "onto"
+    },
+    {
+      "source": "storage_jar",
+      "target": "cutting_board",
+      "type": "lean"
+    }
+  ]
+}

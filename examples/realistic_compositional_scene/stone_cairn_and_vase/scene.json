@@ -1,0 +1,49 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "floor_mask": "floor.png",
+  "K": [
+    [
+      3333.333251953125,
+      0.0,
+      1000.0
+    ],
+    [
+      0.0,
+      3333.333251953125,
+      750.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "upholstered_ottoman",
+      "instance_id": 2
+    },
+    {
+      "id": "flat_grey_stone",
+      "instance_id": 3
+    },
+    {
+      "id": "speckled_round_stone",
+      "instance_id": 4
+    },
+    {
+      "id": "small_pale_stone",
+      "instance_id": 5
+    },
+    {
+      "id": "empty_terracotta_pot",
+      "instance_id": 6
+    },
+    {
+      "id": "dry_branch",
+      "instance_id": 7
+    }
+  ]
+}

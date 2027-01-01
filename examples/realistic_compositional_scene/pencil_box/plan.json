@@ -1,0 +1,47 @@
+{
+  "generation_order": [
+    "open_pencil_box",
+    "green_pencil",
+    "second_green_pencil",
+    "grey_linen_ledger",
+    "ceramic_mug",
+    "boxwood_rule"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "open_pencil_box",
+      "type": "onto"
+    },
+    {
+      "source": "open_pencil_box",
+      "target": "green_pencil",
+      "type": "contain"
+    },
+    {
+      "source": "open_pencil_box",
+      "target": "second_green_pencil",
+      "type": "contain"
+    },
+    {
+      "source": "floor",
+      "target": "grey_linen_ledger",
+      "type": "onto"
+    },
+    {
+      "source": "grey_linen_ledger",
+      "target": "ceramic_mug",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "boxwood_rule",
+      "type": "onto"
+    },
+    {
+      "source": "open_pencil_box",
+      "target": "boxwood_rule",
+      "type": "lean"
+    }
+  ]
+}

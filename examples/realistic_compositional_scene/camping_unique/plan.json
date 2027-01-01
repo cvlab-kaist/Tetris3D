@@ -1,0 +1,47 @@
+{
+  "generation_order": [
+    "crate",
+    "jug",
+    "thermos",
+    "food_can",
+    "lantern",
+    "frying_pan"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "crate",
+      "type": "onto"
+    },
+    {
+      "source": "crate",
+      "target": "jug",
+      "type": "contain"
+    },
+    {
+      "source": "crate",
+      "target": "thermos",
+      "type": "contain"
+    },
+    {
+      "source": "thermos",
+      "target": "food_can",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "lantern",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "frying_pan",
+      "type": "onto"
+    },
+    {
+      "source": "crate",
+      "target": "frying_pan",
+      "type": "lean"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "generation_order": [
+    "tray",
+    "plate",
+    "mug",
+    "croissant",
+    "small_croissant",
+    "teaspoon"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "tray",
+      "type": "onto"
+    },
+    {
+      "source": "tray",
+      "target": "plate",
+      "type": "onto"
+    },
+    {
+      "source": "tray",
+      "target": "mug",
+      "type": "onto"
+    },
+    {
+      "source": "plate",
+      "target": "croissant",
+      "type": "onto"
+    },
+    {
+      "source": "plate",
+      "target": "small_croissant",
+      "type": "onto"
+    },
+    {
+      "source": "mug",
+      "target": "teaspoon",
+      "type": "contain"
+    }
+  ]
+}

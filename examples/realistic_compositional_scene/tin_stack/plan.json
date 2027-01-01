@@ -1,0 +1,41 @@
+{
+  "generation_order": [
+    "large_enamel_tin",
+    "medium_enamel_tin",
+    "small_enamel_tin",
+    "tall_stoneware_jar",
+    "pressed_tin_lid"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "large_enamel_tin",
+      "type": "onto"
+    },
+    {
+      "source": "large_enamel_tin",
+      "target": "medium_enamel_tin",
+      "type": "onto"
+    },
+    {
+      "source": "medium_enamel_tin",
+      "target": "small_enamel_tin",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "tall_stoneware_jar",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "pressed_tin_lid",
+      "type": "onto"
+    },
+    {
+      "source": "large_enamel_tin",
+      "target": "pressed_tin_lid",
+      "type": "lean"
+    }
+  ]
+}

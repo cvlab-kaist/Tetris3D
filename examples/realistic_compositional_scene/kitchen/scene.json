@@ -1,0 +1,49 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "floor_mask": "floor.png",
+  "K": [
+    [
+      3555.5556640625,
+      0.0,
+      1000.0
+    ],
+    [
+      0.0,
+      3555.5556640625,
+      750.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "plate",
+      "instance_id": 2
+    },
+    {
+      "id": "bowl",
+      "instance_id": 3
+    },
+    {
+      "id": "storage_jar",
+      "instance_id": 6
+    },
+    {
+      "id": "apple",
+      "instance_id": 4
+    },
+    {
+      "id": "lemon",
+      "instance_id": 5
+    },
+    {
+      "id": "cutting_board",
+      "instance_id": 7
+    }
+  ]
+}
