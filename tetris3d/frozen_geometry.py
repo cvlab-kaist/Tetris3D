@@ -1,4 +1,4 @@
-"""Process-local crop/cube adapter: retain depth evidence, include local floor vertically."""
+"""Freeze the target cube across depth selection, fitting the floor for direct relations."""
 
 from __future__ import annotations
 
@@ -38,7 +38,11 @@ def enclosing_projected_crop(matrix, camera, intrinsics, base_box):
     corners = transform(np.array(list(itertools.product([-0.5, 0.5], repeat=3))), matrix)
     camera_points = transform(corners, np.linalg.inv(camera))
     depth = -camera_points[:, 2]
-    assert np.all(depth > 1e-6), "Expanded cube intersects camera plane"
+    if np.any(depth <= 1e-6):
+        raise ValueError(
+            "Floor expansion crosses the camera plane. Check the target's floor relation, "
+            "camera pose and depth."
+        )
     uv = np.column_stack(
         [
             intrinsics[0, 0] * camera_points[:, 0] / depth + intrinsics[0, 2],
@@ -84,6 +88,7 @@ def prepare_fixed_cube(
     crop_scale,
     crop_support_mask,
     support_vertices_world,
+    floor_relation,
 ):
     from pixal3d.exact_depth_floor_v1.geometry import build_exact_surface_field
     from pixal3d.inference.comob_gso_eval import (
@@ -120,8 +125,12 @@ def prepare_fixed_cube(
     base_matrix = base.geometry.local_to_world.numpy()
     full_world = captured["options"]["visible_points_world"]
     anchors, plane = floor_anchors(full_world, base_matrix[:3, 3], support_vertices_world)
-    base_anchor_local = transform(anchors, np.linalg.inv(base_matrix))
-    scale = max(1.0, float(np.max(np.abs(base_anchor_local))) / (0.5 - 1e-6))
+    # The plane is always context. Only a direct floor relation constrains the cube.
+    fit_floor = floor_relation != "none"
+    scale = 1.0
+    if fit_floor:
+        base_anchor_local = transform(anchors, np.linalg.inv(base_matrix))
+        scale = max(1.0, float(np.max(np.abs(base_anchor_local))) / (0.5 - 1e-6))
     if scale > 1.0:
         candidate = native_compute(**captured["options"], centered_post_scale=scale)
         matrix = candidate.local_to_world.numpy()
@@ -182,7 +191,8 @@ def prepare_fixed_cube(
     target_local = transform(full_world, inverse)
     floor_outside = int(np.count_nonzero(np.max(np.abs(floor_local), axis=1) > 0.5))
     target_outside = int(np.count_nonzero(np.max(np.abs(target_local), axis=1) > 0.5 + 1e-6))
-    assert floor_outside == target_outside == 0
+    assert target_outside == 0
+    assert not fit_floor or floor_outside == 0
     basis = matrix[:3, :3] / np.linalg.norm(matrix[:3, 0])
     assert np.allclose(basis.T @ basis, np.eye(3), atol=1e-10)
     assert np.isclose(np.linalg.det(basis), 1.0)
@@ -207,7 +217,9 @@ def prepare_fixed_cube(
     assert exact.depth_valid_mask.any(), "Expanded cube lost all exact depth cells"
     audit = dict(
         passed=True,
-        policy="local_vertical_floor_containment_v1",
+        policy="local_vertical_floor_containment_v1" if fit_floor else "visible_target_cube_v1",
+        floor_relation=floor_relation,
+        fit_floor=fit_floor,
         fraction=fraction,
         base_crop_scale=crop_scale,
         centered_cube_expansion=scale,

@@ -1,0 +1,48 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "K": [
+    [
+      985.5904083251953,
+      0.0,
+      672.0
+    ],
+    [
+      0.0,
+      985.5904483795166,
+      504.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "000_plate",
+      "instance_id": 1
+    },
+    {
+      "id": "001_Hodgkins_container",
+      "instance_id": 2
+    },
+    {
+      "id": "002_Hodgkins_container_2",
+      "instance_id": 3
+    },
+    {
+      "id": "003_wooden_spoon",
+      "instance_id": 4
+    },
+    {
+      "id": "004_wooden_spatula",
+      "instance_id": 5
+    },
+    {
+      "id": "005_wooden_spoon_2",
+      "instance_id": 6
+    }
+  ]
+}

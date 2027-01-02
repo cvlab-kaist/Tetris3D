@@ -362,6 +362,7 @@ class Runtime:
                 fraction=task["ratio"],
                 crop_scale=task["crop_scale"],
                 crop_support_mask=crop_support,
+                floor_relation=step["contexts"][0]["relation"],
                 support_vertices_world=support_vertices,
             )
             geometry_audit.update(crop_mode=task["crop_mode"], crop_parent_ids=crop_parents)

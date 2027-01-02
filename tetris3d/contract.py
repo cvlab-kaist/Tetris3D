@@ -119,7 +119,14 @@ def relation_bindings(step, sources):
 
 
 def select_depth(
-    depth: np.ndarray, mask: np.ndarray, *, reliable: bool, ratio: float, border: int = 3, seed: int = 0
+    depth: np.ndarray,
+    mask: np.ndarray,
+    *,
+    reliable: bool,
+    ratio: float,
+    border: int = 3,
+    seed: int = 0,
+    adaptive: bool = False,
 ):
     """Return full support and the selected evidence on the native pixel lattice."""
     from pixal3d.inference.depth_filter import depth_discontinuity_keep_mask
@@ -138,8 +145,15 @@ def select_depth(
     local, z = mask[roi], depth[roi]
     valid = depth_visible_mask(z, local, pixels=0)
     if reliable:
-        interior = depth_visible_mask(z, local, pixels=border)
-        pool, _, _ = depth_discontinuity_keep_mask(z, interior)
+        # Relax mask erosion before shrinking the discontinuity band.
+        margins = [(border, 3)]
+        if adaptive:
+            margins = [(b, radius) for radius in (3, 2, 1, 0) for b in range(border, -1, -1)]
+        for b, radius in margins:
+            interior = depth_visible_mask(z, local, pixels=b)
+            pool, _, _ = depth_discontinuity_keep_mask(z, interior, radius=radius)
+            if math.ceil(np.count_nonzero(pool) * ratio) >= 64:
+                break
     else:
         interior = pool = valid
     y, x = np.nonzero(pool)
@@ -159,6 +173,8 @@ def select_depth(
         selected=len(retained),
         ratio=ratio,
         reliable=reliable,
-        border_px=border if reliable else 0,
+        border_px=b if reliable else 0,
     )
+    if reliable and (b, radius) != (border, 3):
+        audit.update(jump_radius=radius, requested_border_px=border)
     return ids, retained, audit

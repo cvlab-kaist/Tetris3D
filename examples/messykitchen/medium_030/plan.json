@@ -1,0 +1,42 @@
+{
+  "generation_order": [
+    "005_wooden_spoon_2",
+    "000_plate",
+    "001_Hodgkins_container",
+    "002_Hodgkins_container_2",
+    "004_wooden_spatula",
+    "003_wooden_spoon"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "005_wooden_spoon_2",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "000_plate",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "001_Hodgkins_container",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "002_Hodgkins_container_2",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "004_wooden_spatula",
+      "type": "onto"
+    },
+    {
+      "source": "005_wooden_spoon_2",
+      "target": "003_wooden_spoon",
+      "type": "onto"
+    }
+  ]
+}

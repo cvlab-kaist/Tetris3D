@@ -1,0 +1,42 @@
+{
+  "generation_order": [
+    "obj_03",
+    "obj_01",
+    "obj_07",
+    "obj_05",
+    "obj_04",
+    "obj_06"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "obj_03",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_01",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_07",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_05",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_04",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_06",
+      "type": "onto"
+    }
+  ]
+}

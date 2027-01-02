@@ -1,0 +1,42 @@
+{
+  "generation_order": [
+    "000_cup",
+    "002_dish",
+    "003_spatula",
+    "004_plate",
+    "005_plate_2",
+    "001_soap"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "000_cup",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "002_dish",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "003_spatula",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "004_plate",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "005_plate_2",
+      "type": "onto"
+    },
+    {
+      "source": "000_cup",
+      "target": "001_soap",
+      "type": "onto"
+    }
+  ]
+}

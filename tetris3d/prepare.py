@@ -82,6 +82,7 @@ def prepare_scene(args) -> dict:
                 ratio=args.depth_ratio,
                 reliable=args.reliable_depth,
                 border=args.border_px,
+                adaptive=getattr(args, "adaptive_depth", False),
                 seed=args.seed + instance,
             )
         except ValueError as exc:
@@ -89,7 +90,12 @@ def prepare_scene(args) -> dict:
         if len(selected) < 64:
             raise ValueError(
                 f"{key} retains only {len(selected)} pixels. Need at least 64. "
-                "Inspect depth or increase the ratio before running inference."
+                "Check alignment, try --adaptive-depth in reliable mode or increase the depth ratio."
+            )
+        if "jump_radius" in counts:
+            print(
+                f"{key} uses border {counts['border_px']} and depth jump radius {counts['jump_radius']}",
+                flush=True,
             )
         artifact = folder / key
         artifact.mkdir()
@@ -175,6 +181,7 @@ def check_geometry(task: dict) -> list:
                 fraction=task["ratio"],
                 crop_scale=task["crop_scale"],
                 crop_support_mask=support,
+                floor_relation=step["contexts"][0]["relation"],
                 support_vertices_world=np.asarray(frame["vertices_world"]),
             )
         audit.update(crop_parent_ids=parents, object_id=obj["object_key"])

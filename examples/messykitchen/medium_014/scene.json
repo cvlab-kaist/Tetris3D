@@ -1,0 +1,48 @@
+{
+  "rgb": "rgb.png",
+  "depth": "depth.npy",
+  "labels": "labels.png",
+  "K": [
+    [
+      968.9999084472656,
+      0.0,
+      672.0
+    ],
+    [
+      0.0,
+      968.9999084472656,
+      504.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "objects": [
+    {
+      "id": "000_cup",
+      "instance_id": 1
+    },
+    {
+      "id": "001_soap",
+      "instance_id": 2
+    },
+    {
+      "id": "002_dish",
+      "instance_id": 3
+    },
+    {
+      "id": "003_spatula",
+      "instance_id": 4
+    },
+    {
+      "id": "004_plate",
+      "instance_id": 5
+    },
+    {
+      "id": "005_plate_2",
+      "instance_id": 6
+    }
+  ]
+}

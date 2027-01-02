@@ -74,7 +74,9 @@ Create `inputs/plan.json`. List each object once in `generation_order`. For a cu
 
 Each source must be `floor` or an object generated before the target. Supported types are `onto`, `contact`, `contain`, `lean` and `none`. Use `"relations": []` if the scene has no labeled relationships. The floor and earlier generated meshes still provide geometry when a relation is unlabeled.
 
-You can use a vision-language model, Codex or Claude to draft the plan from the RGB image and labeled masks. Review the IDs, support directions and order. The runner rejects forward references and preserves the supplied order.
+You can draft the plan with a vision-language model, Codex or Claude. Review the IDs, support directions and order. The runner rejects forward references and preserves the supplied order.
+
+> **Tip** For more reliable relations and generation order, ask a frontier agent such as Astra or Opus to reason about support, containment and occlusion from the RGB image and numbered masks before drafting `plan.json`.
 
 ## Check inputs and generate meshes
 
@@ -89,6 +91,8 @@ CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
   --models configs/models.local.json --reliable-depth --depth-ratio 0.5 \
   --output outputs/scene
 ```
+
+For heavily occluded objects, we recommend trying a higher SS classifier-free guidance (CFG) strength. In [the scene runtime](../../tetris3d/scene_runtime.py), try raising `guidance_strength` in `self.sampler` from 7.5 to 10 while keeping Shape-SLat at 7.5.
 
 ### GPU memory and multiple scenes
 
@@ -109,7 +113,9 @@ In this example, results go to `outputs/batch/0000` and `outputs/batch/0001`. A 
 
 Reliable depth is enabled by default. The runner excludes mask boundaries and depth discontinuities, then keeps the most interior 50% of eligible pixels. Set `--border-px` to change the erosion radius (default 3) and `--depth-ratio` to a value greater than 0 and at most 1.
 
-Use `--no-reliable-depth` to sample valid pixels without the interior filter. With `--depth-ratio 1` this retains all valid pixels. At least 64 pixels must remain for each object. If a check fails, inspect the mask and depth alignment before changing the ratio. The full valid depth anchors the 3D cube.
+Use `--no-reliable-depth` to sample valid pixels without the interior filter. With `--depth-ratio 1` this retains all valid pixels. At least 64 pixels must remain for each object. If a check fails, inspect the mask and depth alignment before changing the ratio. The full eligible depth anchors the 3D cube.
+
+For small or partly hidden targets, pass `--adaptive-depth` to both `check` and `run`. In reliable mode, it relaxes mask erosion and then the discontinuity margin only when fewer than 64 pixels remain. It preserves the selected ratio and the 64-pixel minimum.
 
 ### Support plane
 
@@ -120,7 +126,7 @@ Use the same `--floor-extent` setting for `check` and `run`.
 - `infinite` (default) extends the plane underneath occluded objects and beyond the image. SS computes the distance to the plane analytically. Shape-SLat covers each object's entire grid and distance band with a patch of the same plane.
 - `finite` uses the fitted or supplied quadrilateral for both stages. Use this for a tabletop with a known edge or to reproduce the earlier behavior.
 
-Both modes use the same vertical floor projections to size the generation cube. The extent changes geometric conditioning only. The relations in `plan.json` still determine which objects rest on the floor.
+The floor provides context in both modes. The generation cube expands toward the floor only for a direct floor relation. If the relation is `none` or omitted, the cube retains its original size, including for objects resting on other objects.
 
 To supply the floor yourself, set `floor.cam2world_opengl` to a rigid 4 × 4 camera-to-world transform and `floor.vertices_world` to four counterclockwise vertices of a convex horizontal quad in a Z-up world. Pass `--no-floor-estimation` to both `check` and `run`. This keeps the supplied support plane in the scene.
 

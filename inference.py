@@ -27,6 +27,7 @@ def arguments():
             help="Explicit relations and generation_order JSON (default: scene file)",
         )
         p.add_argument("--output", type=Path, required=True, help="New output directory")
+        # For reliable depth, add --no-reliable-depth --depth-ratio 1 to use all valid pixels.
         p.add_argument(
             "--reliable-depth",
             action=argparse.BooleanOptionalAction,
@@ -38,6 +39,11 @@ def arguments():
             type=float,
             default=0.5,
             help="Fraction retained from eligible pixels (0,1]",
+        )
+        p.add_argument(
+            "--adaptive-depth",
+            action="store_true",
+            help="Relax edge margins on small objects while retaining the depth ratio and 64-pixel minimum",
         )
         p.add_argument("--border-px", type=int, default=3, help="Erosion radius in reliable mode")
         p.add_argument(

@@ -50,7 +50,7 @@ Explore [interactive Tetris3D reconstructions](https://cvlab-kaist.github.io/Tet
 - [x] Release the [ComOb dataset construction code](ComOb/).
 - [x] Release [pretrained weights](https://huggingface.co/jy9394/Tetris3D).
 - [x] Release [ComOb scene compositions on Toys4K](ComOb/compositions/).
-- [x] Release [inference examples](examples/) for Realistic Compositional Scene, MessyKitchens and 3D-FRONT.
+- [x] Release [inference examples](#inference-examples) for Realistic Compositional Scene, MessyKitchens and 3D-FRONT.
 - [ ] Release the ComOb dataset used to train Tetris3D.
 
 <a id="news"></a>
@@ -106,10 +106,11 @@ The [Toys4K scene compositions](ComOb/compositions/) include object placements, 
 
 ## Inference
 
-Choose from [14 examples](examples/), including [10 Realistic Compositional Scene inputs](examples/#realistic-compositional-scene), three MessyKitchens Hard scenes and a 3D-FRONT living room. For your own scene, follow the [inference guide](configs/inference/README.md#prepare-the-scene).
+[Prepare the model files](configs/inference/README.md#prepare-the-model-files), then run a scene from the repository root.
 
 ```bash
-scene=examples/3dfront/living_room
+scene=examples/messykitchen/hard_013
+# For reliable depth, add --no-reliable-depth --depth-ratio 1 to use all valid pixels.
 inputs=(--scene "$scene/scene.json" --plan "$scene/plan.json")
 python inference.py check "${inputs[@]}" --output outputs/check
 CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
@@ -117,6 +118,89 @@ CUDA_VISIBLE_DEVICES=0 python inference.py run "${inputs[@]}" \
 ```
 
 Open `outputs/scene/inference/composited_scene.glb` to view the generated scene. By default the [support plane](configs/inference/README.md#support-plane) extends under occluded objects. Use `--floor-extent finite` for a bounded surface such as a tabletop.
+
+## Inference examples
+
+Each input links to its scene files. The row below shows a 360° view generated with the [released SS EMA and Shape-SLat weights](https://huggingface.co/jy9394/Tetris3D), both at CFG 7.5. [Run an example](examples/#run-a-scene) or [prepare your own scene](configs/inference/README.md#prepare-the-scene).
+
+### Realistic Compositional Scene
+
+Each of these ten scenes contains five to seven objects. We use all valid depth pixels.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/breakfast/"><img src="examples/media/breakfast-input.webp" width="144" alt="Breakfast input"><br><sub>Breakfast</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/camping_unique/"><img src="examples/media/camping_unique-input.webp" width="144" alt="Camping input"><br><sub>Camping</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/electronics_unique/"><img src="examples/media/electronics_unique-input.webp" width="144" alt="Electronics input"><br><sub>Electronics</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/garden_shed_corner/"><img src="examples/media/garden_shed_corner-input.webp" width="144" alt="Garden Shed Corner input"><br><sub>Garden Shed Corner</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/kitchen/"><img src="examples/media/kitchen-input.webp" width="144" alt="Kitchen input"><br><sub>Kitchen</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/media/breakfast.webp"><img src="examples/media/breakfast.webp" width="144" alt="Breakfast generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/camping_unique.webp"><img src="examples/media/camping_unique.webp" width="144" alt="Camping generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/electronics_unique.webp"><img src="examples/media/electronics_unique.webp" width="144" alt="Electronics generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/garden_shed_corner.webp"><img src="examples/media/garden_shed_corner.webp" width="144" alt="Garden Shed Corner generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/kitchen.webp"><img src="examples/media/kitchen.webp" width="144" alt="Kitchen generated scene rotating through 360 degrees"></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/pantry_unique/"><img src="examples/media/pantry_unique-input.webp" width="144" alt="Pantry input"><br><sub>Pantry</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/pencil_box/"><img src="examples/media/pencil_box-input.webp" width="144" alt="Pencil Box input"><br><sub>Pencil Box</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/stone_cairn_and_vase/"><img src="examples/media/stone_cairn_and_vase-input.webp" width="144" alt="Stone Cairn &amp; Vase input"><br><sub>Stone Cairn &amp; Vase</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/tin_stack/"><img src="examples/media/tin_stack-input.webp" width="144" alt="Tin Stack input"><br><sub>Tin Stack</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/realistic_compositional_scene/woodshed_corner/"><img src="examples/media/woodshed_corner-input.webp" width="144" alt="Woodshed Corner input"><br><sub>Woodshed Corner</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/media/pantry_unique.webp"><img src="examples/media/pantry_unique.webp" width="144" alt="Pantry generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/pencil_box.webp"><img src="examples/media/pencil_box.webp" width="144" alt="Pencil Box generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/stone_cairn_and_vase.webp"><img src="examples/media/stone_cairn_and_vase.webp" width="144" alt="Stone Cairn &amp; Vase generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/tin_stack.webp"><img src="examples/media/tin_stack.webp" width="144" alt="Tin Stack generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/woodshed_corner.webp"><img src="examples/media/woodshed_corner.webp" width="144" alt="Woodshed Corner generated scene rotating through 360 degrees"></a></td>
+  </tr>
+</table>
+
+### MessyKitchens
+
+Three Hard scenes and two Medium scenes use 50% of the reliable pixels in the estimated depth map.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/messykitchen/hard_013/"><img src="examples/media/hard_013-input.webp" width="144" alt="Hard 013 input"><br><sub>Hard 013</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/messykitchen/hard_015/"><img src="examples/media/hard_015-input.webp" width="144" alt="Hard 015 input"><br><sub>Hard 015</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/messykitchen/hard_011/"><img src="examples/media/hard_011-input.webp" width="144" alt="Hard 011 input"><br><sub>Hard 011</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/messykitchen/medium_014/"><img src="examples/media/medium_014-input.webp" width="144" alt="Medium 014 input"><br><sub>Medium 014</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/messykitchen/medium_030/"><img src="examples/media/medium_030-input.webp" width="144" alt="Medium 030 input"><br><sub>Medium 030</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/media/hard_013.webp"><img src="examples/media/hard_013.webp" width="144" alt="Hard 013 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/hard_015.webp"><img src="examples/media/hard_015.webp" width="144" alt="Hard 015 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/hard_011.webp"><img src="examples/media/hard_011.webp" width="144" alt="Hard 011 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/medium_014.webp"><img src="examples/media/medium_014.webp" width="144" alt="Medium 014 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/medium_030.webp"><img src="examples/media/medium_030.webp" width="144" alt="Medium 030 generated scene rotating through 360 degrees"></a></td>
+  </tr>
+</table>
+
+### 3D-FRONT
+
+Although Tetris3D was designed to model interactions between objects, it can also generate room-scale scenes by predicting each object's shape and 3D pose. Conditioning on floor and wall geometry can help align partially occluded objects with those surfaces. These five examples use the floor plane without an explicit wall condition.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/3dfront/f04/"><img src="examples/media/F04-input.webp" width="108" alt="F04 input"><br><sub>F04</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/3dfront/f07/"><img src="examples/media/F07-input.webp" width="108" alt="F07 input"><br><sub>F07</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/3dfront/f24/"><img src="examples/media/F24-input.webp" width="108" alt="F24 input"><br><sub>F24</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/3dfront/f26/"><img src="examples/media/F26-input.webp" width="108" alt="F26 input"><br><sub>F26</sub></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/3dfront/f27/"><img src="examples/media/F27-input.webp" width="108" alt="F27 input"><br><sub>F27</sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="170"><a href="examples/media/F04.webp"><img src="examples/media/F04.webp" width="144" alt="F04 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/F07.webp"><img src="examples/media/F07.webp" width="144" alt="F07 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/F24.webp"><img src="examples/media/F24.webp" width="144" alt="F24 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/F26.webp"><img src="examples/media/F26.webp" width="144" alt="F26 generated scene rotating through 360 degrees"></a></td>
+    <td align="center" valign="top" width="170"><a href="examples/media/F27.webp"><img src="examples/media/F27.webp" width="144" alt="F27 generated scene rotating through 360 degrees"></a></td>
+  </tr>
+</table>
+
+For the room examples, use `--no-floor-estimation --adaptive-depth` to load the supplied plane and relax the depth filters for small objects when needed.
 
 ## Training
 

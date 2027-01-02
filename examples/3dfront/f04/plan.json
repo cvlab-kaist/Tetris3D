@@ -1,0 +1,72 @@
+{
+  "generation_order": [
+    "obj_07",
+    "obj_02",
+    "obj_05",
+    "obj_09",
+    "obj_06",
+    "obj_04",
+    "obj_13",
+    "obj_03",
+    "obj_12",
+    "obj_01",
+    "obj_10"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "obj_07",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_02",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_05",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_09",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_06",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_04",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_13",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_03",
+      "type": "onto"
+    },
+    {
+      "source": "obj_09",
+      "target": "obj_12",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_01",
+      "type": "none"
+    },
+    {
+      "source": "floor",
+      "target": "obj_10",
+      "type": "none"
+    }
+  ]
+}

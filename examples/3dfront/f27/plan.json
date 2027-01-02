@@ -1,0 +1,60 @@
+{
+  "generation_order": [
+    "obj_05",
+    "obj_09",
+    "obj_08",
+    "obj_03",
+    "obj_06",
+    "obj_07",
+    "obj_04",
+    "obj_01",
+    "obj_02"
+  ],
+  "relations": [
+    {
+      "source": "floor",
+      "target": "obj_05",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_09",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_08",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_03",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_06",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_07",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_04",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_01",
+      "type": "onto"
+    },
+    {
+      "source": "floor",
+      "target": "obj_02",
+      "type": "none"
+    }
+  ]
+}
